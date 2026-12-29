@@ -4,6 +4,7 @@ import { pg_trgm } from "@electric-sql/pglite/contrib/pg_trgm";
 import { getEnv } from "@/lib/env";
 import path from "path";
 import fs from "fs";
+import os from "os";
 
 export interface QueryResult<T = Record<string, unknown>> {
   rows: T[];
@@ -24,7 +25,8 @@ async function getPglite(): Promise<PGlite> {
   if (env.NODE_ENV === "test") {
     pgliteInstance = new PGlite({ extensions: { pg_trgm } });
   } else {
-    const dataDir = path.resolve(process.cwd(), ".sandbox-data", "pglite");
+    const baseRoot = process.env.VERCEL === "1" ? os.tmpdir() : process.cwd();
+    const dataDir = path.resolve(baseRoot, ".sandbox-data", "pglite");
     fs.mkdirSync(dataDir, { recursive: true });
     pgliteInstance = new PGlite(dataDir, { extensions: { pg_trgm } });
   }

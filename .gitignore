@@ -16,6 +16,7 @@ build/
 *.key
 
 # Local sandbox data & artifacts
+.vercel/
 .sandbox-data/
 playwright-report/
 test-results/

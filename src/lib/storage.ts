@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import fs from "fs";
+import os from "os";
 import path from "path";
 import { getEnv } from "./env";
 
@@ -119,7 +120,8 @@ export function saveSandboxObject(
   key: string,
   data: Buffer,
 ): string {
-  const baseDir = path.resolve(process.cwd(), ".sandbox-data", "storage", visibility);
+  const baseRoot = process.env.VERCEL === "1" ? os.tmpdir() : process.cwd();
+  const baseDir = path.resolve(baseRoot, ".sandbox-data", "storage", visibility);
   const safeKey = key.replace(/[^a-zA-Z0-9._/-]/g, "_");
   const fullPath = path.join(baseDir, safeKey);
   fs.mkdirSync(path.dirname(fullPath), { recursive: true });
