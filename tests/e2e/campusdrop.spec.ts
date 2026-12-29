@@ -32,13 +32,18 @@ test.describe("CampusDrop E2E & Visual Audit", () => {
     const routes = [
       { path: "/", name: "home" },
       { path: "/colleges", name: "colleges" },
+      { path: "/colleges/uwa-perth", name: "college-uwa" },
       { path: "/gallery", name: "gallery" },
       { path: "/customize", name: "customize" },
       { path: "/cart", name: "cart" },
       { path: "/drop/iitb-powai-420-hoodie", name: "drop" },
       { path: "/orders/ord_demo_101/track", name: "track" },
       { path: "/admin", name: "admin" },
+      { path: "/portal/vendor", name: "vendor" },
     ];
+
+    const pageErrors: string[] = [];
+    page.on("pageerror", (err) => pageErrors.push(err.message));
 
     // Desktop 1440x900 Light
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -51,6 +56,7 @@ test.describe("CampusDrop E2E & Visual Audit", () => {
       expect(hasOverflow).toBe(false);
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, `desktop-light-${r.name}.png`) });
     }
+    expect(pageErrors).toEqual([]);
 
     // Desktop 1440x900 Dark on Home & Cart
     await page.goto("/", { waitUntil: "networkidle" });

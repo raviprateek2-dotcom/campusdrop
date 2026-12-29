@@ -147,8 +147,9 @@ describe("Commerce, MOQ Locks, RBAC & Webhook Idempotency Integration", () => {
     const d2 = (await second.json()) as { deduplicated: boolean };
     expect(d2.deduplicated).toBe(true);
 
-    const ledger = await dbQuery("SELECT * FROM ledger_entries WHERE provider_ref = 'evt_rzp_dedup_001'");
-    expect(ledger.rows.length).toBe(1);
+    const ledger = await dbQuery("SELECT entry_type FROM ledger_entries WHERE provider_ref IN ('evt_rzp_dedup_001', 'cn_evt_rzp_dedup_001')");
+    expect(ledger.rows.length).toBe(2);
+    expect(ledger.rows.map((r) => r.entry_type).sort()).toEqual(["CREDIT_NOTE", "REFUND"]);
   });
 
   it("locks MOQ atomically when reaching moq_target", async () => {
