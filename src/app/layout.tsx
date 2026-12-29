@@ -28,7 +28,11 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.APP_URL || "https://campusdrop-v5-ten.vercel.app"),
   title: "CampusDrop — Editorial Heavyweight Campus Atelier",
+  icons: {
+    icon: "/icon.svg",
+  },
   description:
     "240–420 GSM campus apparel, deterministic 3D UV garment studio, Nano Banana lookbooks, server-locked bulk GST pricing, and split campus-hub tracking.",
 };

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, use } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Lock, Clock, Layers } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 
@@ -90,10 +91,13 @@ export default function DropDetailPage({ params }: { params: Promise<{ slug: str
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 grid gap-10 lg:grid-cols-12">
       <div className="lg:col-span-5">
-        <img
+        <Image
           src={drop.preview_url}
           alt={drop.title}
-          className="w-full h-96 object-contain rounded-2xl card-surface p-6"
+          width={900}
+          height={1120}
+          priority
+          className="w-full aspect-[900/1120] object-contain card-surface p-4"
         />
       </div>
 

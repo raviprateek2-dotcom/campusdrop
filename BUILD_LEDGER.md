@@ -1,4 +1,4 @@
-# CampusDrop v7.1 — Build Progress Ledger
+# CampusDrop v8 — Build Progress Ledger
 
 **Branch:** `feat/campusdrop-v7-nostalgia`  
 **Completed:** 2026-12-29
@@ -7,7 +7,6 @@
 
 | Milestone | Status | Files Created / Modified | Gate Results | Open / Closed Risks |
 | --- | --- | --- | --- | --- |
-| M1: Migrations, Rate-Limit & Worker SIGTERM | **DONE** | `src/db/migrations/0001_v7_nostalgia.{up,down}.sql`, `src/lib/rate-limit.ts`, `src/lib/moderation.ts`, `src/worker/index.ts` | `tsc --noEmit` exit `0` | Closed: Graceful `SIGTERM`/`SIGINT` draining, sliding-window rate limits, versioned SQL migrations. |
-| M2: COD/FX/PIN & Memory Wall API | **DONE** | `src/db/client.ts`, `src/db/seed.ts`, `src/lib/pricing.ts`, `src/app/api/colleges/[slug]/memories/route.ts` | `20/20` Vitest passing | Closed: COD gated on personalized items, explicit FX USD rounding, 6-digit India PIN validation, isolated E2E fixture drop (`drp_e2e_sandbox`). |
-| M3: College Shrine, Emotion Presets & Docker | **DONE** | `src/components/CollegeShrineClient.tsx`, `src/app/colleges/[slug]/page.tsx`, `src/app/colleges/page.tsx`, `src/app/customize/page.tsx`, `src/app/gallery/page.tsx`, `src/app/cart/page.tsx`, `Dockerfile`, `docker-compose.yml` | `npm run build` + `docker compose config` exit `0` | Closed: Non-root `USER node` in Docker, Redis AOF persistence, Era Scrubber, Web Audio Sound Capsule, Emotion Presets & Secret Zones. |
-| M4: Playwright Audit & Final Docs | **DONE** | `tests/unit/v7-nostalgia-ugc-cod.test.ts`, `BUILD_LEDGER.md`, `LAUNCH_REPORT.md` | `3/3` Playwright E2E passing (`E2E=0`) | Open host constraint: `oxlint.exe` blocked by Windows App Control locally; configured in `.github/workflows/ci.yml` on `ubuntu-latest`. |
+| v8-M1: Per-College Media Manifest & Verifier | **DONE** | `src/lib/media/nano-banana.ts`, `src/lib/media/resolve-media.ts`, `scripts/generate-nano-banana-assets.ts`, `scripts/verify-media-manifest.ts`, `public/media/manifest.json`, `public/media/colleges/*` | `verify-media-manifest.ts` exit `0` (13 colleges, 65 unique slots, 9 gallery items) | Closed: Zero duplicate or missing local media files. |
+| v8-M2: Image Hygiene & Click Binding | **DONE** | `next.config.ts`, `src/app/layout.tsx`, `src/app/icon.svg`, `src/app/colleges/page.tsx`, `src/app/colleges/[slug]/page.tsx`, `src/app/gallery/page.tsx`, `src/app/drop/[slug]/page.tsx`, `src/app/admin/page.tsx`, `src/app/portal/vendor/page.tsx`, `src/db/seed.ts` | `npm run build` exit `0` | Closed: Fixed `/icon.svg` 404, unauthenticated 401 console noise, and `drp_e2e_sandbox` FK seed order. |
+| v8-M3: Automated Image & Journey Audit | **DONE** | `tests/e2e/journey-and-images.spec.ts`, `tests/unit/nano-banana-manifest.test.ts` | `vitest` `20/20` (`exit 0`), `playwright` `5/5` (`exit 0`) | Open host constraint: `oxlint.exe` blocked by Windows App Control locally; configured in `.github/workflows/ci.yml` on `ubuntu-latest`. |

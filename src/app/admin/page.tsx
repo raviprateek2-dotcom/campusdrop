@@ -16,10 +16,12 @@ export default function AdminPage() {
   const loadAdmin = async () => {
     const h = await fetch("/api/health").then((r) => r.json());
     setHealth(h as Record<string, unknown>);
-    const res = await fetch("/api/admin/takedown");
-    if (res.ok) {
-      const d = (await res.json()) as { logs: typeof logs };
-      setLogs(d.logs);
+    if (user?.role === "ADMIN") {
+      const res = await fetch("/api/admin/takedown");
+      if (res.ok) {
+        const d = (await res.json()) as { logs: typeof logs };
+        setLogs(d.logs);
+      }
     }
   };
 

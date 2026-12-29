@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Palette, ShoppingBag, ShieldAlert, Box, X } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { GarmentStageClient } from "@/components/three/GarmentStageClient";
@@ -154,10 +155,12 @@ export default function GalleryPage() {
                 </span>
               </div>
 
-              <img
+              <Image
                 src={item.preview_url}
                 alt={item.title}
-                className="w-full h-56 object-contain rounded-lg elevated-surface p-3"
+                width={900}
+                height={1120}
+                className="w-full aspect-[900/1120] object-contain elevated-surface p-2"
               />
 
               <div>

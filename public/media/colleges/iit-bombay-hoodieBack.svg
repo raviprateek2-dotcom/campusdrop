@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1120" width="900" height="1120">
+  <defs>
+    <linearGradient id="bg-col_iitb-hoodieBack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E1014"/>
+      <stop offset="100%" stop-color="#14161B" stop-opacity="0.32"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1120" fill="url(#bg-col_iitb-hoodieBack)"/>
+  <rect x="36" y="36" width="828" height="1048" fill="none" stroke="#B91C1C" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="64" y="88" font-family="Georgia, serif" font-size="18" letter-spacing="4" fill="#A9B0BE">IIT BOMBAY • HOODIEBACK</text>
+  <text x="836" y="88" text-anchor="end" font-family="monospace" font-size="14" fill="#B91C1C">OFFICIAL_MOU</text>
+  <path d="M260 220 L350 185 Q450 220 550 185 L640 220 L735 375 L650 430 L610 350 L610 830 L290 830 L290 350 L250 430 L165 375 Z" fill="#14161B" stroke="#B91C1C" stroke-width="3"/>
+  <rect x="335" y="355" width="230" height="165" fill="none" stroke="#B91C1C" stroke-dasharray="6 4" stroke-width="1.5"/>
+  <text x="450" y="425" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="24" fill="#F6F3EC" letter-spacing="2">IIT BOMBAY HOODIEBACK</text>
+  <text x="450" y="462" text-anchor="middle" font-family="monospace" font-size="13" fill="#B91C1C">CUSTOM HOODIEBACK • SEED 700603</text>
+  <line x1="64" y1="965" x2="836" y2="965" stroke="#B91C1C" stroke-opacity="0.35"/>
+  <text x="64" y="1008" font-family="Georgia, serif" font-size="26" fill="#F6F3EC">IIT Bombay hoodieBack</text>
+  <text x="64" y="1042" font-family="monospace" font-size="13" fill="#A9B0BE">NANO BANANA CUSTOM ASSET • 900x1120 • WATERMARKED PREVIEW</text>
+</svg>

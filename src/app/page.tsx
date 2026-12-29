@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowRight, CheckCircle2, Layers, Shield, Truck, Building2, Palette } from "lucide-react";
 import { GarmentStageClient } from "@/components/three/GarmentStageClient";
@@ -208,10 +209,12 @@ export default function HomePage() {
                     {item.mou_badge === "OFFICIAL_MOU" ? "Official MOU" : "Campus-Inspired"}
                   </span>
                 </div>
-                <img
+                <Image
                   src={item.preview_url}
                   alt={item.title}
-                  className="w-full h-56 object-contain elevated-surface p-2 mb-3"
+                  width={900}
+                  height={1120}
+                  className="w-full aspect-[900/1120] object-contain elevated-surface p-2 mb-3"
                 />
                 <h3 className="font-serif text-lg font-semibold">{item.title}</h3>
                 <p className="text-xs font-mono" style={{ color: "var(--text-secondary)" }}>

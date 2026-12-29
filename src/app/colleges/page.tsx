@@ -2,7 +2,9 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Search, PlusCircle, Building2 } from "lucide-react";
+import { resolveCollegeMedia } from "@/lib/media/resolve-media";
 
 interface College {
   id: string;
@@ -181,9 +183,16 @@ export default function CollegesPage() {
             return c.name.toUpperCase().includes(groupFilter) || c.short_name.toUpperCase().includes(groupFilter);
           })
           .map((c) => (
-          <div key={c.id} className="rounded-xl p-5 card-surface flex flex-col justify-between gap-3">
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs">
+            <div key={c.id} className="rounded-xl p-5 card-surface flex flex-col justify-between gap-3">
+              <div className="space-y-2.5">
+                <Image
+                  src={resolveCollegeMedia(c.slug, "hero")}
+                  alt={`${c.name} Hero Plate`}
+                  width={900}
+                  height={1120}
+                  className="w-full aspect-[900/1120] object-contain elevated-surface"
+                />
+                <div className="flex items-center justify-between text-xs">
                 <span className="font-mono font-bold">{c.short_name}</span>
                 <span
                   className="rounded px-2 py-0.5 text-[10px] font-bold"

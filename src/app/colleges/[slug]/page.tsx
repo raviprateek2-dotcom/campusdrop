@@ -1,9 +1,11 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { dbQuery } from "@/db/client";
 import { ensureSeeded } from "@/db/seed";
 import { CollegeShrineClient } from "@/components/CollegeShrineClient";
+import { resolveCollegeMedia } from "@/lib/media/resolve-media";
 
 export default async function CollegeDetailPage({
   params,
@@ -24,7 +26,12 @@ export default async function CollegeDetailPage({
     mou_status: string;
     tier: string;
     verification_status: string;
-  }>("SELECT * FROM colleges WHERE slug = $1 OR id = $1 LIMIT 1", [slug]);
+  }>(
+    `SELECT * FROM colleges
+     WHERE slug = $1 OR id = $1 OR ($1 = 'uwa' AND slug = 'uwa-perth')
+     LIMIT 1`,
+    [slug],
+  );
 
   const college = colRes.rows[0];
   if (!college) notFound();
@@ -72,6 +79,24 @@ export default async function CollegeDetailPage({
         </div>
       </div>
 
+      <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {(["hero", "campus", "hoodieFront", "hoodieBack", "teeFront"] as const).map((slot, idx) => (
+          <div key={slot} className="card-surface p-2 space-y-1">
+            <Image
+              src={resolveCollegeMedia(college.slug, slot)}
+              alt={`${college.short_name} ${slot}`}
+              width={900}
+              height={1120}
+              priority={idx === 0}
+              className="w-full aspect-[900/1120] object-contain elevated-surface"
+            />
+            <div className="text-[10px] font-mono uppercase text-center" style={{ color: "var(--text-secondary)" }}>
+              {slot}
+            </div>
+          </div>
+        ))}
+      </div>
+
       <div className="space-y-4">
         <h2 className="text-xl font-serif font-semibold">Active &amp; Archive Drops</h2>
         {dropsRes.rows.length === 0 ? (
@@ -81,14 +106,28 @@ export default async function CollegeDetailPage({
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {dropsRes.rows.map((d) => (
-              <Link key={d.id} href={`/drop/${d.slug}`} className="card-surface p-5 space-y-3 block hover:opacity-90">
-                <img src={d.preview_url} alt={d.title} className="w-full h-56 object-contain elevated-surface p-3" />
+              <div key={d.id} className="card-surface p-5 space-y-3">
+                <Image
+                  src={d.preview_url}
+                  alt={d.title}
+                  width={900}
+                  height={1120}
+                  className="w-full aspect-[900/1120] object-contain elevated-surface p-2"
+                />
                 <div className="text-xs font-mono" style={{ color: "var(--text-secondary)" }}>
                   {d.garment} • {d.gsm} GSM
                 </div>
                 <div className="font-serif text-lg font-semibold">{d.title}</div>
-                <div className="text-sm font-mono">₹{Number(d.base_price_inr).toLocaleString("en-IN")}</div>
-              </Link>
+                <div className="flex items-center justify-between pt-2 text-xs font-mono">
+                  <span>₹{Number(d.base_price_inr).toLocaleString("en-IN")}</span>
+                  <div className="flex gap-3">
+                    <Link href={`/drop/${d.slug}`} className="underline">Drop</Link>
+                    <Link href={`/customize?college=${encodeURIComponent(college.id)}&drop=${encodeURIComponent(d.slug)}&garment=${d.garment}&gsm=${d.gsm}`} className="underline">
+                      Customize →
+                    </Link>
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         )}

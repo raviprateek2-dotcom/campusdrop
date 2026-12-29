@@ -7,8 +7,16 @@ export async function ensureSeeded(): Promise<void> {
   seededPromise = (async () => {
     await ensureSchema();
 
+    const cutoffFuture = new Date(Date.now() + 1000 * 60 * 60 * 24 * 6).toISOString();
+
     const existing = await dbQuery<{ count: string }>("SELECT COUNT(*)::text AS count FROM colleges");
     if (Number(existing.rows[0]?.count ?? 0) > 0) {
+      await dbQuery(
+        `INSERT INTO drops (id, slug, title, college_id, garment, gsm, fit, base_price_inr, moq_target, current_orders, cutoff_at, status, takedown_active, preview_url, print_master_key, aesthetic, mou_badge)
+         VALUES ('drp_e2e_sandbox', 'e2e-sandbox-drop', 'E2E Isolated Fixture Drop', 'col_iitb', 'TEE', 240, 'REGULAR_UNISEX', 799, 10, 2, $1, 'OPEN', false, '/media/plates/iitb-powai-archive.svg', 'masters/drp_e2e_sandbox/press.json', 'Heritage', 'CAMPUS_INSPIRED')
+         ON CONFLICT (id) DO NOTHING`,
+        [cutoffFuture],
+      );
       return;
     }
 
@@ -53,8 +61,6 @@ export async function ensureSeeded(): Promise<void> {
         [c[0], c[1], c[2], c[3], JSON.stringify(c[4]), c[5], c[6], c[7], c[8], c[9], c[10], c[11], c[12]],
       );
     }
-
-    const cutoffFuture = new Date(Date.now() + 1000 * 60 * 60 * 24 * 6).toISOString();
 
     const drops = [
       ["drp_iitb_420", "iitb-powai-420-hoodie", "Powai Heritage 420 GSM Boxy Hoodie", "col_iitb", "HOODIE", 420, "OVERSIZED_BOXY", 2299, 25, 21, cutoffFuture, "OPEN", false, "/media/plates/iitb-powai-archive.svg", "masters/drp_iitb_420/press.json", "Heritage", "OFFICIAL_MOU"],

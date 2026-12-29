@@ -3,230 +3,173 @@ import fs from "fs";
 import path from "path";
 import { getEnv } from "@/lib/env";
 
-export interface NanoBananaAssetSpec {
-  id: string;
-  slug: string;
+export type MediaSlot = "hero" | "campus" | "hoodieFront" | "hoodieBack" | "teeFront";
+
+export interface CollegeMediaSpec {
+  collegeSlug: string;
   collegeId: string;
   institution: string;
-  collection: string;
-  garment: "HOODIE" | "TEE" | "POLO" | "SWEATSHIRT";
-  gsm: number;
-  aesthetic: "Heritage" | "Architectural" | "Retro" | "Fest";
-  palette: {
-    primary: string;
-    accent: string;
-    surface: string;
-  };
-  prompt: string;
-  seed: number;
-  dimensions: { width: number; height: number };
+  primary: string;
+  accent: string;
+  surface: string;
   rights_basis: "OFFICIAL_MOU" | "CAMPUS_INSPIRED";
 }
 
-export interface NanoBananaManifestEntry extends NanoBananaAssetSpec {
-  publicPath: string;
-  checksum: string;
-  generator: "nano-banana-api" | "deterministic-editorial-plate";
-  generatedAt: string;
+export interface CollegeManifestRecord {
+  collegeId: string;
+  collegeSlug: string;
+  institution: string;
+  rights_basis: "OFFICIAL_MOU" | "CAMPUS_INSPIRED";
+  slots: Record<MediaSlot, {
+    publicPath: string;
+    checksum: string;
+    seed: number;
+    dimensions: { width: number; height: number };
+    prompt: string;
+  }>;
 }
 
-export const LUXURY_ASSET_CATALOG: NanoBananaAssetSpec[] = [
-  {
-    id: "nb_uwa_crawley",
-    slug: "uwa-crawley-heritage",
-    collegeId: "col_uwa",
-    institution: "UWA Perth",
-    collection: "Crawley Heritage",
-    garment: "HOODIE",
-    gsm: 420,
-    aesthetic: "Heritage",
-    palette: { primary: "#003087", accent: "#DAAA00", surface: "#0E1624" },
-    prompt: "Editorial luxury lookbook studio photograph of a 420 GSM navy boxy hoodie with gold bullion crest embroidery, soft limestone shadow, 85mm medium format.",
-    seed: 191101,
-    dimensions: { width: 900, height: 1120 },
-    rights_basis: "OFFICIAL_MOU",
-  },
-  {
-    id: "nb_uwa_winthrop",
-    slug: "uwa-winthrop-architectural",
-    collegeId: "col_uwa",
-    institution: "UWA Perth",
-    collection: "Winthrop Architectural",
-    garment: "TEE",
-    gsm: 240,
-    aesthetic: "Architectural",
-    palette: { primary: "#1B2A4A", accent: "#C5A059", surface: "#F2EFE9" },
-    prompt: "Minimalist architectural fashion editorial of 240 GSM ecru heavyweight tee featuring Winthrop Hall colonnade linework in deep navy puff ink.",
-    seed: 191102,
-    dimensions: { width: 900, height: 1120 },
-    rights_basis: "OFFICIAL_MOU",
-  },
-  {
-    id: "nb_uwa_retro",
-    slug: "uwa-campus-life-retro",
-    collegeId: "col_uwa",
-    institution: "UWA Perth",
-    collection: "Campus Life Retro",
-    garment: "POLO",
-    gsm: 240,
-    aesthetic: "Retro",
-    palette: { primary: "#002B5C", accent: "#E0A82E", surface: "#141923" },
-    prompt: "1990s varsity knit pique polo in deep Crawley navy with gold tipped collar, analog film grain, editorial lighting.",
-    seed: 191103,
-    dimensions: { width: 900, height: 1120 },
-    rights_basis: "OFFICIAL_MOU",
-  },
-  {
-    id: "nb_iimk_hilltop",
-    slug: "iimk-hilltop-heritage",
-    collegeId: "col_iimk",
-    institution: "IIM Kozhikode",
-    collection: "Hilltop Heritage",
-    garment: "HOODIE",
-    gsm: 420,
-    aesthetic: "Heritage",
-    palette: { primary: "#4A1822", accent: "#C9A24D", surface: "#130D10" },
-    prompt: "Luxury editorial lookbook plate of 420 GSM deep maroon fleece hoodie with antique gold crest, monsoon mist lighting.",
-    seed: 199601,
-    dimensions: { width: 900, height: 1120 },
-    rights_basis: "OFFICIAL_MOU",
-  },
-  {
-    id: "nb_iimk_kampus",
-    slug: "iimk-gods-own-kampus",
-    collegeId: "col_iimk",
-    institution: "IIM Kozhikode",
-    collection: "God's Own Kampus",
-    garment: "SWEATSHIRT",
-    gsm: 350,
-    aesthetic: "Heritage",
-    palette: { primary: "#123524", accent: "#D4AF37", surface: "#0B1611" },
-    prompt: "350 GSM forest green loopback crewneck with golden typography 'God's Own Kampus', tailored drape, luxury fashion campaign.",
-    seed: 199602,
-    dimensions: { width: 900, height: 1120 },
-    rights_basis: "OFFICIAL_MOU",
-  },
-  {
-    id: "nb_iimk_club",
-    slug: "iimk-the-kampus-club",
-    collegeId: "col_iimk",
-    institution: "IIM Kozhikode",
-    collection: "The Kampus Club",
-    garment: "TEE",
-    gsm: 240,
-    aesthetic: "Architectural",
-    palette: { primary: "#3B131C", accent: "#E5C158", surface: "#F4F0E8" },
-    prompt: "240 GSM combed cotton boxy tee in bone ivory with maroon & gold crest, museum gallery plinth backdrop.",
-    seed: 199603,
-    dimensions: { width: 900, height: 1120 },
-    rights_basis: "OFFICIAL_MOU",
-  },
-  {
-    id: "nb_iitb_powai",
-    slug: "iitb-powai-archive",
-    collegeId: "col_iitb",
-    institution: "IIT Bombay",
-    collection: "Powai Archive '26",
-    garment: "HOODIE",
-    gsm: 420,
-    aesthetic: "Heritage",
-    palette: { primary: "#14161B", accent: "#B91C1C", surface: "#0E1014" },
-    prompt: "420 GSM obsidian charcoal boxy hoodie with tonal crimson chainstitch embroidery, architectural studio shadows.",
-    seed: 195801,
-    dimensions: { width: 900, height: 1120 },
-    rights_basis: "OFFICIAL_MOU",
-  },
-  {
-    id: "nb_srcc_brick",
-    slug: "srcc-red-brick-atelier",
-    collegeId: "col_srcc",
-    institution: "SRCC • DU",
-    collection: "Red Brick Atelier",
-    garment: "TEE",
-    gsm: 240,
-    aesthetic: "Architectural",
-    palette: { primary: "#7F1D1D", accent: "#D6CFC2", surface: "#F6F3EC" },
-    prompt: "240 GSM ivory boxy tee with SRCC North Campus colonnade blueprint, warm editorial daylight.",
-    seed: 192601,
-    dimensions: { width: 900, height: 1120 },
-    rights_basis: "OFFICIAL_MOU",
-  },
-  {
-    id: "nb_nitt_fest",
-    slug: "nitt-festember-retro",
-    collegeId: "col_nitt",
-    institution: "NIT Trichy",
-    collection: "Festember '98",
-    garment: "TEE",
-    gsm: 220,
-    aesthetic: "Fest",
-    palette: { primary: "#0F172A", accent: "#38BDF8", surface: "#090D16" },
-    prompt: "220 GSM midnight navy festival tee with geometric silver-blue halftone print, runway spotlight.",
-    seed: 196401,
-    dimensions: { width: 900, height: 1120 },
-    rights_basis: "OFFICIAL_MOU",
-  },
-  {
-    id: "nb_miranda_terrace",
-    slug: "miranda-terrace-pique",
-    collegeId: "col_miranda",
-    institution: "Miranda House • DU",
-    collection: "Terrace Pique",
-    garment: "POLO",
-    gsm: 240,
-    aesthetic: "Retro",
-    palette: { primary: "#9A3412", accent: "#FDE68A", surface: "#1F130E" },
-    prompt: "240 GSM terracotta pique knit polo with heritage cream crest, editorial portrait framing.",
-    seed: 194801,
-    dimensions: { width: 900, height: 1120 },
-    rights_basis: "CAMPUS_INSPIRED",
-  },
+export interface GalleryManifestRecord {
+  id: string;
+  slug: string;
+  title: string;
+  collegeId: string;
+  collegeSlug: string;
+  garment: "HOODIE" | "TEE" | "POLO" | "SWEATSHIRT";
+  gsm: number;
+  fit: "OVERSIZED_BOXY" | "REGULAR_UNISEX" | "FITTED_WOMENS";
+  colorName: string;
+  colorHex: string;
+  aesthetic: "Heritage" | "Architectural" | "Retro" | "Fest";
+  rightsBasis: "OFFICIAL_MOU" | "CAMPUS_INSPIRED";
+  consentVerified: boolean;
+  publicPath: string;
+  shopDeepLink: string;
+  checksum: string;
+  seed: number;
+  dimensions: { width: number; height: number };
+}
+
+export const COLLEGE_SPECS: CollegeMediaSpec[] = [
+  { collegeId: "col_du", collegeSlug: "du", institution: "University of Delhi", primary: "#4C1D95", accent: "#EAB308", surface: "#130F26", rights_basis: "OFFICIAL_MOU" },
+  { collegeId: "col_srcc", collegeSlug: "srcc-du", institution: "SRCC • DU", primary: "#7F1D1D", accent: "#D6CFC2", surface: "#F6F3EC", rights_basis: "OFFICIAL_MOU" },
+  { collegeId: "col_hindu", collegeSlug: "hindu-du", institution: "Hindu College • DU", primary: "#78350F", accent: "#FCD34D", surface: "#1A120B", rights_basis: "CAMPUS_INSPIRED" },
+  { collegeId: "col_miranda", collegeSlug: "miranda-house-du", institution: "Miranda House • DU", primary: "#9A3412", accent: "#FDE68A", surface: "#1F130E", rights_basis: "OFFICIAL_MOU" },
+  { collegeId: "col_stephens", collegeSlug: "st-stephens-du", institution: "St. Stephen's • DU", primary: "#881337", accent: "#E2E8F0", surface: "#190B12", rights_basis: "CAMPUS_INSPIRED" },
+  { collegeId: "col_lsr", collegeSlug: "lsr-du", institution: "LSR • DU", primary: "#1E3A8A", accent: "#FBBF24", surface: "#0E1629", rights_basis: "OFFICIAL_MOU" },
+  { collegeId: "col_iitb", collegeSlug: "iit-bombay", institution: "IIT Bombay", primary: "#14161B", accent: "#B91C1C", surface: "#0E1014", rights_basis: "OFFICIAL_MOU" },
+  { collegeId: "col_iitd", collegeSlug: "iit-delhi", institution: "IIT Delhi", primary: "#1E293B", accent: "#F97316", surface: "#0F172A", rights_basis: "OFFICIAL_MOU" },
+  { collegeId: "col_iitm", collegeSlug: "iit-madras", institution: "IIT Madras", primary: "#064E3B", accent: "#F59E0B", surface: "#0A1B16", rights_basis: "CAMPUS_INSPIRED" },
+  { collegeId: "col_nitt", collegeSlug: "nit-trichy", institution: "NIT Tiruchirappalli", primary: "#0F172A", accent: "#38BDF8", surface: "#090D16", rights_basis: "OFFICIAL_MOU" },
+  { collegeId: "col_iimk", collegeSlug: "iim-kozhikode", institution: "IIM Kozhikode", primary: "#4A1822", accent: "#C9A24D", surface: "#130D10", rights_basis: "OFFICIAL_MOU" },
+  { collegeId: "col_iima", collegeSlug: "iim-ahmedabad", institution: "IIM Ahmedabad", primary: "#7C2D12", accent: "#F5F2EB", surface: "#1C100B", rights_basis: "CAMPUS_INSPIRED" },
+  { collegeId: "col_uwa", collegeSlug: "uwa-perth", institution: "UWA Perth", primary: "#003087", accent: "#DAAA00", surface: "#0E1624", rights_basis: "OFFICIAL_MOU" },
 ];
 
-export function renderEditorialPlateSvg(spec: NanoBananaAssetSpec): string {
-  const isLightSurface = spec.palette.surface.toUpperCase().startsWith("#F");
-  const fg = isLightSurface ? "#11141A" : "#F6F3EC";
-  const muted = isLightSurface ? "#525866" : "#A9B0BE";
+export const GALLERY_SPECS: Array<Omit<GalleryManifestRecord, "publicPath" | "checksum" | "dimensions" | "shopDeepLink">> = [
+  { id: "gal_1", slug: "uwa-crawley-heritage", title: "Crawley Heritage 420 GSM", collegeId: "col_uwa", collegeSlug: "uwa-perth", garment: "HOODIE", gsm: 420, fit: "OVERSIZED_BOXY", colorName: "Crawley Navy", colorHex: "#003087", aesthetic: "Heritage", rightsBasis: "OFFICIAL_MOU", consentVerified: true, seed: 191101 },
+  { id: "gal_2", slug: "uwa-winthrop-architectural", title: "Winthrop Architectural 240 GSM", collegeId: "col_uwa", collegeSlug: "uwa-perth", garment: "TEE", gsm: 240, fit: "OVERSIZED_BOXY", colorName: "Limestone Ecru", colorHex: "#F2EFE9", aesthetic: "Architectural", rightsBasis: "OFFICIAL_MOU", consentVerified: true, seed: 191102 },
+  { id: "gal_3", slug: "iimk-hilltop-heritage", title: "Hilltop Heritage 420 GSM", collegeId: "col_iimk", collegeSlug: "iim-kozhikode", garment: "HOODIE", gsm: 420, fit: "OVERSIZED_BOXY", colorName: "Kampus Maroon", colorHex: "#4A1822", aesthetic: "Heritage", rightsBasis: "OFFICIAL_MOU", consentVerified: true, seed: 199601 },
+  { id: "gal_4", slug: "iimk-gods-own-kampus", title: "God's Own Kampus 350 GSM", collegeId: "col_iimk", collegeSlug: "iim-kozhikode", garment: "SWEATSHIRT", gsm: 350, fit: "REGULAR_UNISEX", colorName: "Malabar Forest", colorHex: "#123524", aesthetic: "Heritage", rightsBasis: "OFFICIAL_MOU", consentVerified: true, seed: 199602 },
+  { id: "gal_5", slug: "iimk-the-kampus-club", title: "The Kampus Club 240 GSM", collegeId: "col_iimk", collegeSlug: "iim-kozhikode", garment: "TEE", gsm: 240, fit: "OVERSIZED_BOXY", colorName: "Bone Ivory", colorHex: "#F4F0E8", aesthetic: "Architectural", rightsBasis: "OFFICIAL_MOU", consentVerified: true, seed: 199603 },
+  { id: "gal_6", slug: "iitb-powai-archive", title: "Powai Archive '26 Heavyweight", collegeId: "col_iitb", collegeSlug: "iit-bombay", garment: "HOODIE", gsm: 420, fit: "OVERSIZED_BOXY", colorName: "Obsidian Charcoal", colorHex: "#14161B", aesthetic: "Heritage", rightsBasis: "OFFICIAL_MOU", consentVerified: true, seed: 195801 },
+  { id: "gal_7", slug: "srcc-red-brick-atelier", title: "Red Brick Atelier 240 GSM", collegeId: "col_srcc", collegeSlug: "srcc-du", garment: "TEE", gsm: 240, fit: "OVERSIZED_BOXY", colorName: "Bone Ecru", colorHex: "#F6F3EC", aesthetic: "Architectural", rightsBasis: "OFFICIAL_MOU", consentVerified: true, seed: 192601 },
+  { id: "gal_8", slug: "nitt-festember-retro", title: "Festember '98 Synth Tee", collegeId: "col_nitt", collegeSlug: "nit-trichy", garment: "TEE", gsm: 220, fit: "REGULAR_UNISEX", colorName: "Midnight Navy", colorHex: "#0F172A", aesthetic: "Fest", rightsBasis: "OFFICIAL_MOU", consentVerified: true, seed: 196401 },
+  { id: "gal_9", slug: "miranda-terrace-pique", title: "Miranda Terrace Pique Polo", collegeId: "col_miranda", collegeSlug: "miranda-house-du", garment: "POLO", gsm: 240, fit: "FITTED_WOMENS", colorName: "Terracotta Clay", colorHex: "#9A3412", aesthetic: "Retro", rightsBasis: "CAMPUS_INSPIRED", consentVerified: true, seed: 194801 },
+];
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${spec.dimensions.width} ${spec.dimensions.height}" width="${spec.dimensions.width}" height="${spec.dimensions.height}">
+function renderPlateSvg(params: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  primary: string;
+  accent: string;
+  surface: string;
+  badge: string;
+  seed: number;
+}): string {
+  const isLight = params.surface.toUpperCase().startsWith("#F");
+  const fg = isLight ? "#11141A" : "#F6F3EC";
+  const muted = isLight ? "#4A4D55" : "#A9B0BE";
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1120" width="900" height="1120">
   <defs>
-    <linearGradient id="bg-${spec.id}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="${spec.palette.surface}"/>
-      <stop offset="100%" stop-color="${spec.palette.primary}" stop-opacity="0.28"/>
+    <linearGradient id="bg-${params.id}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${params.surface}"/>
+      <stop offset="100%" stop-color="${params.primary}" stop-opacity="0.32"/>
     </linearGradient>
-    <radialGradient id="spot-${spec.id}" cx="50%" cy="42%" r="55%">
-      <stop offset="0%" stop-color="${spec.palette.accent}" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="transparent"/>
-    </radialGradient>
   </defs>
-  <rect width="100%" height="100%" fill="url(#bg-${spec.id})"/>
-  <rect width="100%" height="100%" fill="url(#spot-${spec.id})"/>
-  <rect x="36" y="36" width="${spec.dimensions.width - 72}" height="${spec.dimensions.height - 72}" fill="none" stroke="${spec.palette.accent}" stroke-opacity="0.45" stroke-width="1.5"/>
-  <text x="64" y="88" font-family="Georgia, serif" font-size="18" letter-spacing="4" fill="${muted}">${spec.institution.toUpperCase()} • ${spec.aesthetic.toUpperCase()}</text>
-  <text x="${spec.dimensions.width - 64}" y="88" text-anchor="end" font-family="monospace" font-size="14" fill="${spec.palette.accent}">${spec.rights_basis}</text>
-  <path d="M260 220 L350 185 Q450 220 550 185 L640 220 L735 375 L650 430 L610 350 L610 830 L290 830 L290 350 L250 430 L165 375 Z" fill="${spec.palette.primary}" stroke="${spec.palette.accent}" stroke-width="3"/>
-  <rect x="335" y="355" width="230" height="165" fill="none" stroke="${spec.palette.accent}" stroke-dasharray="6 4" stroke-width="1.5"/>
-  <text x="450" y="425" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="26" fill="#F6F3EC" letter-spacing="2">${spec.collection.toUpperCase()}</text>
-  <text x="450" y="462" text-anchor="middle" font-family="monospace" font-size="14" fill="${spec.palette.accent}">${spec.garment} • ${spec.gsm} GSM • SEED ${spec.seed}</text>
-  <line x1="64" y1="965" x2="${spec.dimensions.width - 64}" y2="965" stroke="${spec.palette.accent}" stroke-opacity="0.35"/>
-  <text x="64" y="1008" font-family="Georgia, serif" font-size="26" fill="${fg}">${spec.collection}</text>
-  <text x="64" y="1042" font-family="monospace" font-size="13" fill="${muted}">NANO BANANA EDITORIAL PLATE • ${spec.dimensions.width}x${spec.dimensions.height} • WATERMARKED PREVIEW</text>
+  <rect width="900" height="1120" fill="url(#bg-${params.id})"/>
+  <rect x="36" y="36" width="828" height="1048" fill="none" stroke="${params.accent}" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="64" y="88" font-family="Georgia, serif" font-size="18" letter-spacing="4" fill="${muted}">${params.eyebrow}</text>
+  <text x="836" y="88" text-anchor="end" font-family="monospace" font-size="14" fill="${params.accent}">${params.badge}</text>
+  <path d="M260 220 L350 185 Q450 220 550 185 L640 220 L735 375 L650 430 L610 350 L610 830 L290 830 L290 350 L250 430 L165 375 Z" fill="${params.primary}" stroke="${params.accent}" stroke-width="3"/>
+  <rect x="335" y="355" width="230" height="165" fill="none" stroke="${params.accent}" stroke-dasharray="6 4" stroke-width="1.5"/>
+  <text x="450" y="425" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="24" fill="#F6F3EC" letter-spacing="2">${params.title.slice(0, 22).toUpperCase()}</text>
+  <text x="450" y="462" text-anchor="middle" font-family="monospace" font-size="13" fill="${params.accent}">${params.subtitle} • SEED ${params.seed}</text>
+  <line x1="64" y1="965" x2="836" y2="965" stroke="${params.accent}" stroke-opacity="0.35"/>
+  <text x="64" y="1008" font-family="Georgia, serif" font-size="26" fill="${fg}">${params.title}</text>
+  <text x="64" y="1042" font-family="monospace" font-size="13" fill="${muted}">NANO BANANA CUSTOM ASSET • 900x1120 • WATERMARKED PREVIEW</text>
 </svg>`;
 }
 
 export async function generateNanoBananaAssets(
   outDir = path.resolve(process.cwd(), "public", "media"),
-): Promise<NanoBananaManifestEntry[]> {
+): Promise<{ colleges: CollegeManifestRecord[]; gallery: GalleryManifestRecord[] }> {
   const env = getEnv();
   const platesDir = path.join(outDir, "plates");
+  const collegesDir = path.join(outDir, "colleges");
   fs.mkdirSync(platesDir, { recursive: true });
+  fs.mkdirSync(collegesDir, { recursive: true });
 
-  const entries: NanoBananaManifestEntry[] = [];
+  const collegeRecords: CollegeManifestRecord[] = [];
+  const slots: MediaSlot[] = ["hero", "campus", "hoodieFront", "hoodieBack", "teeFront"];
 
-  for (const spec of LUXURY_ASSET_CATALOG) {
+  for (let cIdx = 0; cIdx < COLLEGE_SPECS.length; cIdx++) {
+    const col = COLLEGE_SPECS[cIdx];
+    const slotMap = {} as CollegeManifestRecord["slots"];
+
+    for (let sIdx = 0; sIdx < slots.length; sIdx++) {
+      const slot = slots[sIdx];
+      const seed = 700000 + cIdx * 100 + sIdx;
+      const fileName = `${col.collegeSlug}-${slot}.svg`;
+      const svg = renderPlateSvg({
+        id: `${col.collegeId}-${slot}`,
+        eyebrow: `${col.institution.toUpperCase()} • ${slot.toUpperCase()}`,
+        title: `${col.institution} ${slot}`,
+        subtitle: `CUSTOM ${slot.toUpperCase()}`,
+        primary: col.primary,
+        accent: col.accent,
+        surface: col.surface,
+        badge: col.rights_basis,
+        seed,
+      });
+      const buf = Buffer.from(svg, "utf8");
+      fs.writeFileSync(path.join(collegesDir, fileName), buf);
+      slotMap[slot] = {
+        publicPath: `/media/colleges/${fileName}`,
+        checksum: crypto.createHash("sha256").update(buf).digest("hex"),
+        seed,
+        dimensions: { width: 900, height: 1120 },
+        prompt: `Luxury editorial ${slot} plate for ${col.institution}`,
+      };
+    }
+
+    collegeRecords.push({
+      collegeId: col.collegeId,
+      collegeSlug: col.collegeSlug,
+      institution: col.institution,
+      rights_basis: col.rights_basis,
+      slots: slotMap,
+    });
+  }
+
+  const galleryRecords: GalleryManifestRecord[] = [];
+  for (const g of GALLERY_SPECS) {
+    const col = COLLEGE_SPECS.find((c) => c.collegeId === g.collegeId) ?? COLLEGE_SPECS[0];
     let buffer: Buffer;
     let ext = "svg";
-    let generator: NanoBananaManifestEntry["generator"] = "deterministic-editorial-plate";
 
     if (env.NANO_BANANA_API_KEY) {
       try {
@@ -237,37 +180,73 @@ export async function generateNanoBananaAssets(
             Authorization: `Bearer ${env.NANO_BANANA_API_KEY}`,
           },
           body: JSON.stringify({
-            prompt: spec.prompt,
-            seed: spec.seed,
-            width: spec.dimensions.width,
-            height: spec.dimensions.height,
+            prompt: `${g.title} for ${col.institution}, ${g.garment} ${g.gsm} GSM`,
+            seed: g.seed,
+            width: 900,
+            height: 1120,
           }),
         });
         if (res.ok) {
           buffer = Buffer.from(await res.arrayBuffer());
           ext = "png";
-          generator = "nano-banana-api";
         } else {
-          buffer = Buffer.from(renderEditorialPlateSvg(spec), "utf8");
+          buffer = Buffer.from(
+            renderPlateSvg({
+              id: g.id,
+              eyebrow: `${col.institution.toUpperCase()} • ${g.aesthetic.toUpperCase()}`,
+              title: g.title,
+              subtitle: `${g.garment} • ${g.gsm} GSM`,
+              primary: g.colorHex,
+              accent: col.accent,
+              surface: col.surface,
+              badge: g.rightsBasis,
+              seed: g.seed,
+            }),
+            "utf8",
+          );
         }
       } catch {
-        buffer = Buffer.from(renderEditorialPlateSvg(spec), "utf8");
+        buffer = Buffer.from(
+          renderPlateSvg({
+            id: g.id,
+            eyebrow: `${col.institution.toUpperCase()} • ${g.aesthetic.toUpperCase()}`,
+            title: g.title,
+            subtitle: `${g.garment} • ${g.gsm} GSM`,
+            primary: g.colorHex,
+            accent: col.accent,
+            surface: col.surface,
+            badge: g.rightsBasis,
+            seed: g.seed,
+          }),
+          "utf8",
+        );
       }
     } else {
-      buffer = Buffer.from(renderEditorialPlateSvg(spec), "utf8");
+      buffer = Buffer.from(
+        renderPlateSvg({
+          id: g.id,
+          eyebrow: `${col.institution.toUpperCase()} • ${g.aesthetic.toUpperCase()}`,
+          title: g.title,
+          subtitle: `${g.garment} • ${g.gsm} GSM`,
+          primary: g.colorHex,
+          accent: col.accent,
+          surface: col.surface,
+          badge: g.rightsBasis,
+          seed: g.seed,
+        }),
+        "utf8",
+      );
     }
 
-    const fileName = `${spec.slug}.${ext}`;
-    const filePath = path.join(platesDir, fileName);
-    fs.writeFileSync(filePath, buffer);
+    const fileName = `${g.slug}.${ext}`;
+    fs.writeFileSync(path.join(platesDir, fileName), buffer);
 
-    const checksum = crypto.createHash("sha256").update(buffer).digest("hex");
-    entries.push({
-      ...spec,
+    galleryRecords.push({
+      ...g,
       publicPath: `/media/plates/${fileName}`,
-      checksum,
-      generator,
-      generatedAt: new Date().toISOString(),
+      shopDeepLink: `/customize?clone=${encodeURIComponent(g.slug)}&college=${encodeURIComponent(g.collegeId)}&garment=${g.garment}&gsm=${g.gsm}&fit=${g.fit}&color=${encodeURIComponent(g.colorName)}&hex=${encodeURIComponent(g.colorHex)}`,
+      checksum: crypto.createHash("sha256").update(buffer).digest("hex"),
+      dimensions: { width: 900, height: 1120 },
     });
   }
 
@@ -275,15 +254,17 @@ export async function generateNanoBananaAssets(
     path.join(outDir, "manifest.json"),
     JSON.stringify(
       {
-        version: "6.1.0",
+        version: "8.0.0",
         generatedAt: new Date().toISOString(),
-        totalAssets: entries.length,
-        assets: entries,
+        totalCollegeAssets: collegeRecords.length * 5,
+        totalGalleryAssets: galleryRecords.length,
+        colleges: collegeRecords,
+        gallery: galleryRecords,
       },
       null,
       2,
     ),
   );
 
-  return entries;
+  return { colleges: collegeRecords, gallery: galleryRecords };
 }

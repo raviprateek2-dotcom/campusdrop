@@ -30,6 +30,10 @@ export default function VendorPortalPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!user || (user.role !== "VENDOR" && user.role !== "ADMIN")) {
+      setError("Vendor or Admin role required");
+      return;
+    }
     fetch("/api/vendor/pos")
       .then(async (res) => {
         if (!res.ok) {
