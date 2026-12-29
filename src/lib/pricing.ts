@@ -81,6 +81,39 @@ export function validatePostalCode(countryCode: string, postalCode: string): boo
   return /^[A-Za-z0-9 -]{3,12}$/.test(clean);
 }
 
+export interface CommissionResult {
+  status: "HELD_PENDING_HANDOVER" | "RELEASED" | "CLAWED_BACK";
+  commissionInr: number;
+  reason: string;
+}
+
+export function calculateAmbassadorCommission(params: {
+  taxableAmountInr: number;
+  paymentStatus: "PENDING" | "CAPTURED" | "REFUNDED";
+  dropStatus: "OPEN" | "LOCKED" | "FULFILLING" | "DELIVERED" | "CANCELLED" | "MOQ_NOT_MET";
+}): CommissionResult {
+  if (params.paymentStatus === "REFUNDED" || params.dropStatus === "CANCELLED" || params.dropStatus === "MOQ_NOT_MET") {
+    return {
+      status: "CLAWED_BACK",
+      commissionInr: 0,
+      reason: `Commission clawed back (${params.paymentStatus === "REFUNDED" ? "order refunded" : params.dropStatus})`,
+    };
+  }
+  const amount = round2(params.taxableAmountInr * 0.06);
+  if (params.dropStatus === "DELIVERED" && params.paymentStatus === "CAPTURED") {
+    return {
+      status: "RELEASED",
+      commissionInr: amount,
+      reason: "Handover verified and payment captured",
+    };
+  }
+  return {
+    status: "HELD_PENDING_HANDOVER",
+    commissionInr: amount,
+    reason: "Held in escrow until Campus Rep handover & 48h window clear",
+  };
+}
+
 const BASE_PRICE_INR: Record<GarmentType, number> = {
   TEE: 799,
   POLO: 1099,

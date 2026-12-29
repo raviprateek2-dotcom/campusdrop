@@ -51,6 +51,7 @@ export async function ensureSeeded(): Promise<void> {
       ["col_nitt", "nit-trichy", "NIT Tiruchirappalli", "NIT Trichy", ["NITT", "Festember", "Pragyan"], null, "Tiruchirappalli", "TN", "IN", "TIER_1_PARTNER", "VERIFIED", "OFFICIAL_MOU", 7],
       ["col_iimk", "iim-kozhikode", "IIM Kozhikode", "IIMK", ["IIMK", "Kampus", "Backwaters"], null, "Kozhikode", "KL", "IN", "TIER_1_PARTNER", "VERIFIED", "OFFICIAL_MOU", 6],
       ["col_iima", "iim-ahmedabad", "IIM Ahmedabad", "IIMA", ["IIMA", "WIMWI", "Chaos"], null, "Ahmedabad", "GJ", "IN", "TIER_1_PARTNER", "VERIFIED", "CAMPUS_INSPIRED", 9],
+      ["col_nlsiu", "nlsiu-bangalore", "National Law School of India University", "NLSIU", ["NLSIU", "NLU Bangalore", "Strawberry Fields"], null, "Bengaluru", "KA", "IN", "TIER_1_PARTNER", "VERIFIED", "OFFICIAL_MOU", 5],
       ["col_uwa", "uwa-perth", "University of Western Australia", "UWA", ["UWA", "Crawley", "Perth"], null, "Perth", "WA", "AU", "TIER_1_PARTNER", "VERIFIED", "OFFICIAL_MOU", 4],
     ] as const;
 

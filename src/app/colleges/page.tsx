@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Search, PlusCircle, Building2 } from "lucide-react";
+import { Search, PlusCircle, Building2, Heart, Scale } from "lucide-react";
 import { resolveCollegeMedia } from "@/lib/media/resolve-media";
 
 interface College {
@@ -25,6 +25,8 @@ export default function CollegesPage() {
   const [query, setQuery] = useState("");
   const [groupFilter, setGroupFilter] = useState<string>("ALL");
   const [colleges, setColleges] = useState<College[]>([]);
+  const [savedIds, setSavedIds] = useState<string[]>([]);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
   const [showAdd, setShowAdd] = useState(false);
   const [form, setForm] = useState({
     name: "",
@@ -48,7 +50,27 @@ export default function CollegesPage() {
     const initialQ = sp.get("q") ?? "";
     setQuery(initialQ);
     void loadColleges(initialQ);
+    const rawSaved = localStorage.getItem("cd_saved_colleges");
+    if (rawSaved) {
+      try {
+        setSavedIds(JSON.parse(rawSaved) as string[]);
+      } catch {
+        setSavedIds([]);
+      }
+    }
   }, [loadColleges]);
+
+  const toggleSave = (id: string) => {
+    const next = savedIds.includes(id) ? savedIds.filter((x) => x !== id) : [...savedIds, id];
+    setSavedIds(next);
+    localStorage.setItem("cd_saved_colleges", JSON.stringify(next));
+  };
+
+  const toggleCompare = (id: string) => {
+    setCompareIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : prev.length < 3 ? [...prev, id] : prev,
+    );
+  };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -161,6 +183,7 @@ export default function CollegesPage() {
           { key: "NIT", label: "NITs" },
           { key: "IIM", label: "IIMs" },
           { key: "DU", label: "DU Colleges" },
+          { key: "NLU", label: "NLUs" },
           { key: "GLOBAL", label: "Global (UWA)" },
         ].map((g) => (
           <button
@@ -174,12 +197,34 @@ export default function CollegesPage() {
         ))}
       </div>
 
+      {compareIds.length > 0 && (
+        <div className="p-4 elevated-surface space-y-2">
+          <div className="flex items-center justify-between text-xs font-mono font-bold">
+            <span>Quick-Compare Campuses ({compareIds.length}/3)</span>
+            <button type="button" onClick={() => setCompareIds([])} className="underline">Clear</button>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3 text-xs">
+            {colleges
+              .filter((c) => compareIds.includes(c.id))
+              .map((c) => (
+                <div key={c.id} className="card-surface p-3 space-y-1">
+                  <div className="font-bold">{c.name}</div>
+                  <div className="font-mono text-[11px]" style={{ color: "var(--text-secondary)" }}>
+                    {c.mou_status === "OFFICIAL_MOU" ? "Official MOU" : "Campus-Inspired / Unofficial"} • {c.drop_count} drops
+                  </div>
+                </div>
+              ))}
+          </div>
+        </div>
+      )}
+
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {colleges
           .filter((c) => {
             if (groupFilter === "ALL") return true;
             if (groupFilter === "GLOBAL") return c.country_code !== "IN";
             if (groupFilter === "DU") return c.parent_id === "col_du" || c.id === "col_du";
+            if (groupFilter === "NLU") return c.id === "col_nlsiu" || c.name.toUpperCase().includes("LAW");
             return c.name.toUpperCase().includes(groupFilter) || c.short_name.toUpperCase().includes(groupFilter);
           })
           .map((c) => (
@@ -193,17 +238,35 @@ export default function CollegesPage() {
                   className="w-full aspect-[900/1120] object-contain elevated-surface"
                 />
                 <div className="flex items-center justify-between text-xs">
-                <span className="font-mono font-bold">{c.short_name}</span>
-                <span
-                  className="rounded px-2 py-0.5 text-[10px] font-bold"
-                  style={{
-                    backgroundColor: c.mou_status === "OFFICIAL_MOU" ? "var(--badge-mou-bg)" : "var(--bg-elevated)",
-                    color: c.mou_status === "OFFICIAL_MOU" ? "var(--badge-mou-fg)" : "var(--text-primary)",
-                  }}
-                >
-                  {c.mou_status}
-                </span>
-              </div>
+                  <span className="font-mono font-bold">{c.short_name}</span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => toggleSave(c.id)}
+                      aria-label={`Save ${c.short_name}`}
+                      className="p-1 card-surface"
+                    >
+                      <Heart className={`h-3.5 w-3.5 ${savedIds.includes(c.id) ? "fill-red-600 text-red-600" : ""}`} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleCompare(c.id)}
+                      aria-label={`Compare ${c.short_name}`}
+                      className="p-1 card-surface"
+                    >
+                      <Scale className="h-3.5 w-3.5" />
+                    </button>
+                    <span
+                      className="rounded px-2 py-0.5 text-[10px] font-bold"
+                      style={{
+                        backgroundColor: c.mou_status === "OFFICIAL_MOU" ? "var(--badge-mou-bg)" : "var(--bg-elevated)",
+                        color: c.mou_status === "OFFICIAL_MOU" ? "var(--badge-mou-fg)" : "var(--text-primary)",
+                      }}
+                    >
+                      {c.mou_status === "OFFICIAL_MOU" ? "Official MOU" : "Campus-Inspired / Unofficial"}
+                    </span>
+                  </div>
+                </div>
               <h2 className="font-bold text-base flex items-center gap-1.5">
                 <Building2 className="h-4 w-4 shrink-0 opacity-70" />
                 {c.name}

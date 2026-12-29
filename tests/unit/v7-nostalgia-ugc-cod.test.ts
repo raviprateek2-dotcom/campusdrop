@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { calculateBulkPricing, validatePostalCode, type CartLineInput } from "@/lib/pricing";
+import { calculateBulkPricing, validatePostalCode, calculateAmbassadorCommission, type CartLineInput } from "@/lib/pricing";
 import { moderateUgcText } from "@/lib/moderation";
 import { checkRateLimit } from "@/lib/rate-limit";
 
@@ -56,5 +56,39 @@ describe("v7.1 COD Gating, FX Rounding, Postal Validation & UGC Moderation", () 
     expect(checkRateLimit(key, 2, 60_000).allowed).toBe(true);
     expect(checkRateLimit(key, 2, 60_000).allowed).toBe(true);
     expect(checkRateLimit(key, 2, 60_000).allowed).toBe(false);
+  });
+
+  it("holds ambassador commission until delivery and claws back on refund or MOQ_NOT_MET", () => {
+    const held = calculateAmbassadorCommission({
+      taxableAmountInr: 10000,
+      paymentStatus: "CAPTURED",
+      dropStatus: "LOCKED",
+    });
+    expect(held.status).toBe("HELD_PENDING_HANDOVER");
+    expect(held.commissionInr).toBe(600);
+
+    const released = calculateAmbassadorCommission({
+      taxableAmountInr: 10000,
+      paymentStatus: "CAPTURED",
+      dropStatus: "DELIVERED",
+    });
+    expect(released.status).toBe("RELEASED");
+    expect(released.commissionInr).toBe(600);
+
+    const clawed = calculateAmbassadorCommission({
+      taxableAmountInr: 10000,
+      paymentStatus: "REFUNDED",
+      dropStatus: "DELIVERED",
+    });
+    expect(clawed.status).toBe("CLAWED_BACK");
+    expect(clawed.commissionInr).toBe(0);
+
+    const moqClawed = calculateAmbassadorCommission({
+      taxableAmountInr: 10000,
+      paymentStatus: "CAPTURED",
+      dropStatus: "MOQ_NOT_MET",
+    });
+    expect(moqClawed.status).toBe("CLAWED_BACK");
+    expect(moqClawed.commissionInr).toBe(0);
   });
 });

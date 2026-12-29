@@ -23,6 +23,14 @@ const EMOTION_PRESETS = [
   { name: "Convocation Gold", mood: "Golden Hour" as LightingMood, swatchIdx: 3, chest: "CONVOCATION '26" },
 ];
 
+const DEPARTMENT_PRESETS = [
+  { code: "CS", label: "Computer Science", back: "DEPT OF CSE • '26" },
+  { code: "FIN", label: "Finance & Markets", back: "FINANCE GUILD • '26" },
+  { code: "ECON", label: "Economics", back: "ECON SOCIETY • '26" },
+  { code: "LAW", label: "Law & Policy", back: "MOOT COURT • '26" },
+  { code: "DES", label: "Design Studio", back: "DESIGN ATELIER • '26" },
+];
+
 export default function CustomizePage() {
   const { refreshCart, setCartOpen, user } = useApp();
   const router = useRouter();
@@ -192,6 +200,22 @@ export default function CustomizePage() {
           </div>
         </div>
 
+        <div className="space-y-2">
+          <div className="text-xs font-bold">Department &amp; Specialization Micro-Drops</div>
+          <div className="flex flex-wrap gap-2">
+            {DEPARTMENT_PRESETS.map((dp) => (
+              <button
+                key={dp.code}
+                type="button"
+                onClick={() => setBackPrint(dp.back)}
+                className="px-3 py-1.5 text-xs font-mono elevated-surface hover:opacity-80"
+              >
+                {dp.code} • {dp.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="space-y-1 text-xs font-bold">
             <span>College / Institution</span>
@@ -271,6 +295,22 @@ export default function CustomizePage() {
               >
                 <span className="h-3.5 w-3.5 rounded-full border" style={{ backgroundColor: s.hex }} />
                 {s.name}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <div className="text-xs font-bold">Department &amp; Specialization Micro-Drops</div>
+          <div className="flex flex-wrap gap-2">
+            {DEPARTMENT_PRESETS.map((dp) => (
+              <button
+                key={dp.code}
+                type="button"
+                onClick={() => setBackPrint(dp.back)}
+                className="px-3 py-1.5 text-xs font-mono elevated-surface hover:opacity-80"
+              >
+                {dp.code} • {dp.label}
               </button>
             ))}
           </div>

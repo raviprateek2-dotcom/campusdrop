@@ -1,12 +1,12 @@
-# CampusDrop v8 — Build Progress Ledger
+# CampusDrop v9 — Build Progress Ledger
 
-**Branch:** `feat/campusdrop-v7-nostalgia`  
+**Branch:** `feat/campusdrop-v9-update`  
 **Completed:** 2026-12-29
 
 ## Milestone Log
 
 | Milestone | Status | Files Created / Modified | Gate Results | Open / Closed Risks |
 | --- | --- | --- | --- | --- |
-| v8-M1: Per-College Media Manifest & Verifier | **DONE** | `src/lib/media/nano-banana.ts`, `src/lib/media/resolve-media.ts`, `scripts/generate-nano-banana-assets.ts`, `scripts/verify-media-manifest.ts`, `public/media/manifest.json`, `public/media/colleges/*` | `verify-media-manifest.ts` exit `0` (13 colleges, 65 unique slots, 9 gallery items) | Closed: Zero duplicate or missing local media files. |
-| v8-M2: Image Hygiene & Click Binding | **DONE** | `next.config.ts`, `src/app/layout.tsx`, `src/app/icon.svg`, `src/app/colleges/page.tsx`, `src/app/colleges/[slug]/page.tsx`, `src/app/gallery/page.tsx`, `src/app/drop/[slug]/page.tsx`, `src/app/admin/page.tsx`, `src/app/portal/vendor/page.tsx`, `src/db/seed.ts` | `npm run build` exit `0` | Closed: Fixed `/icon.svg` 404, unauthenticated 401 console noise, and `drp_e2e_sandbox` FK seed order. |
-| v8-M3: Automated Image & Journey Audit | **DONE** | `tests/e2e/journey-and-images.spec.ts`, `tests/unit/nano-banana-manifest.test.ts` | `vitest` `20/20` (`exit 0`), `playwright` `5/5` (`exit 0`) | Open host constraint: `oxlint.exe` blocked by Windows App Control locally; configured in `.github/workflows/ci.yml` on `ubuntu-latest`. |
+| v9-M1: NLSIU NLU Media & Manifest | **DONE** | `src/lib/media/nano-banana.ts`, `src/db/seed.ts`, `public/media/colleges/nlsiu-bangalore-*`, `public/media/manifest.json` | `verify-media-manifest.ts` exit `0` (14 colleges, 70 unique slots, 9 gallery items) | Closed: All 6 cluster pills (IITs, NITs, IIMs, DU, NLUs, Global) backed by seeded institutions & unique media. |
+| v9-M2: Merchandising & Commission Clawbacks | **DONE** | `src/lib/pricing.ts`, `src/app/colleges/page.tsx`, `src/app/customize/page.tsx`, `src/app/cart/page.tsx`, `src/app/drop/[slug]/page.tsx`, `tests/unit/v7-nostalgia-ugc-cod.test.ts` | `tsc --noEmit` exit `0`, `vitest` `21/21` (`exit 0`) | Closed: Wishlist, Quick-Compare, Department presets, Hostel+Room+Gate-Contact, 10-unit free-shipping bar, 15+ Rep Quote toggle, 6% commission holdback/clawback. |
+| v9-M3: Full Build, E2E & Audit | **DONE** | `BUILD_LEDGER.md`, `LAUNCH_REPORT.md` | `build` `0`, `compose` `0`, `playwright` `5/5` (`0`) | Open: `oxlint` blocked locally by Windows App Control (runs in CI); `npm audit` reports 3 high / 2 critical transitive/major advisories (`next@15`/`postcss`, `zod@3`, `drizzle-orm`, `vitest`/`tinypool`). |

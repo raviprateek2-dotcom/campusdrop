@@ -21,7 +21,7 @@ describe("Nano Banana Media Manifest & Assets", () => {
       }>;
     };
 
-    expect(manifest.totalCollegeAssets).toBe(65);
+    expect(manifest.totalCollegeAssets).toBe(70);
     expect(manifest.totalGalleryAssets).toBe(9);
 
     const slugs = manifest.gallery.map((a) => a.slug);

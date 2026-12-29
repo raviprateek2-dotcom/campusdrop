@@ -1,7 +1,7 @@
 {
   "version": "8.0.0",
-  "generatedAt": "2026-12-29T17:34:35.099Z",
-  "totalCollegeAssets": 65,
+  "generatedAt": "2026-12-29T17:48:56.150Z",
+  "totalCollegeAssets": 70,
   "totalGalleryAssets": 9,
   "colleges": [
     {
@@ -701,6 +701,64 @@
       }
     },
     {
+      "collegeId": "col_nlsiu",
+      "collegeSlug": "nlsiu-bangalore",
+      "institution": "NLSIU • NLU Bengaluru",
+      "rights_basis": "OFFICIAL_MOU",
+      "slots": {
+        "hero": {
+          "publicPath": "/media/colleges/nlsiu-bangalore-hero.svg",
+          "checksum": "c87ebac9acd8a6a0711ae2c31d4a9bf2e05017f83fe86579de7f75f712750f41",
+          "seed": 701200,
+          "dimensions": {
+            "width": 900,
+            "height": 1120
+          },
+          "prompt": "Luxury editorial hero plate for NLSIU • NLU Bengaluru"
+        },
+        "campus": {
+          "publicPath": "/media/colleges/nlsiu-bangalore-campus.svg",
+          "checksum": "c1a4e6ae39a131f4df8cd5bd7162038dc188d8ebd9a4f7620a32e41ef61af387",
+          "seed": 701201,
+          "dimensions": {
+            "width": 900,
+            "height": 1120
+          },
+          "prompt": "Luxury editorial campus plate for NLSIU • NLU Bengaluru"
+        },
+        "hoodieFront": {
+          "publicPath": "/media/colleges/nlsiu-bangalore-hoodieFront.svg",
+          "checksum": "da57bf6c036b3bf5ae226add651d650c6178c7ef4ea236f1b241ba0dc69c0708",
+          "seed": 701202,
+          "dimensions": {
+            "width": 900,
+            "height": 1120
+          },
+          "prompt": "Luxury editorial hoodieFront plate for NLSIU • NLU Bengaluru"
+        },
+        "hoodieBack": {
+          "publicPath": "/media/colleges/nlsiu-bangalore-hoodieBack.svg",
+          "checksum": "100f757c5c87b89f7f9c774dff383053f42aa7f883e0e17289220d58a359cf1e",
+          "seed": 701203,
+          "dimensions": {
+            "width": 900,
+            "height": 1120
+          },
+          "prompt": "Luxury editorial hoodieBack plate for NLSIU • NLU Bengaluru"
+        },
+        "teeFront": {
+          "publicPath": "/media/colleges/nlsiu-bangalore-teeFront.svg",
+          "checksum": "9b792f253ce7060bdca07270f1e35b40e100564f28dea67f70bcf1949a6fadc5",
+          "seed": 701204,
+          "dimensions": {
+            "width": 900,
+            "height": 1120
+          },
+          "prompt": "Luxury editorial teeFront plate for NLSIU • NLU Bengaluru"
+        }
+      }
+    },
+    {
       "collegeId": "col_uwa",
       "collegeSlug": "uwa-perth",
       "institution": "UWA Perth",
@@ -708,8 +766,8 @@
       "slots": {
         "hero": {
           "publicPath": "/media/colleges/uwa-perth-hero.svg",
-          "checksum": "f90119e6998ba55818a695370d144d8a4652dfd61edfb2b18c94ffa232ed7735",
-          "seed": 701200,
+          "checksum": "632e479f545f090e13835425522c305189048c8878ad39c92314585e82a6c5a6",
+          "seed": 701300,
           "dimensions": {
             "width": 900,
             "height": 1120
@@ -718,8 +776,8 @@
         },
         "campus": {
           "publicPath": "/media/colleges/uwa-perth-campus.svg",
-          "checksum": "af53c5ff0a056133bfc02d6774a41f5b2386d758b92a2e09cd0f976c5d787b16",
-          "seed": 701201,
+          "checksum": "0203d0922044d92e09f6b9a367f083ed25486753d5736201b4d8c1a215cb15fe",
+          "seed": 701301,
           "dimensions": {
             "width": 900,
             "height": 1120
@@ -728,8 +786,8 @@
         },
         "hoodieFront": {
           "publicPath": "/media/colleges/uwa-perth-hoodieFront.svg",
-          "checksum": "5f1889bd014439daeb263a9f0b4182d56a8a8dc0b324fbfdea43ef58d0e8f0df",
-          "seed": 701202,
+          "checksum": "7460bbcc2afd14d00f5979c4e5808ee0ca052851f89b7222280dac6175621ca6",
+          "seed": 701302,
           "dimensions": {
             "width": 900,
             "height": 1120
@@ -738,8 +796,8 @@
         },
         "hoodieBack": {
           "publicPath": "/media/colleges/uwa-perth-hoodieBack.svg",
-          "checksum": "66b2f92f9a9ac87065ef82b08c344735d18afccaee4ea838c5f337f6085185e8",
-          "seed": 701203,
+          "checksum": "9a8a413642276e768d643af5fa83b0c5ffd33f4e0e15dff88c7217ba15b8b7be",
+          "seed": 701303,
           "dimensions": {
             "width": 900,
             "height": 1120
@@ -748,8 +806,8 @@
         },
         "teeFront": {
           "publicPath": "/media/colleges/uwa-perth-teeFront.svg",
-          "checksum": "b203328634f6db0f5143c32f6a937369f991d39405277fefaca84cd448d004ed",
-          "seed": 701204,
+          "checksum": "2a7ac2d3f257cf05b2aa72957863acc8568b44da3bda42e0b7f10212421519a4",
+          "seed": 701304,
           "dimensions": {
             "width": 900,
             "height": 1120

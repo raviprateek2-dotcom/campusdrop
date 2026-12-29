@@ -10,6 +10,8 @@ export default function CartPage() {
   const router = useRouter();
   const [promoInput, setPromoInput] = useState("");
   const [postalCode, setPostalCode] = useState("560001");
+  const [hostelRoom, setHostelRoom] = useState("Hostel 4 • Room 218 • Gate 2");
+  const [quoteMode, setQuoteMode] = useState<"COHORT_LINK" | "REP_QUOTE">("COHORT_LINK");
   const [keepsakeNote, setKeepsakeNote] = useState("");
   const [csvInput, setCsvInput] = useState("HOODIE,420,OVERSIZED_BOXY,Obsidian Charcoal,#18181B,L,12,BULK_CAMPUS_DROP\nTEE,240,REGULAR_UNISEX,Bone Ecru,#F5F2EB,M,15,INDIVIDUAL_COURIER");
   const [checkoutStatus, setCheckoutStatus] = useState<string | null>(null);
@@ -214,6 +216,25 @@ export default function CartPage() {
 
             {quote && (
               <div className="space-y-2 border-t pt-4 text-xs" style={{ borderColor: "var(--border-subtle)" }}>
+                <div className="p-2.5 elevated-surface space-y-1">
+                  <div className="flex justify-between font-mono text-[11px]">
+                    <span>Free Campus Hub Shipping (10+ units)</span>
+                    <span>{quote.totalUnits >= 10 ? "UNLOCKED" : `${10 - quote.totalUnits} more`}</span>
+                  </div>
+                  <div className="h-1.5 w-full bg-black/10 overflow-hidden">
+                    <div
+                      className="h-full transition-all"
+                      style={{
+                        width: `${Math.min(100, Math.round((quote.totalUnits / 10) * 100))}%`,
+                        backgroundColor: "var(--accent-primary)",
+                      }}
+                    />
+                  </div>
+                </div>
+                <div className="flex justify-between font-mono text-[11px]">
+                  <span>Estimated Lead Time</span>
+                  <span>{quote.totalUnits >= 15 ? "12–16 days (Batch MOQ)" : "7–9 days (Single/Express)"}</span>
+                </div>
                 <div className="flex justify-between">
                   <span>Tier ({quote.tierLabel})</span>
                   <span>{quote.tierDiscountPct}%</span>
@@ -253,6 +274,12 @@ export default function CartPage() {
 
             <div className="grid gap-2 text-xs">
               <input
+                value={hostelRoom}
+                onChange={(e) => setHostelRoom(e.target.value)}
+                placeholder="Hostel + Room + Gate-Contact"
+                className="w-full rounded-md px-3 py-2 elevated-surface"
+              />
+              <input
                 value={postalCode}
                 onChange={(e) => setPostalCode(e.target.value)}
                 placeholder="Delivery PIN / Postal Code (e.g. 560001)"
@@ -264,6 +291,24 @@ export default function CartPage() {
                 placeholder="Optional Keepsake Card Memory Note..."
                 className="w-full rounded-md px-3 py-2 elevated-surface"
               />
+              {(quote?.totalUnits ?? 0) >= 15 && (
+                <div className="flex gap-2 pt-1 font-mono text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() => setQuoteMode("COHORT_LINK")}
+                    className={`flex-1 py-1.5 border ${quoteMode === "COHORT_LINK" ? "elevated-surface font-bold" : "card-surface"}`}
+                  >
+                    Instant Cohort Link
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setQuoteMode("REP_QUOTE")}
+                    className={`flex-1 py-1.5 border ${quoteMode === "REP_QUOTE" ? "elevated-surface font-bold" : "card-surface"}`}
+                  >
+                    Request Lock / Quote
+                  </button>
+                </div>
+              )}
             </div>
 
             {checkoutStatus && <p className="text-xs text-red-600 font-medium">{checkoutStatus}</p>}

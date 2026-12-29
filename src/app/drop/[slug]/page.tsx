@@ -105,7 +105,10 @@ export default function DropDetailPage({ params }: { params: Promise<{ slug: str
         <div className="flex items-center gap-2 text-xs font-bold">
           <span>{drop.college_name}</span>
           <span className="rounded px-2 py-0.5" style={{ backgroundColor: "var(--badge-mou-bg)", color: "var(--badge-mou-fg)" }}>
-            {drop.mou_badge}
+            {drop.mou_badge === "OFFICIAL_MOU" ? "Official MOU" : "Campus-Inspired / Unofficial"}
+          </span>
+          <span className="rounded px-2 py-0.5 elevated-surface font-mono text-[10px]">
+            Batch Lead Time: 12–16 Days • MOQ Guardrail: AUTO_REFUND
           </span>
         </div>
 

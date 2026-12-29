@@ -63,6 +63,7 @@ export const COLLEGE_SPECS: CollegeMediaSpec[] = [
   { collegeId: "col_nitt", collegeSlug: "nit-trichy", institution: "NIT Tiruchirappalli", primary: "#0F172A", accent: "#38BDF8", surface: "#090D16", rights_basis: "OFFICIAL_MOU" },
   { collegeId: "col_iimk", collegeSlug: "iim-kozhikode", institution: "IIM Kozhikode", primary: "#4A1822", accent: "#C9A24D", surface: "#130D10", rights_basis: "OFFICIAL_MOU" },
   { collegeId: "col_iima", collegeSlug: "iim-ahmedabad", institution: "IIM Ahmedabad", primary: "#7C2D12", accent: "#F5F2EB", surface: "#1C100B", rights_basis: "CAMPUS_INSPIRED" },
+  { collegeId: "col_nlsiu", collegeSlug: "nlsiu-bangalore", institution: "NLSIU • NLU Bengaluru", primary: "#1E1B4B", accent: "#FBBF24", surface: "#0E0D24", rights_basis: "OFFICIAL_MOU" },
   { collegeId: "col_uwa", collegeSlug: "uwa-perth", institution: "UWA Perth", primary: "#003087", accent: "#DAAA00", surface: "#0E1624", rights_basis: "OFFICIAL_MOU" },
 ];
 
