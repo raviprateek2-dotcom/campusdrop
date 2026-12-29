@@ -28,6 +28,8 @@ const envSchema = z.object({
   CSRF_SECRET: z.string().min(16).default("campusdrop_dev_csrf_secret_change_in_prod_32chars"),
   SIGNED_URL_SECRET: z.string().min(16).default("campusdrop_dev_signed_url_secret_change_in_prod"),
 
+  NANO_BANANA_API_KEY: z.string().optional().default(""),
+
   GIT_AUTO_PUSH: z
     .enum(["true", "false"])
     .optional()

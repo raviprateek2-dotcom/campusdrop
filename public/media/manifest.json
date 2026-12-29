@@ -1,0 +1,267 @@
+{
+  "version": "6.1.0",
+  "generatedAt": "2026-12-29T17:18:13.985Z",
+  "totalAssets": 10,
+  "assets": [
+    {
+      "id": "nb_uwa_crawley",
+      "slug": "uwa-crawley-heritage",
+      "collegeId": "col_uwa",
+      "institution": "UWA Perth",
+      "collection": "Crawley Heritage",
+      "garment": "HOODIE",
+      "gsm": 420,
+      "aesthetic": "Heritage",
+      "palette": {
+        "primary": "#003087",
+        "accent": "#DAAA00",
+        "surface": "#0E1624"
+      },
+      "prompt": "Editorial luxury lookbook studio photograph of a 420 GSM navy boxy hoodie with gold bullion crest embroidery, soft limestone shadow, 85mm medium format.",
+      "seed": 191101,
+      "dimensions": {
+        "width": 900,
+        "height": 1120
+      },
+      "rights_basis": "OFFICIAL_MOU",
+      "publicPath": "/media/plates/uwa-crawley-heritage.svg",
+      "checksum": "e936468ea5ced689c67262bd9cc84715cd59d89e625730d08ced4b1a0627adaa",
+      "generator": "deterministic-editorial-plate",
+      "generatedAt": "2026-12-29T17:18:13.973Z"
+    },
+    {
+      "id": "nb_uwa_winthrop",
+      "slug": "uwa-winthrop-architectural",
+      "collegeId": "col_uwa",
+      "institution": "UWA Perth",
+      "collection": "Winthrop Architectural",
+      "garment": "TEE",
+      "gsm": 240,
+      "aesthetic": "Architectural",
+      "palette": {
+        "primary": "#1B2A4A",
+        "accent": "#C5A059",
+        "surface": "#F2EFE9"
+      },
+      "prompt": "Minimalist architectural fashion editorial of 240 GSM ecru heavyweight tee featuring Winthrop Hall colonnade linework in deep navy puff ink.",
+      "seed": 191102,
+      "dimensions": {
+        "width": 900,
+        "height": 1120
+      },
+      "rights_basis": "OFFICIAL_MOU",
+      "publicPath": "/media/plates/uwa-winthrop-architectural.svg",
+      "checksum": "bc649a23cfa3675a99826649f092fa4ef43d2f8be534761d03e93d4ed5ea007f",
+      "generator": "deterministic-editorial-plate",
+      "generatedAt": "2026-12-29T17:18:13.976Z"
+    },
+    {
+      "id": "nb_uwa_retro",
+      "slug": "uwa-campus-life-retro",
+      "collegeId": "col_uwa",
+      "institution": "UWA Perth",
+      "collection": "Campus Life Retro",
+      "garment": "POLO",
+      "gsm": 240,
+      "aesthetic": "Retro",
+      "palette": {
+        "primary": "#002B5C",
+        "accent": "#E0A82E",
+        "surface": "#141923"
+      },
+      "prompt": "1990s varsity knit pique polo in deep Crawley navy with gold tipped collar, analog film grain, editorial lighting.",
+      "seed": 191103,
+      "dimensions": {
+        "width": 900,
+        "height": 1120
+      },
+      "rights_basis": "OFFICIAL_MOU",
+      "publicPath": "/media/plates/uwa-campus-life-retro.svg",
+      "checksum": "42b41c698f680a77bb76a247f3d17e6c78fb6ab2c63ccb2e86b2da9000203e2e",
+      "generator": "deterministic-editorial-plate",
+      "generatedAt": "2026-12-29T17:18:13.977Z"
+    },
+    {
+      "id": "nb_iimk_hilltop",
+      "slug": "iimk-hilltop-heritage",
+      "collegeId": "col_iimk",
+      "institution": "IIM Kozhikode",
+      "collection": "Hilltop Heritage",
+      "garment": "HOODIE",
+      "gsm": 420,
+      "aesthetic": "Heritage",
+      "palette": {
+        "primary": "#4A1822",
+        "accent": "#C9A24D",
+        "surface": "#130D10"
+      },
+      "prompt": "Luxury editorial lookbook plate of 420 GSM deep maroon fleece hoodie with antique gold crest, monsoon mist lighting.",
+      "seed": 199601,
+      "dimensions": {
+        "width": 900,
+        "height": 1120
+      },
+      "rights_basis": "OFFICIAL_MOU",
+      "publicPath": "/media/plates/iimk-hilltop-heritage.svg",
+      "checksum": "7ec4d3a2d983bc8d885b21ee9a01ff4153b0c2f402efab4d5a785ef69d21c63d",
+      "generator": "deterministic-editorial-plate",
+      "generatedAt": "2026-12-29T17:18:13.978Z"
+    },
+    {
+      "id": "nb_iimk_kampus",
+      "slug": "iimk-gods-own-kampus",
+      "collegeId": "col_iimk",
+      "institution": "IIM Kozhikode",
+      "collection": "God's Own Kampus",
+      "garment": "SWEATSHIRT",
+      "gsm": 350,
+      "aesthetic": "Heritage",
+      "palette": {
+        "primary": "#123524",
+        "accent": "#D4AF37",
+        "surface": "#0B1611"
+      },
+      "prompt": "350 GSM forest green loopback crewneck with golden typography 'God's Own Kampus', tailored drape, luxury fashion campaign.",
+      "seed": 199602,
+      "dimensions": {
+        "width": 900,
+        "height": 1120
+      },
+      "rights_basis": "OFFICIAL_MOU",
+      "publicPath": "/media/plates/iimk-gods-own-kampus.svg",
+      "checksum": "5761393c65254f93153a815bf1c48be7d6a420c50dbe439392339c37b1b42dc2",
+      "generator": "deterministic-editorial-plate",
+      "generatedAt": "2026-12-29T17:18:13.979Z"
+    },
+    {
+      "id": "nb_iimk_club",
+      "slug": "iimk-the-kampus-club",
+      "collegeId": "col_iimk",
+      "institution": "IIM Kozhikode",
+      "collection": "The Kampus Club",
+      "garment": "TEE",
+      "gsm": 240,
+      "aesthetic": "Architectural",
+      "palette": {
+        "primary": "#3B131C",
+        "accent": "#E5C158",
+        "surface": "#F4F0E8"
+      },
+      "prompt": "240 GSM combed cotton boxy tee in bone ivory with maroon & gold crest, museum gallery plinth backdrop.",
+      "seed": 199603,
+      "dimensions": {
+        "width": 900,
+        "height": 1120
+      },
+      "rights_basis": "OFFICIAL_MOU",
+      "publicPath": "/media/plates/iimk-the-kampus-club.svg",
+      "checksum": "771cda1b266cc9087c5c25af5da0558b17e6437ed1c9e034b27e4b6c695716b4",
+      "generator": "deterministic-editorial-plate",
+      "generatedAt": "2026-12-29T17:18:13.979Z"
+    },
+    {
+      "id": "nb_iitb_powai",
+      "slug": "iitb-powai-archive",
+      "collegeId": "col_iitb",
+      "institution": "IIT Bombay",
+      "collection": "Powai Archive '26",
+      "garment": "HOODIE",
+      "gsm": 420,
+      "aesthetic": "Heritage",
+      "palette": {
+        "primary": "#14161B",
+        "accent": "#B91C1C",
+        "surface": "#0E1014"
+      },
+      "prompt": "420 GSM obsidian charcoal boxy hoodie with tonal crimson chainstitch embroidery, architectural studio shadows.",
+      "seed": 195801,
+      "dimensions": {
+        "width": 900,
+        "height": 1120
+      },
+      "rights_basis": "OFFICIAL_MOU",
+      "publicPath": "/media/plates/iitb-powai-archive.svg",
+      "checksum": "1bc86a56f979b5f5bee7009ee423d6d21887b1096d4b4de181e955ebd41ab9e5",
+      "generator": "deterministic-editorial-plate",
+      "generatedAt": "2026-12-29T17:18:13.980Z"
+    },
+    {
+      "id": "nb_srcc_brick",
+      "slug": "srcc-red-brick-atelier",
+      "collegeId": "col_srcc",
+      "institution": "SRCC • DU",
+      "collection": "Red Brick Atelier",
+      "garment": "TEE",
+      "gsm": 240,
+      "aesthetic": "Architectural",
+      "palette": {
+        "primary": "#7F1D1D",
+        "accent": "#D6CFC2",
+        "surface": "#F6F3EC"
+      },
+      "prompt": "240 GSM ivory boxy tee with SRCC North Campus colonnade blueprint, warm editorial daylight.",
+      "seed": 192601,
+      "dimensions": {
+        "width": 900,
+        "height": 1120
+      },
+      "rights_basis": "OFFICIAL_MOU",
+      "publicPath": "/media/plates/srcc-red-brick-atelier.svg",
+      "checksum": "31407288279c589aebf8908b13d829ad093c95e3c69c5afe26ac06c3ee9864c1",
+      "generator": "deterministic-editorial-plate",
+      "generatedAt": "2026-12-29T17:18:13.982Z"
+    },
+    {
+      "id": "nb_nitt_fest",
+      "slug": "nitt-festember-retro",
+      "collegeId": "col_nitt",
+      "institution": "NIT Trichy",
+      "collection": "Festember '98",
+      "garment": "TEE",
+      "gsm": 220,
+      "aesthetic": "Fest",
+      "palette": {
+        "primary": "#0F172A",
+        "accent": "#38BDF8",
+        "surface": "#090D16"
+      },
+      "prompt": "220 GSM midnight navy festival tee with geometric silver-blue halftone print, runway spotlight.",
+      "seed": 196401,
+      "dimensions": {
+        "width": 900,
+        "height": 1120
+      },
+      "rights_basis": "OFFICIAL_MOU",
+      "publicPath": "/media/plates/nitt-festember-retro.svg",
+      "checksum": "00f308c5fe574f095251693a4f7b061bc30f90e76164c4b67b8ab94d68627036",
+      "generator": "deterministic-editorial-plate",
+      "generatedAt": "2026-12-29T17:18:13.982Z"
+    },
+    {
+      "id": "nb_miranda_terrace",
+      "slug": "miranda-terrace-pique",
+      "collegeId": "col_miranda",
+      "institution": "Miranda House • DU",
+      "collection": "Terrace Pique",
+      "garment": "POLO",
+      "gsm": 240,
+      "aesthetic": "Retro",
+      "palette": {
+        "primary": "#9A3412",
+        "accent": "#FDE68A",
+        "surface": "#1F130E"
+      },
+      "prompt": "240 GSM terracotta pique knit polo with heritage cream crest, editorial portrait framing.",
+      "seed": 194801,
+      "dimensions": {
+        "width": 900,
+        "height": 1120
+      },
+      "rights_basis": "CAMPUS_INSPIRED",
+      "publicPath": "/media/plates/miranda-terrace-pique.svg",
+      "checksum": "528eb8934efa347fe69fe975874602c477689025f769ca1d5ed64a662ef3eef5",
+      "generator": "deterministic-editorial-plate",
+      "generatedAt": "2026-12-29T17:18:13.985Z"
+    }
+  ]
+}
