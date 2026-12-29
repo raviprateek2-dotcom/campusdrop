@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+
+# Environment & Secrets (NEVER COMMIT)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Local sandbox data & artifacts
+.sandbox-data/
+playwright-report/
+test-results/
+tmp/
+*.zip
+*.log
+npm-debug.log*

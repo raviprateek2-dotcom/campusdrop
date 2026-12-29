@@ -1,0 +1,212 @@
+import { dbQuery, ensureSchema } from "./client";
+
+let seededPromise: Promise<void> | null = null;
+
+export async function ensureSeeded(): Promise<void> {
+  if (seededPromise) return seededPromise;
+  seededPromise = (async () => {
+    await ensureSchema();
+
+    const existing = await dbQuery<{ count: string }>("SELECT COUNT(*)::text AS count FROM colleges");
+    if (Number(existing.rows[0]?.count ?? 0) > 0) {
+      return;
+    }
+
+    // Seed demo users across all 5 RBAC roles
+    const users = [
+      ["usr_student_1", "aarav@iitb.ac.in", "Aarav Mehta", "STUDENT", "col_iitb", "demo_hash"],
+      ["usr_rep_1", "diya.rep@srcc.du.ac.in", "Diya Kapoor (Campus Rep)", "CAMPUS_REP", "col_srcc", "demo_hash"],
+      ["usr_designer_1", "kabir@campusdrop.in", "Kabir Verma", "DESIGNER", "col_iitd", "demo_hash"],
+      ["usr_vendor_1", "ops@tirupurknit.in", "Tirupur Knitwear Vendor", "VENDOR", null, "demo_hash"],
+      ["usr_admin_1", "admin@campusdrop.in", "CampusDrop Admin", "ADMIN", null, "demo_hash"],
+    ] as const;
+
+    for (const [id, email, name, role, collegeId, hash] of users) {
+      await dbQuery(
+        `INSERT INTO users (id, email, name, role, college_id, password_hash)
+         VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT (id) DO NOTHING`,
+        [id, email, name, role, collegeId, hash],
+      );
+    }
+
+    // Seed Universal College Directory (including DU parent-child hierarchy, IITs, NITs, IIM Kozhikode, UWA)
+    const colleges = [
+      ["col_du", "du", "University of Delhi", "DU", ["Delhi University", "DU North", "DU South"], null, "New Delhi", "DL", "IN", "TIER_1_PARTNER", "VERIFIED", "OFFICIAL_MOU", 18],
+      ["col_srcc", "srcc-du", "Shri Ram College of Commerce", "SRCC", ["SRCC", "Shri Ram", "DU SRCC"], "col_du", "New Delhi", "DL", "IN", "TIER_1_PARTNER", "VERIFIED", "OFFICIAL_MOU", 9],
+      ["col_hindu", "hindu-du", "Hindu College", "Hindu", ["Hindu College DU", "HC"], "col_du", "New Delhi", "DL", "IN", "TIER_1_PARTNER", "VERIFIED", "CAMPUS_INSPIRED", 6],
+      ["col_miranda", "miranda-house-du", "Miranda House", "Miranda House", ["Miranda", "MH DU"], "col_du", "New Delhi", "DL", "IN", "TIER_1_PARTNER", "VERIFIED", "OFFICIAL_MOU", 7],
+      ["col_stephens", "st-stephens-du", "St. Stephen's College", "St. Stephen's", ["Stephens", "SSC DU"], "col_du", "New Delhi", "DL", "IN", "TIER_1_PARTNER", "VERIFIED", "CAMPUS_INSPIRED", 5],
+      ["col_lsr", "lsr-du", "Lady Shri Ram College", "LSR", ["LSR DU", "Lady Shri Ram"], "col_du", "New Delhi", "DL", "IN", "TIER_1_PARTNER", "VERIFIED", "OFFICIAL_MOU", 8],
+      ["col_iitb", "iit-bombay", "IIT Bombay", "IITB", ["IITB", "Powai", "Mood Indigo"], null, "Mumbai", "MH", "IN", "TIER_1_PARTNER", "VERIFIED", "OFFICIAL_MOU", 14],
+      ["col_iitd", "iit-delhi", "IIT Delhi", "IITD", ["IITD", "Hauz Khas", "Rendezvous"], null, "New Delhi", "DL", "IN", "TIER_1_PARTNER", "VERIFIED", "OFFICIAL_MOU", 11],
+      ["col_iitm", "iit-madras", "IIT Madras", "IITM", ["IITM", "Saarang", "Shaastra"], null, "Chennai", "TN", "IN", "TIER_1_PARTNER", "VERIFIED", "CAMPUS_INSPIRED", 10],
+      ["col_nitt", "nit-trichy", "NIT Tiruchirappalli", "NIT Trichy", ["NITT", "Festember", "Pragyan"], null, "Tiruchirappalli", "TN", "IN", "TIER_1_PARTNER", "VERIFIED", "OFFICIAL_MOU", 7],
+      ["col_iimk", "iim-kozhikode", "IIM Kozhikode", "IIMK", ["IIMK", "Kampus", "Backwaters"], null, "Kozhikode", "KL", "IN", "TIER_1_PARTNER", "VERIFIED", "OFFICIAL_MOU", 6],
+      ["col_iima", "iim-ahmedabad", "IIM Ahmedabad", "IIMA", ["IIMA", "WIMWI", "Chaos"], null, "Ahmedabad", "GJ", "IN", "TIER_1_PARTNER", "VERIFIED", "CAMPUS_INSPIRED", 9],
+      ["col_uwa", "uwa-perth", "University of Western Australia", "UWA", ["UWA", "Crawley", "Perth"], null, "Perth", "WA", "AU", "TIER_1_PARTNER", "VERIFIED", "OFFICIAL_MOU", 4],
+    ] as const;
+
+    for (const c of colleges) {
+      await dbQuery(
+        `INSERT INTO colleges (id, slug, name, short_name, aliases, parent_id, city, state_code, country_code, tier, verification_status, mou_status, drop_count)
+         VALUES ($1,$2,$3,$4,$5::jsonb,$6,$7,$8,$9,$10,$11,$12,$13) ON CONFLICT (id) DO NOTHING`,
+        [c[0], c[1], c[2], c[3], JSON.stringify(c[4]), c[5], c[6], c[7], c[8], c[9], c[10], c[11], c[12]],
+      );
+    }
+
+    const cutoffFuture = new Date(Date.now() + 1000 * 60 * 60 * 24 * 6).toISOString();
+
+    const drops = [
+      ["drp_iitb_420", "iitb-powai-420-hoodie", "Powai Heritage 420 GSM Boxy Hoodie", "col_iitb", "HOODIE", 420, "OVERSIZED_BOXY", 2299, 25, 21, cutoffFuture, "OPEN", false, "/api/storage/public/iitb-hoodie-preview.svg", "masters/drp_iitb_420/press.json", "Heritage", "OFFICIAL_MOU"],
+      ["drp_srcc_240", "srcc-north-campus-tee", "North Campus Architectural 240 GSM Tee", "col_srcc", "TEE", 240, "OVERSIZED_BOXY", 899, 25, 24, cutoffFuture, "OPEN", false, "/api/storage/public/srcc-tee-preview.svg", "masters/drp_srcc_240/press.json", "Architectural", "OFFICIAL_MOU"],
+      ["drp_iimk_350", "iimk-gods-own-kampus-crew", "God's Own Kampus 350 GSM Sweatshirt", "col_iimk", "SWEATSHIRT", 350, "REGULAR_UNISEX", 1799, 25, 19, cutoffFuture, "OPEN", false, "/api/storage/public/iimk-crew-preview.svg", "masters/drp_iimk_350/press.json", "Heritage", "OFFICIAL_MOU"],
+      ["drp_uwa_polo", "uwa-crawley-varsity-polo", "Crawley Varsity Knit Polo", "col_uwa", "POLO", 240, "REGULAR_UNISEX", 1199, 20, 14, cutoffFuture, "OPEN", false, "/api/storage/public/uwa-polo-preview.svg", "masters/drp_uwa_polo/press.json", "Retro", "OFFICIAL_MOU"],
+    ] as const;
+
+    for (const d of drops) {
+      await dbQuery(
+        `INSERT INTO drops (id, slug, title, college_id, garment, gsm, fit, base_price_inr, moq_target, current_orders, cutoff_at, status, takedown_active, preview_url, print_master_key, aesthetic, mou_badge)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) ON CONFLICT (id) DO NOTHING`,
+        [...d],
+      );
+    }
+
+    const gallery = [
+      ["gal_1", "iitb-powai-archive-hoodie", "Powai Archive '26 Heavyweight", "col_iitb", "HOODIE", 420, "OVERSIZED_BOXY", "Obsidian Charcoal", "#18181B", "Heritage", "OFFICIAL_MOU", "/api/storage/public/iitb-hoodie-preview.svg", "masters/gal_1/press.json", "rel_2026_iitb_01", false, "gal_iitb"],
+      ["gal_2", "srcc-red-brick-tee", "Red Brick Column 240 GSM", "col_srcc", "TEE", 240, "OVERSIZED_BOXY", "Bone Ecru", "#F5F2EB", "Architectural", "OFFICIAL_MOU", "/api/storage/public/srcc-tee-preview.svg", "masters/gal_2/press.json", "rel_2026_srcc_02", false, "gal_srcc"],
+      ["gal_3", "nitt-festember-retro-tee", "Festember '98 Synth Tee", "col_nitt", "TEE", 220, "REGULAR_UNISEX", "Midnight Navy", "#0F172A", "Fest", "OFFICIAL_MOU", "/api/storage/public/nitt-fest-preview.svg", "masters/gal_3/press.json", "rel_2026_nitt_03", false, "gal_nitt"],
+      ["gal_4", "iimk-hilltop-crewneck", "Hilltop Mist 350 GSM Crew", "col_iimk", "SWEATSHIRT", 350, "REGULAR_UNISEX", "Forest Pine", "#14332B", "Heritage", "OFFICIAL_MOU", "/api/storage/public/iimk-crew-preview.svg", "masters/gal_4/press.json", "rel_2026_iimk_04", false, "gal_iimk"],
+      ["gal_5", "miranda-house-fitted-polo", "Miranda Terrace Pique Polo", "col_miranda", "POLO", 240, "FITTED_WOMENS", "Terracotta Clay", "#9A3412", "Retro", "CAMPUS_INSPIRED", "/api/storage/public/miranda-polo-preview.svg", "masters/gal_5/press.json", "rel_2026_mh_05", false, "gal_mh"],
+      ["gal_6", "uwa-crawley-sandstone-hoodie", "Crawley Sandstone 400 GSM", "col_uwa", "HOODIE", 400, "OVERSIZED_BOXY", "Sandstone", "#D6CFC2", "Architectural", "OFFICIAL_MOU", "/api/storage/public/uwa-polo-preview.svg", "masters/gal_6/press.json", "rel_2026_uwa_06", false, "gal_uwa"],
+    ] as const;
+
+    for (const g of gallery) {
+      await dbQuery(
+        `INSERT INTO gallery_items (id, slug, title, college_id, garment, gsm, fit, color_name, color_hex, aesthetic, mou_badge, preview_url, print_master_key, consent_release_id, takedown_active, utm_tag)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16) ON CONFLICT (id) DO NOTHING`,
+        [...g],
+      );
+    }
+
+    // Seed a sample order with split fulfillments for /orders/ord_demo_101/track
+    await dbQuery(
+      `INSERT INTO orders (id, user_id, college_id, status, currency, tax_lane, subtotal_inr, discount_inr, taxable_inr, cgst_inr, sgst_inr, igst_inr, shipping_inr, grand_total_inr, price_lock_hash, utm_source, ref_code, payment_status, lines_json)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19::jsonb)
+       ON CONFLICT (id) DO NOTHING`,
+      [
+        "ord_demo_101",
+        "usr_student_1",
+        "col_srcc",
+        "IN_PRODUCTION",
+        "INR",
+        "INDIA_GST",
+        22990,
+        1839.2,
+        21150.8,
+        528.77,
+        528.77,
+        0,
+        99,
+        22307.34,
+        "pl_demo101",
+        "campus_gallery",
+        "SRCC_REP_26",
+        "CAPTURED",
+        JSON.stringify([
+          {
+            lineId: "ln_1",
+            collegeId: "col_srcc",
+            collegeName: "Shri Ram College of Commerce",
+            garment: "HOODIE",
+            gsm: 420,
+            fit: "OVERSIZED_BOXY",
+            colorName: "Obsidian Charcoal",
+            colorHex: "#18181B",
+            size: "L",
+            quantity: 10,
+            fulfillmentLeg: "BULK_CAMPUS_DROP",
+          },
+          {
+            lineId: "ln_2",
+            collegeId: "col_srcc",
+            collegeName: "Shri Ram College of Commerce",
+            garment: "TEE",
+            gsm: 240,
+            fit: "REGULAR_UNISEX",
+            colorName: "Bone Ecru",
+            colorHex: "#F5F2EB",
+            size: "M",
+            quantity: 2,
+            nickname: "Aarav",
+            rollNumber: "24BCOM088",
+            fulfillmentLeg: "INDIVIDUAL_COURIER",
+          },
+        ]),
+      ],
+    );
+
+    const milestonesBulk = [
+      { stage: "ORDER_PLACED", label: "Order Placed", timestamp: new Date(Date.now() - 86400000 * 5).toISOString(), completed: true },
+      { stage: "PROOF_LOCKED", label: "Proof Locked", timestamp: new Date(Date.now() - 86400000 * 4).toISOString(), completed: true },
+      { stage: "BLANK_SOURCED", label: "Blank Sourced", timestamp: new Date(Date.now() - 86400000 * 3).toISOString(), completed: true },
+      { stage: "PRINT_EMBROIDERY", label: "Print/Embroidery", timestamp: new Date(Date.now() - 86400000 * 2).toISOString(), completed: true },
+      { stage: "QC_PASS", label: "QC Pass", timestamp: new Date(Date.now() - 86400000 * 1).toISOString(), completed: true },
+      { stage: "DISPATCHED", label: "Dispatched", timestamp: new Date(Date.now() - 3600000 * 10).toISOString(), completed: true },
+      { stage: "HUB_ARRIVAL", label: "Hub/Gate Arrival", timestamp: new Date(Date.now() - 3600000 * 2).toISOString(), completed: true },
+      { stage: "DELIVERED", label: "Rep Handover / Delivered", timestamp: null, completed: false },
+    ];
+
+    const milestonesCourier = [
+      { stage: "ORDER_PLACED", label: "Order Placed", timestamp: new Date(Date.now() - 86400000 * 5).toISOString(), completed: true },
+      { stage: "PROOF_LOCKED", label: "Proof Locked", timestamp: new Date(Date.now() - 86400000 * 4).toISOString(), completed: true },
+      { stage: "BLANK_SOURCED", label: "Blank Sourced", timestamp: new Date(Date.now() - 86400000 * 3).toISOString(), completed: true },
+      { stage: "PRINT_EMBROIDERY", label: "Print/Embroidery", timestamp: new Date(Date.now() - 86400000 * 2).toISOString(), completed: true },
+      { stage: "QC_PASS", label: "QC Pass", timestamp: null, completed: false },
+      { stage: "DISPATCHED", label: "Dispatched", timestamp: null, completed: false },
+      { stage: "HUB_ARRIVAL", label: "Hub/Gate Arrival", timestamp: null, completed: false },
+      { stage: "DELIVERED", label: "Rep Handover / Delivered", timestamp: null, completed: false },
+    ];
+
+    const slaFuture = new Date(Date.now() + 1000 * 60 * 60 * 42).toISOString();
+
+    await dbQuery(
+      `INSERT INTO order_fulfillments (id, order_id, leg_type, stage, milestones_json, qc_photo_url, campus_drop_pin, pickup_otp, pickup_qr_token, unclaimed_sla_at, tracking_code)
+       VALUES ($1,$2,$3,$4,$5::jsonb,$6,$7,$8,$9,$10,$11) ON CONFLICT (id) DO NOTHING`,
+      [
+        "ful_demo_bulk",
+        "ord_demo_101",
+        "BULK_CAMPUS_DROP",
+        "HUB_ARRIVAL",
+        JSON.stringify(milestonesBulk),
+        "/api/storage/public/qc-batch-101.svg",
+        "SRCC Main Gate Lawns • Slot 4:00 PM - 6:30 PM IST",
+        "482910",
+        "CDQR:ord_demo_101:ful_demo_bulk:482910",
+        slaFuture,
+        "CD-HUB-SRCC-901",
+      ],
+    );
+
+    await dbQuery(
+      `INSERT INTO order_fulfillments (id, order_id, leg_type, stage, milestones_json, qc_photo_url, campus_drop_pin, tracking_code)
+       VALUES ($1,$2,$3,$4,$5::jsonb,$6,$7,$8) ON CONFLICT (id) DO NOTHING`,
+      [
+        "ful_demo_courier",
+        "ord_demo_101",
+        "INDIVIDUAL_COURIER",
+        "PRINT_EMBROIDERY",
+        JSON.stringify(milestonesCourier),
+        "/api/storage/public/qc-batch-101.svg",
+        "Direct Courier • Bluedart Air Express",
+        "BD-IND-774210",
+      ],
+    );
+
+    // Seed worker heartbeat
+    await dbQuery(
+      `INSERT INTO worker_heartbeats (worker_id, last_seen_at, jobs_processed)
+       VALUES ('worker-primary', NOW(), 12) ON CONFLICT (worker_id) DO NOTHING`,
+    );
+  })();
+  return seededPromise;
+}

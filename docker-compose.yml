@@ -1,0 +1,75 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: campusdrop
+      POSTGRES_PASSWORD: campusdrop
+      POSTGRES_DB: campusdrop
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campusdrop -d campusdrop"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      APP_URL: http://localhost:3000
+      DB_ADAPTER: postgres
+      DATABASE_URL: postgres://campusdrop:campusdrop@postgres:5432/campusdrop
+      REDIS_ADAPTER: redis
+      REDIS_URL: redis://redis:6379
+      STORAGE_ADAPTER: sandbox
+      PAYMENT_ADAPTER: sandbox
+      SESSION_SECRET: campusdrop_compose_session_secret_32chars_min
+      CSRF_SECRET: campusdrop_compose_csrf_secret_32chars_min
+      SIGNED_URL_SECRET: campusdrop_compose_signed_url_secret_32chars
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["npm", "run", "worker"]
+    environment:
+      NODE_ENV: production
+      DB_ADAPTER: postgres
+      DATABASE_URL: postgres://campusdrop:campusdrop@postgres:5432/campusdrop
+      REDIS_ADAPTER: redis
+      REDIS_URL: redis://redis:6379
+      STORAGE_ADAPTER: sandbox
+      PAYMENT_ADAPTER: sandbox
+      SESSION_SECRET: campusdrop_compose_session_secret_32chars_min
+      CSRF_SECRET: campusdrop_compose_csrf_secret_32chars_min
+      SIGNED_URL_SECRET: campusdrop_compose_signed_url_secret_32chars
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  pgdata:

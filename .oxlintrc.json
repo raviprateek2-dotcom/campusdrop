@@ -1,0 +1,7 @@
+{
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "ignorePatterns": [".next/**", "node_modules/**", "playwright-report/**", "test-results/**"]
+}

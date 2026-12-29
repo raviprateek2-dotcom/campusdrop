@@ -1,0 +1,41 @@
+name: CampusDrop CI
+
+on:
+  push:
+    branches: ["main", "feat/*"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: Oxlint
+        run: npx oxlint
+
+      - name: Unit & Integration Tests
+        run: npm test
+
+      - name: Validate Docker Compose
+        run: docker compose config >/dev/null
+
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Build Next.js
+        run: npm run build
+
+      - name: Run Playwright E2E
+        run: npm run test:e2e
