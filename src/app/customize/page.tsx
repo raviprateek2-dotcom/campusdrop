@@ -16,6 +16,13 @@ const SWATCHES = [
   { name: "Sandstone", hex: "#D6CFC2" },
 ];
 
+const EMOTION_PRESETS = [
+  { name: "Quiet Library", mood: "Studio" as LightingMood, swatchIdx: 1, chest: "READING ROOM '26" },
+  { name: "Varsity Tunnel", mood: "Runway" as LightingMood, swatchIdx: 0, chest: "VARSITY ARCHIVE" },
+  { name: "Midnight Mess", mood: "Golden Hour" as LightingMood, swatchIdx: 2, chest: "02:00 AM CANTEEN" },
+  { name: "Convocation Gold", mood: "Golden Hour" as LightingMood, swatchIdx: 3, chest: "CONVOCATION '26" },
+];
+
 export default function CustomizePage() {
   const { refreshCart, setCartOpen, user } = useApp();
   const router = useRouter();
@@ -31,6 +38,7 @@ export default function CustomizePage() {
   const [backPrint, setBackPrint] = useState("EST. 1958");
   const [nickname, setNickname] = useState("");
   const [rollNumber, setRollNumber] = useState("");
+  const [secretZone, setSecretZone] = useState("Inner-Hem Memory Patch");
   const [fulfillmentLeg, setFulfillmentLeg] = useState<"BULK_CAMPUS_DROP" | "INDIVIDUAL_COURIER">("BULK_CAMPUS_DROP");
   const [mood, setMood] = useState<LightingMood>("Studio");
   const [uploadStatus, setUploadStatus] = useState<string | null>(null);
@@ -160,8 +168,28 @@ export default function CustomizePage() {
             Campus Merch Customizer
           </h1>
           <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
-            Configure cloth GSM, fit, zone artwork, personalization, and split fulfillment leg.
+            Configure cloth GSM, fit, Emotion Presets, Secret Zones, and split fulfillment leg.
           </p>
+        </div>
+
+        <div className="space-y-2">
+          <div className="text-xs font-bold">Emotion Presets</div>
+          <div className="flex flex-wrap gap-2">
+            {EMOTION_PRESETS.map((ep) => (
+              <button
+                key={ep.name}
+                type="button"
+                onClick={() => {
+                  setMood(ep.mood);
+                  setColor(SWATCHES[ep.swatchIdx]);
+                  setFrontChest(ep.chest);
+                }}
+                className="px-3 py-1.5 text-xs font-mono card-surface hover:opacity-80"
+              >
+                {ep.name}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -282,6 +310,18 @@ export default function CustomizePage() {
               placeholder="e.g. 24BTECH019"
               className="w-full rounded-md px-3 py-2 text-sm card-surface"
             />
+          </label>
+          <label className="sm:col-span-2 space-y-1 text-xs font-bold">
+            <span>Secret Zone Stitch</span>
+            <select
+              value={secretZone}
+              onChange={(e) => setSecretZone(e.target.value)}
+              className="w-full rounded-md px-3 py-2 text-sm card-surface"
+            >
+              <option value="Inner-Hem Memory Patch">Inner-Hem Memory Patch</option>
+              <option value="Under-Collar Whisper">Under-Collar Whisper</option>
+              <option value="Left Cuff Monogram">Left Cuff Monogram</option>
+            </select>
           </label>
         </div>
 

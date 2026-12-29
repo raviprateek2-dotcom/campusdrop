@@ -61,6 +61,7 @@ export async function ensureSeeded(): Promise<void> {
       ["drp_srcc_240", "srcc-north-campus-tee", "North Campus Architectural 240 GSM Tee", "col_srcc", "TEE", 240, "OVERSIZED_BOXY", 899, 25, 24, cutoffFuture, "OPEN", false, "/media/plates/srcc-red-brick-atelier.svg", "masters/drp_srcc_240/press.json", "Architectural", "OFFICIAL_MOU"],
       ["drp_iimk_350", "iimk-gods-own-kampus-crew", "God's Own Kampus 350 GSM Sweatshirt", "col_iimk", "SWEATSHIRT", 350, "REGULAR_UNISEX", 1799, 25, 19, cutoffFuture, "OPEN", false, "/media/plates/iimk-gods-own-kampus.svg", "masters/drp_iimk_350/press.json", "Heritage", "OFFICIAL_MOU"],
       ["drp_uwa_polo", "uwa-crawley-varsity-polo", "Crawley Varsity Knit Polo", "col_uwa", "POLO", 240, "REGULAR_UNISEX", 1199, 20, 14, cutoffFuture, "OPEN", false, "/media/plates/uwa-campus-life-retro.svg", "masters/drp_uwa_polo/press.json", "Retro", "OFFICIAL_MOU"],
+      ["drp_e2e_sandbox", "e2e-sandbox-drop", "E2E Isolated Fixture Drop", "col_iitb", "TEE", 240, "REGULAR_UNISEX", 799, 10, 2, cutoffFuture, "OPEN", false, "/media/plates/iitb-powai-archive.svg", "masters/drp_e2e_sandbox/press.json", "Heritage", "CAMPUS_INSPIRED"],
     ] as const;
 
     for (const d of drops) {
@@ -209,6 +210,26 @@ export async function ensureSeeded(): Promise<void> {
     await dbQuery(
       `INSERT INTO worker_heartbeats (worker_id, last_seen_at, jobs_processed)
        VALUES ('worker-primary', NOW(), 12) ON CONFLICT (worker_id) DO NOTHING`,
+    );
+
+    // Seed Campus Memory Wall entries
+    const memories = [
+      ["mem_uwa_1", "col_uwa", "Maya Chen", "2025", "Orientation", "First golden hour by Matilda Bay after picking up our Crawley Heritage hoodies."],
+      ["mem_iimk_1", "col_iimk", "Rohan Nair", "2026", "Fest", "Backwaters midnight prep on the hilltop amphitheatre—350 GSM crewnecks saved us from the breeze."],
+      ["mem_iitb_1", "col_iitb", "Aarav Mehta", "2026", "Mid-Sems", "2 AM filter coffee outside Hostel 4 during Mood Indigo design lock."],
+      ["mem_srcc_1", "col_srcc", "Diya Kapoor", "2025", "Convocation", "Red brick colonnade group portrait in our custom-numbered batch tees."],
+    ] as const;
+
+    for (const [id, colId, author, batch, era, body] of memories) {
+      await dbQuery(
+        `INSERT INTO college_memories (id, college_id, author_name, batch_year, era, body)
+         VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (id) DO NOTHING`,
+        [id, colId, author, batch, era, body],
+      );
+    }
+
+    await dbQuery(
+      `INSERT INTO schema_migrations (version) VALUES ('0001_v7_nostalgia') ON CONFLICT (version) DO NOTHING`,
     );
   })();
   return seededPromise;

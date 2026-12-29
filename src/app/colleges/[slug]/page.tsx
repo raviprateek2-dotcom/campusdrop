@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dbQuery } from "@/db/client";
 import { ensureSeeded } from "@/db/seed";
+import { CollegeShrineClient } from "@/components/CollegeShrineClient";
 
 export default async function CollegeDetailPage({
   params,
@@ -37,6 +38,14 @@ export default async function CollegeDetailPage({
     base_price_inr: string;
     preview_url: string;
   }>("SELECT id, slug, title, garment, gsm, base_price_inr, preview_url FROM drops WHERE college_id = $1 AND takedown_active = FALSE", [college.id]);
+
+  const memoriesRes = await dbQuery<{
+    id: string;
+    author_name: string;
+    batch_year: string;
+    era: string;
+    body: string;
+  }>("SELECT id, author_name, batch_year, era, body FROM college_memories WHERE college_id = $1 AND moderation_status = 'APPROVED' ORDER BY created_at DESC LIMIT 20", [college.id]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-10">
@@ -84,6 +93,14 @@ export default async function CollegeDetailPage({
           </div>
         )}
       </div>
+
+      <CollegeShrineClient
+        slug={college.slug}
+        shortName={college.short_name}
+        city={college.city}
+        countryCode={college.country_code}
+        initialMemories={memoriesRes.rows}
+      />
     </div>
   );
 }

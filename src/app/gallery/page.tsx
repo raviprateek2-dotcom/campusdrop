@@ -186,7 +186,7 @@ export default function GalleryPage() {
                 style={{ backgroundColor: "var(--accent-primary)", color: "var(--accent-primary-fg)" }}
               >
                 <ShoppingBag className="h-3.5 w-3.5" />
-                Shop This Fit
+                Steal This Fit
               </button>
               <button
                 type="button"

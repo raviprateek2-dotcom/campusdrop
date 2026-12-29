@@ -21,6 +21,7 @@ interface College {
 
 export default function CollegesPage() {
   const [query, setQuery] = useState("");
+  const [groupFilter, setGroupFilter] = useState<string>("ALL");
   const [colleges, setColleges] = useState<College[]>([]);
   const [showAdd, setShowAdd] = useState(false);
   const [form, setForm] = useState({
@@ -151,8 +152,35 @@ export default function CollegesPage() {
         </button>
       </form>
 
+      <div className="flex flex-wrap gap-2">
+        {[
+          { key: "ALL", label: "All Campuses" },
+          { key: "IIT", label: "IITs" },
+          { key: "NIT", label: "NITs" },
+          { key: "IIM", label: "IIMs" },
+          { key: "DU", label: "DU Colleges" },
+          { key: "GLOBAL", label: "Global (UWA)" },
+        ].map((g) => (
+          <button
+            key={g.key}
+            type="button"
+            onClick={() => setGroupFilter(g.key)}
+            className={`px-3 py-1.5 text-xs font-mono border ${groupFilter === g.key ? "elevated-surface font-bold" : "card-surface opacity-75"}`}
+          >
+            {g.label}
+          </button>
+        ))}
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {colleges.map((c) => (
+        {colleges
+          .filter((c) => {
+            if (groupFilter === "ALL") return true;
+            if (groupFilter === "GLOBAL") return c.country_code !== "IN";
+            if (groupFilter === "DU") return c.parent_id === "col_du" || c.id === "col_du";
+            return c.name.toUpperCase().includes(groupFilter) || c.short_name.toUpperCase().includes(groupFilter);
+          })
+          .map((c) => (
           <div key={c.id} className="rounded-xl p-5 card-surface flex flex-col justify-between gap-3">
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
@@ -181,7 +209,9 @@ export default function CollegesPage() {
               )}
             </div>
             <div className="flex items-center justify-between pt-2 border-t text-xs" style={{ borderColor: "var(--border-subtle)" }}>
-              <span>{c.drop_count} active/past drops</span>
+              <Link href={`/colleges/${c.slug}`} className="font-mono hover:underline">
+                Campus Shrine →
+              </Link>
               <Link
                 href={`/customize?college=${encodeURIComponent(c.id)}`}
                 className="font-bold hover:underline"

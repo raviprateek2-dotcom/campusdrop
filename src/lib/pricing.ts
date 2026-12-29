@@ -65,8 +65,20 @@ export interface PricingQuote {
   totalTaxInr: number;
   shippingInr: number;
   grandTotalInr: number;
+  grandTotalUsd: number;
+  gatewayRecommendation: "RAZORPAY_INR" | "STRIPE_GLOBAL";
+  codEligible: boolean;
+  codIneligibleReason: string | null;
   priceLockHash: string;
   lines: PricedLine[];
+}
+
+export function validatePostalCode(countryCode: string, postalCode: string): boolean {
+  const clean = postalCode.trim();
+  if (countryCode.toUpperCase() === "IN") {
+    return /^[1-9][0-9]{5}$/.test(clean);
+  }
+  return /^[A-Za-z0-9 -]{3,12}$/.test(clean);
 }
 
 const BASE_PRICE_INR: Record<GarmentType, number> = {
@@ -203,6 +215,17 @@ export function calculateBulkPricing(params: {
         : round2(99 * legs);
 
   const grandTotalInr = round2(taxableAmountInr + totalTaxInr + shippingInr);
+  const grandTotalUsd = round2(grandTotalInr * 0.012);
+  const gatewayRecommendation: "RAZORPAY_INR" | "STRIPE_GLOBAL" =
+    buyerCountry === "IN" ? "RAZORPAY_INR" : "STRIPE_GLOBAL";
+
+  const hasPersonalized = params.lines.some((l) => Boolean(l.nickname?.trim() || l.rollNumber?.trim()));
+  const codEligible = buyerCountry === "IN" && !hasPersonalized;
+  const codIneligibleReason = !codEligible
+    ? hasPersonalized
+      ? "Cash on Delivery is disabled on personalized nickname/roll-number garments."
+      : "Cash on Delivery is only available for domestic India orders."
+    : null;
 
   // Deterministic price lock digest
   const lockPayload = JSON.stringify({
@@ -244,6 +267,10 @@ export function calculateBulkPricing(params: {
     totalTaxInr,
     shippingInr,
     grandTotalInr,
+    grandTotalUsd,
+    gatewayRecommendation,
+    codEligible,
+    codIneligibleReason,
     priceLockHash,
     lines: pricedLines,
   };

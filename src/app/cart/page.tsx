@@ -9,6 +9,8 @@ export default function CartPage() {
   const { cart, quote, refreshCart, user, loginAsRole, utmSource, refCode } = useApp();
   const router = useRouter();
   const [promoInput, setPromoInput] = useState("");
+  const [postalCode, setPostalCode] = useState("560001");
+  const [keepsakeNote, setKeepsakeNote] = useState("");
   const [csvInput, setCsvInput] = useState("HOODIE,420,OVERSIZED_BOXY,Obsidian Charcoal,#18181B,L,12,BULK_CAMPUS_DROP\nTEE,240,REGULAR_UNISEX,Bone Ecru,#F5F2EB,M,15,INDIVIDUAL_COURIER");
   const [checkoutStatus, setCheckoutStatus] = useState<string | null>(null);
 
@@ -236,13 +238,33 @@ export default function CartPage() {
                 </div>
                 <div className="flex justify-between border-t pt-2 text-base font-black" style={{ borderColor: "var(--border-subtle)" }}>
                   <span>Grand Total</span>
-                  <span>₹{quote.grandTotalInr.toLocaleString("en-IN")}</span>
+                  <span>
+                    ₹{quote.grandTotalInr.toLocaleString("en-IN")} (≈ ${quote.grandTotalUsd ?? Math.round(quote.grandTotalInr * 1.2) / 100} USD)
+                  </span>
+                </div>
+                <div className="text-[11px] font-mono opacity-80">
+                  Gateway: {quote.gatewayRecommendation ?? "RAZORPAY_INR"} • COD: {quote.codEligible ? "Eligible" : "Disabled (Personalized/Export)"}
                 </div>
                 <div className="text-[11px] font-mono opacity-70">
                   Price Lock: {quote.priceLockHash} • Lane: {quote.taxLane}
                 </div>
               </div>
             )}
+
+            <div className="grid gap-2 text-xs">
+              <input
+                value={postalCode}
+                onChange={(e) => setPostalCode(e.target.value)}
+                placeholder="Delivery PIN / Postal Code (e.g. 560001)"
+                className="w-full rounded-md px-3 py-2 elevated-surface font-mono"
+              />
+              <input
+                value={keepsakeNote}
+                onChange={(e) => setKeepsakeNote(e.target.value)}
+                placeholder="Optional Keepsake Card Memory Note..."
+                className="w-full rounded-md px-3 py-2 elevated-surface"
+              />
+            </div>
 
             {checkoutStatus && <p className="text-xs text-red-600 font-medium">{checkoutStatus}</p>}
 

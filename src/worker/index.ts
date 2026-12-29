@@ -49,7 +49,19 @@ async function startWorker(): Promise<void> {
   };
 
   await tick();
-  setInterval(tick, 15_000);
+  const interval = setInterval(tick, 15_000);
+
+  const shutdown = (signal: string) => {
+    logger.info({ signal }, "Worker received shutdown signal, draining gracefully...");
+    clearInterval(interval);
+    setTimeout(() => {
+      logger.info("Worker drained cleanly");
+      process.exit(0);
+    }, 500);
+  };
+
+  process.on("SIGTERM", () => shutdown("SIGTERM"));
+  process.on("SIGINT", () => shutdown("SIGINT"));
 }
 
 startWorker().catch((err) => {
