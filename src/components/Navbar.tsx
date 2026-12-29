@@ -32,12 +32,13 @@ export function Navbar() {
             <span>CAMPUSDROP</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-5 text-sm font-medium">
+          <nav className="hidden md:flex items-center gap-5 text-xs font-semibold uppercase tracking-wider">
             <Link href="/colleges" className="hover:underline">Colleges</Link>
             <Link href="/gallery" className="hover:underline">Gallery</Link>
-            <Link href="/customize" className="hover:underline">Customizer</Link>
-            <Link href="/drop/iitb-powai-420-hoodie" className="hover:underline">Live Drops</Link>
-            <Link href="/orders/ord_demo_101/track" className="hover:underline">Track Order</Link>
+            <Link href="/customize" className="hover:underline">Studio 3D</Link>
+            <Link href="/drop/iitb-powai-420-hoodie" className="hover:underline">Drops</Link>
+            <Link href="/orders/ord_demo_101/track" className="hover:underline">Track</Link>
+            <Link href="/portal/vendor" className="hover:underline">Vendor</Link>
             <Link href="/admin" className="inline-flex items-center gap-1 hover:underline">
               <ShieldCheck className="h-3.5 w-3.5" />
               Admin

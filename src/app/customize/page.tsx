@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Sparkles, ShoppingBag, Upload } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
+import { GarmentStageClient } from "@/components/three/GarmentStageClient";
+import type { LightingMood } from "@/components/three/GarmentRig3D";
 
 const SWATCHES = [
   { name: "Obsidian Charcoal", hex: "#18181B" },
@@ -30,6 +32,7 @@ export default function CustomizePage() {
   const [nickname, setNickname] = useState("");
   const [rollNumber, setRollNumber] = useState("");
   const [fulfillmentLeg, setFulfillmentLeg] = useState<"BULK_CAMPUS_DROP" | "INDIVIDUAL_COURIER">("BULK_CAMPUS_DROP");
+  const [mood, setMood] = useState<LightingMood>("Studio");
   const [uploadStatus, setUploadStatus] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -111,33 +114,39 @@ export default function CustomizePage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 grid gap-10 lg:grid-cols-12">
       <div className="lg:col-span-5">
-        <div className="sticky top-24 rounded-2xl p-6 card-surface space-y-4">
+        <div className="sticky top-24 p-6 card-surface space-y-4">
           <div className="flex items-center justify-between text-xs font-mono">
-            <span>LIVE GARMENT SPEC</span>
+            <span>3D GARMENT STUDIO</span>
             <span>{gsm} GSM • {fit}</span>
           </div>
-          <div
-            className="flex h-80 flex-col items-center justify-center rounded-xl p-6 text-center border"
-            style={{ backgroundColor: color.hex, borderColor: "var(--border-subtle)" }}
-          >
-            <div
-              className="rounded-lg border border-dashed px-6 py-8 space-y-2"
-              style={{
-                borderColor: color.hex === "#F5F2EB" || color.hex === "#D6CFC2" ? "#18181B" : "#FAF8F5",
-                color: color.hex === "#F5F2EB" || color.hex === "#D6CFC2" ? "#18181B" : "#FAF8F5",
-              }}
-            >
-              <div className="text-xs font-mono uppercase">{collegeName}</div>
-              <div className="text-xl font-black tracking-wide">{frontChest || "CREST"}</div>
-              <div className="text-xs opacity-80">Back: {backPrint || "NONE"}</div>
-              {(nickname || rollNumber) && (
-                <div className="pt-2 text-xs font-mono">
-                  {nickname} {rollNumber}
-                </div>
-              )}
-            </div>
+          <div className="flex gap-1 text-[10px] font-mono">
+            {(["Studio", "Golden Hour", "Runway"] as LightingMood[]).map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setMood(m)}
+                className={`px-2.5 py-1 border ${mood === m ? "font-bold" : "opacity-65"}`}
+                style={{ borderColor: "var(--border-subtle)" }}
+              >
+                {m}
+              </button>
+            ))}
           </div>
-          <div className="flex items-center justify-between text-xs" style={{ color: "var(--text-secondary)" }}>
+          <div className="h-80 w-full elevated-surface">
+            <GarmentStageClient
+              garment={garment}
+              fit={fit}
+              colorHex={color.hex}
+              frontChest={frontChest}
+              backPrint={backPrint}
+              nickname={nickname}
+              rollNumber={rollNumber}
+              collegeLabel={collegeName}
+              mood={mood}
+              autoRotate={false}
+            />
+          </div>
+          <div className="flex items-center justify-between text-xs font-mono" style={{ color: "var(--text-secondary)" }}>
             <span>Swatch: {color.name}</span>
             <span>HSN {garment === "TEE" || garment === "POLO" ? "6109" : "6110"}</span>
           </div>

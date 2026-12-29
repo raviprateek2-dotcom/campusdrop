@@ -2,8 +2,9 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
-import { Palette, ShoppingBag, ShieldAlert } from "lucide-react";
+import { Palette, ShoppingBag, ShieldAlert, Box, X } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
+import { GarmentStageClient } from "@/components/three/GarmentStageClient";
 
 interface GalleryItem {
   id: string;
@@ -26,6 +27,7 @@ interface GalleryItem {
 export default function GalleryPage() {
   const { user, refreshCart, setCartOpen } = useApp();
   const [items, setItems] = useState<GalleryItem[]>([]);
+  const [inspectItem, setInspectItem] = useState<GalleryItem | null>(null);
   const [filters, setFilters] = useState({
     garment: "",
     aesthetic: "",
@@ -186,6 +188,14 @@ export default function GalleryPage() {
                 <ShoppingBag className="h-3.5 w-3.5" />
                 Shop This Fit
               </button>
+              <button
+                type="button"
+                onClick={() => setInspectItem(item)}
+                className="inline-flex items-center justify-center gap-1 rounded-md py-2 px-3 text-xs font-mono card-surface"
+              >
+                <Box className="h-3.5 w-3.5" />
+                3D
+              </button>
               {user?.role === "ADMIN" && (
                 <button
                   type="button"
@@ -200,6 +210,34 @@ export default function GalleryPage() {
           </div>
         ))}
       </div>
+
+      {inspectItem && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-xl card-surface p-6 space-y-4">
+            <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--border-subtle)" }}>
+              <div>
+                <div className="text-xs font-mono uppercase" style={{ color: "var(--text-secondary)" }}>
+                  {inspectItem.college_name} • 3D Depth Inspection
+                </div>
+                <h3 className="font-serif text-xl font-semibold">{inspectItem.title}</h3>
+              </div>
+              <button type="button" onClick={() => setInspectItem(null)} aria-label="Close 3D modal" className="p-1.5 card-surface">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="h-80 w-full elevated-surface">
+              <GarmentStageClient
+                garment={inspectItem.garment as "HOODIE" | "TEE" | "POLO" | "SWEATSHIRT"}
+                fit={inspectItem.fit as "OVERSIZED_BOXY" | "REGULAR_UNISEX" | "FITTED_WOMENS"}
+                colorHex={inspectItem.color_hex}
+                frontChest={inspectItem.title}
+                collegeLabel={inspectItem.college_short_name}
+                autoRotate
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

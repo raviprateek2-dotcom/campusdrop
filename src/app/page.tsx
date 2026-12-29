@@ -3,16 +3,9 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Layers,
-  Shield,
-  Sparkles,
-  Truck,
-  Building2,
-  Palette,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, Layers, Shield, Truck, Building2, Palette } from "lucide-react";
+import { GarmentStageClient } from "@/components/three/GarmentStageClient";
+import type { LightingMood } from "@/components/three/GarmentRig3D";
 
 interface GalleryItem {
   id: string;
@@ -29,11 +22,18 @@ interface GalleryItem {
   aesthetic: string;
   mou_badge: string;
   preview_url: string;
-  consent_release_id: string;
 }
+
+const HERO_PRESETS = [
+  { key: "iitb", label: "IIT Bombay", hex: "#14161B", chest: "POWAI ARCHIVE", back: "EST. 1958" },
+  { key: "uwa", label: "UWA Perth", hex: "#003087", chest: "CRAWLEY HERITAGE", back: "WINTHROP '11" },
+  { key: "iimk", label: "IIM Kozhikode", hex: "#4A1822", chest: "HILLTOP HERITAGE", back: "KAMPUS CLUB" },
+] as const;
 
 export default function HomePage() {
   const [gallery, setGallery] = useState<GalleryItem[]>([]);
+  const [mood, setMood] = useState<LightingMood>("Studio");
+  const [presetIdx, setPresetIdx] = useState(0);
 
   useEffect(() => {
     fetch("/api/gallery")
@@ -42,77 +42,100 @@ export default function HomePage() {
       .catch(() => setGallery([]));
   }, []);
 
+  const activePreset = HERO_PRESETS[presetIdx];
+
   return (
-    <div className="space-y-24 pb-12">
-      {/* ACT 1: HERO & PRIMARY CONVERSION */}
-      <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 sm:pt-20">
+    <div className="space-y-24 pb-12" data-campus={activePreset.key}>
+      {/* ACT 1: EDITORIAL LUXURY HERO + 3D TURNTABLE */}
+      <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-16">
         <motion.div
           initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="grid gap-10 lg:grid-cols-12 lg:items-center"
+          className="grid gap-12 lg:grid-cols-12 lg:items-center"
         >
-          <div className="lg:col-span-7 space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider elevated-surface">
-              <Sparkles className="h-3.5 w-3.5" />
-              Season &apos;26 • 240–420 GSM Heavyweight Campus Drops
-            </span>
-            <h1 className="text-4xl sm:text-6xl font-black tracking-tight leading-[1.05]">
-              Campus Merch, Engineered Like Streetwear.
+          <div className="lg:col-span-6 space-y-6">
+            <div className="text-xs font-mono uppercase tracking-[0.2em]" style={{ color: "var(--text-secondary)" }}>
+              Atelier Season &apos;26 • 240–420 GSM Heavyweight
+            </div>
+            <h1 className="text-4xl sm:text-6xl font-serif font-semibold tracking-tight leading-[1.03]">
+              Campus Heritage, Tailored Like Couture.
             </h1>
-            <p className="text-base sm:text-lg max-w-2xl leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-              From IIT Bombay &amp; SRCC to IIM Kozhikode &amp; UWA Perth—design custom hoodies and boxy tees, unlock 50+ bulk tiers with deterministic India GST &amp; export lanes, and track every batch to your campus gate.
+            <p className="text-base sm:text-lg max-w-xl leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+              Architectural 420 GSM fleece and 240 GSM combed cotton for UWA Perth, IIM Kozhikode, IITs, NITs, and Delhi University—engineered with a live 3D UV studio, server-locked GST slabs, and gate-verified delivery.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/customize"
-                className="inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-bold"
+                className="inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-widest"
                 style={{ backgroundColor: "var(--accent-primary)", color: "var(--accent-primary-fg)" }}
               >
-                Open Customizer
+                Enter 3D Studio
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/gallery"
-                className="inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-bold card-surface"
+                className="inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-widest card-surface"
               >
-                Explore Campus Gallery
+                Lookbook Gallery
               </Link>
               <Link
                 href="/drop/iitb-powai-420-hoodie"
-                className="inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-semibold elevated-surface"
+                className="inline-flex items-center gap-2 px-5 py-3 text-xs font-mono uppercase tracking-wider elevated-surface"
               >
-                Live IITB Drop (21/25 MOQ)
+                Live Drop (21/25 MOQ)
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl p-6 card-surface shadow-lg space-y-4">
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span>FEATURED DROP • OFFICIAL MOU</span>
-                <span className="rounded px-2 py-0.5 font-bold" style={{ backgroundColor: "var(--badge-mou-bg)", color: "var(--badge-mou-fg)" }}>
-                  420 GSM FLEECE
-                </span>
-              </div>
-              <img
-                src="/api/storage/public/iitb-hoodie-preview.svg"
-                alt="IIT Bombay Powai Archive 420 GSM Hoodie Preview"
-                className="w-full h-72 object-contain rounded-xl elevated-surface p-3"
-              />
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="font-bold">Powai Heritage 420 GSM Boxy Hoodie</div>
-                  <div className="text-xs" style={{ color: "var(--text-secondary)" }}>
-                    HSN 6110 • 5% GST (&le; ₹2,500) • Split Campus + Courier
-                  </div>
+          <div className="lg:col-span-6">
+            <div className="card-surface p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3 text-[11px] font-mono uppercase tracking-wider" style={{ borderColor: "var(--border-subtle)" }}>
+                <span>3D Atelier Turntable • {activePreset.label}</span>
+                <div className="flex gap-1">
+                  {(["Studio", "Golden Hour", "Runway"] as LightingMood[]).map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setMood(m)}
+                      className={`px-2 py-1 text-[10px] border ${mood === m ? "font-bold" : "opacity-65"}`}
+                      style={{ borderColor: "var(--border-subtle)" }}
+                    >
+                      {m}
+                    </button>
+                  ))}
                 </div>
-                <Link
-                  href="/drop/iitb-powai-420-hoodie"
-                  className="rounded-md px-3 py-1.5 text-xs font-bold"
-                  style={{ backgroundColor: "var(--accent-primary)", color: "var(--accent-primary-fg)" }}
-                >
-                  Join Drop
+              </div>
+
+              <div className="h-80 w-full elevated-surface">
+                <GarmentStageClient
+                  garment="HOODIE"
+                  fit="OVERSIZED_BOXY"
+                  colorHex={activePreset.hex}
+                  frontChest={activePreset.chest}
+                  backPrint={activePreset.back}
+                  collegeLabel={activePreset.label}
+                  mood={mood}
+                  autoRotate
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div className="flex gap-2">
+                  {HERO_PRESETS.map((p, idx) => (
+                    <button
+                      key={p.key}
+                      type="button"
+                      onClick={() => setPresetIdx(idx)}
+                      className={`px-2.5 py-1 text-[11px] font-mono border ${presetIdx === idx ? "font-bold" : "opacity-65"}`}
+                      style={{ borderColor: "var(--border-subtle)" }}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+                <Link href="/customize" className="text-xs font-mono underline">
+                  Customize This Rig →
                 </Link>
               </div>
             </div>
@@ -121,14 +144,14 @@ export default function HomePage() {
       </section>
 
       {/* ACT 2: FABRIC & CRAFT PROOF */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 border-t pt-12" style={{ borderColor: "var(--border-subtle)" }}>
         <div className="mb-8 space-y-2">
-          <div className="text-xs font-mono uppercase tracking-widest" style={{ color: "var(--text-secondary)" }}>
+          <div className="text-xs font-mono uppercase tracking-[0.2em]" style={{ color: "var(--text-secondary)" }}>
             Act 02 • Mill-Direct GSM &amp; Fit Architecture
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black">No Thin Promo Blanks. Ever.</h2>
+          <h2 className="text-3xl font-serif font-semibold">No Thin Promo Blanks. Ever.</h2>
         </div>
-        <div className="grid gap-5 sm:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-3">
           {[
             {
               title: "220–240 GSM Combed Jersey",
@@ -146,37 +169,37 @@ export default function HomePage() {
               desc: "Mix Oversized Boxy, Regular Unisex, and Fitted Women's cuts inside a single bulk club order.",
             },
           ].map((item) => (
-            <div key={item.title} className="rounded-xl p-6 card-surface space-y-2">
-              <div className="text-xs font-mono" style={{ color: "var(--accent-primary)" }}>{item.tag}</div>
-              <h3 className="text-lg font-bold">{item.title}</h3>
+            <div key={item.title} className="p-6 card-surface space-y-2">
+              <div className="text-xs font-mono" style={{ color: "var(--accent-gold)" }}>{item.tag}</div>
+              <h3 className="text-xl font-serif font-semibold">{item.title}</h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>{item.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* ACT 3: CURATED CAMPUS GALLERY PREVIEW STRIP */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6">
+      {/* ACT 3: NANO BANANA LOOKBOOK PREVIEW STRIP */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 border-t pt-12" style={{ borderColor: "var(--border-subtle)" }}>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="text-xs font-mono uppercase tracking-widest" style={{ color: "var(--text-secondary)" }}>
-              Act 03 • Campus Gallery
+            <div className="text-xs font-mono uppercase tracking-[0.2em]" style={{ color: "var(--text-secondary)" }}>
+              Act 03 • Nano Banana Lookbook Archive
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black">Clone Proven Campus Drops</h2>
+            <h2 className="text-3xl font-serif font-semibold">Curated Campus Editions</h2>
           </div>
-          <Link href="/gallery" className="inline-flex items-center gap-1 text-sm font-bold hover:underline">
-            View Full Gallery
+          <Link href="/gallery" className="inline-flex items-center gap-1 text-xs font-mono uppercase tracking-wider hover:underline">
+            View Full Lookbook
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {gallery.map((item) => (
-            <div key={item.id} className="rounded-xl p-4 card-surface flex flex-col justify-between gap-3">
+            <div key={item.id} className="p-4 card-surface flex flex-col justify-between gap-3">
               <div>
-                <div className="flex items-center justify-between text-[11px] font-bold mb-2">
+                <div className="flex items-center justify-between text-[10px] font-mono mb-2 uppercase">
                   <span>{item.college_short_name}</span>
                   <span
-                    className="rounded px-2 py-0.5"
+                    className="px-2 py-0.5"
                     style={{
                       backgroundColor: item.mou_badge === "OFFICIAL_MOU" ? "var(--badge-mou-bg)" : "var(--bg-elevated)",
                       color: item.mou_badge === "OFFICIAL_MOU" ? "var(--badge-mou-fg)" : "var(--text-primary)",
@@ -188,19 +211,19 @@ export default function HomePage() {
                 <img
                   src={item.preview_url}
                   alt={item.title}
-                  className="w-full h-44 object-contain rounded-lg elevated-surface p-2 mb-3"
+                  className="w-full h-56 object-contain elevated-surface p-2 mb-3"
                 />
-                <h3 className="font-bold text-sm">{item.title}</h3>
-                <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
+                <h3 className="font-serif text-lg font-semibold">{item.title}</h3>
+                <p className="text-xs font-mono" style={{ color: "var(--text-secondary)" }}>
                   {item.garment} • {item.gsm} GSM • {item.aesthetic}
                 </p>
               </div>
               <Link
                 href={`/customize?clone=${encodeURIComponent(item.slug)}&college=${encodeURIComponent(item.college_id)}&garment=${item.garment}&gsm=${item.gsm}&fit=${item.fit}&color=${encodeURIComponent(item.color_name)}&hex=${encodeURIComponent(item.color_hex)}`}
-                className="inline-flex items-center justify-center gap-1 rounded-md py-2 text-xs font-bold elevated-surface hover:opacity-90"
+                className="inline-flex items-center justify-center gap-1.5 py-2 text-xs font-mono uppercase tracking-wider elevated-surface hover:opacity-90"
               >
                 <Palette className="h-3.5 w-3.5" />
-                Clone into Customizer
+                Clone into Studio
               </Link>
             </div>
           ))}
@@ -209,17 +232,17 @@ export default function HomePage() {
 
       {/* ACT 4: BULK TIER & GST TRANSPARENCY */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="rounded-2xl p-8 elevated-surface space-y-6">
+        <div className="p-8 elevated-surface space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="text-xs font-mono uppercase tracking-widest" style={{ color: "var(--text-secondary)" }}>
+              <div className="text-xs font-mono uppercase tracking-[0.2em]" style={{ color: "var(--text-secondary)" }}>
                 Act 04 • Server-Locked Bulk Pricing
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black">Transparent Volume Tiers &amp; GST Slabs</h2>
+              <h2 className="text-3xl font-serif font-semibold">Volume Tiers &amp; Deterministic GST Slabs</h2>
             </div>
             <Link
               href="/cart"
-              className="rounded-md px-4 py-2 text-xs font-bold"
+              className="px-5 py-2.5 text-xs font-semibold uppercase tracking-widest"
               style={{ backgroundColor: "var(--accent-primary)", color: "var(--accent-primary-fg)" }}
             >
               Open Bulk Cart &amp; CSV Matrix
@@ -232,9 +255,9 @@ export default function HomePage() {
               { tier: "25–49 Units", disc: "15% Off", note: "Club & hostel batches" },
               { tier: "50+ Units", disc: "22% Off", note: "Fest & full-batch drops" },
             ].map((t) => (
-              <div key={t.tier} className="rounded-xl p-4 card-surface space-y-1">
+              <div key={t.tier} className="p-4 card-surface space-y-1">
                 <div className="text-xs font-mono" style={{ color: "var(--text-secondary)" }}>{t.tier}</div>
-                <div className="text-2xl font-black">{t.disc}</div>
+                <div className="text-2xl font-serif font-semibold">{t.disc}</div>
                 <div className="text-xs" style={{ color: "var(--text-secondary)" }}>{t.note}</div>
               </div>
             ))}
@@ -246,23 +269,23 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-8 md:grid-cols-2 items-center">
           <div className="space-y-4">
-            <div className="text-xs font-mono uppercase tracking-widest" style={{ color: "var(--text-secondary)" }}>
+            <div className="text-xs font-mono uppercase tracking-[0.2em]" style={{ color: "var(--text-secondary)" }}>
               Act 05 • Universal College Directory
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black">
-              Every Campus, Parent-Child Hierarchies &amp; Instant Onboarding
+            <h2 className="text-3xl font-serif font-semibold">
+              Parent-Child Campus Hierarchies &amp; Instant Onboarding
             </h2>
             <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-              Powered by PostgreSQL <code className="font-mono">pg_trgm</code> fuzzy &amp; alias search. Browse DU constituent colleges (SRCC, Hindu, Miranda House, St. Stephen&apos;s, LSR), IITs, NITs, IIM Kozhikode, UWA Perth, or submit your own college in seconds.
+              Powered by PostgreSQL <code className="font-mono">pg_trgm</code> fuzzy &amp; alias search. Browse DU constituent colleges (SRCC, Hindu, Miranda House, St. Stephen&apos;s, LSR), IITs, NITs, IIM Kozhikode, UWA Perth, or submit your own college.
             </p>
-            <Link href="/colleges" className="inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-bold card-surface">
+            <Link href="/colleges" className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest card-surface">
               <Building2 className="h-4 w-4" />
               Browse &amp; Add Colleges
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-3 text-xs font-semibold">
+          <div className="grid grid-cols-2 gap-3 text-xs font-mono">
             {["DU → SRCC / Hindu / LSR", "IIT Bombay & IIT Delhi", "IIM Kozhikode", "UWA Perth (Export Lane)"].map((c) => (
-              <div key={c} className="rounded-lg p-4 card-surface flex items-center gap-2">
+              <div key={c} className="p-4 card-surface flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
                 <span>{c}</span>
               </div>
@@ -273,20 +296,20 @@ export default function HomePage() {
 
       {/* ACT 6: START-TO-CAMPUS-DELIVERY JOURNEY */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="rounded-2xl p-8 card-surface space-y-6">
+        <div className="p-8 card-surface space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="text-xs font-mono uppercase tracking-widest" style={{ color: "var(--text-secondary)" }}>
+              <div className="text-xs font-mono uppercase tracking-[0.2em]" style={{ color: "var(--text-secondary)" }}>
                 Act 06 • End-to-End Tracker
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black">Start-to-Campus-Delivery Accountability</h2>
+              <h2 className="text-3xl font-serif font-semibold">Start-to-Campus-Delivery Accountability</h2>
             </div>
-            <Link href="/orders/ord_demo_101/track" className="inline-flex items-center gap-1.5 text-sm font-bold hover:underline">
+            <Link href="/orders/ord_demo_101/track" className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider hover:underline">
               <Truck className="h-4 w-4" />
               Inspect Live Demo Tracker
             </Link>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 text-[11px] font-semibold">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 text-[11px] font-mono">
             {[
               "1. Order Placed",
               "2. Proof Locked",
@@ -297,7 +320,7 @@ export default function HomePage() {
               "7. Gate Arrival",
               "8. OTP/QR Handover",
             ].map((step) => (
-              <div key={step} className="rounded-lg p-3 elevated-surface text-center">
+              <div key={step} className="p-3 elevated-surface text-center">
                 {step}
               </div>
             ))}
@@ -312,7 +335,7 @@ export default function HomePage() {
             {
               icon: Layers,
               title: "Print-Master Separation",
-              desc: "Public previews stay watermarked on CDN; 300+ DPI PNG, SVG, and DST embroidery files live behind signed URLs.",
+              desc: "Public lookbook plates stay watermarked on CDN; 300+ DPI PNG, SVG, and DST embroidery files live behind signed URLs.",
             },
             {
               icon: Shield,
@@ -321,13 +344,13 @@ export default function HomePage() {
             },
             {
               icon: CheckCircle2,
-              title: "DPDP Privacy & Ledger Safety",
-              desc: "Consent-logged alerts, PII-redacted Pino logs, idempotent Razorpay/Stripe webhooks, and user data export/delete.",
+              title: "DPDP Privacy & Credit Notes",
+              desc: "Versioned consent logs, PII-redacted Pino logs, idempotent Razorpay/Stripe webhooks, and credit-note ledger entries.",
             },
           ].map((p) => (
-            <div key={p.title} className="rounded-xl p-6 card-surface space-y-2">
-              <p.icon className="h-5 w-5" style={{ color: "var(--accent-primary)" }} />
-              <h3 className="font-bold">{p.title}</h3>
+            <div key={p.title} className="p-6 card-surface space-y-2">
+              <p.icon className="h-5 w-5" style={{ color: "var(--accent-gold)" }} />
+              <h3 className="font-serif text-lg font-semibold">{p.title}</h3>
               <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>{p.desc}</p>
             </div>
           ))}
@@ -337,23 +360,23 @@ export default function HomePage() {
       {/* ACT 8: FINAL CONVERSION CTA */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
         <div
-          className="rounded-2xl p-10 text-center space-y-4"
+          className="p-12 text-center space-y-4"
           style={{ backgroundColor: "var(--accent-primary)", color: "var(--accent-primary-fg)" }}
         >
-          <h2 className="text-3xl sm:text-4xl font-black">Ready to Launch Your Campus Drop?</h2>
+          <h2 className="text-3xl sm:text-5xl font-serif font-semibold">Launch Your Campus Capsule</h2>
           <p className="mx-auto max-w-xl text-sm opacity-90">
-            Configure your fabric GSM, upload your crest, enter a bulk size-color matrix, and lock server-verified GST pricing in under 3 minutes.
+            Configure 3D UV placement, import your bulk size-color matrix, and lock server-verified GST pricing.
           </p>
           <div className="flex justify-center gap-3 pt-2">
             <Link
               href="/customize"
-              className="rounded-md bg-white px-5 py-2.5 text-sm font-bold text-zinc-900"
+              className="bg-white px-6 py-3 text-xs font-semibold uppercase tracking-widest text-zinc-900"
             >
-              Start Customizing
+              Open 3D Studio
             </Link>
             <Link
               href="/cart"
-              className="rounded-md border border-white/40 px-5 py-2.5 text-sm font-bold"
+              className="border border-white/40 px-6 py-3 text-xs font-semibold uppercase tracking-widest"
             >
               Go to Bulk Cart
             </Link>
