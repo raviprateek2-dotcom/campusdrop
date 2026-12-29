@@ -241,7 +241,7 @@ CREATE TABLE IF NOT EXISTS disputes (
 CREATE TABLE IF NOT EXISTS ledger_entries (
   id TEXT PRIMARY KEY,
   order_id TEXT NOT NULL,
-  entry_type TEXT NOT NULL CHECK (entry_type IN ('CHARGE', 'REFUND', 'VENDOR_PAYOUT', 'PLATFORM_FEE')),
+  entry_type TEXT NOT NULL CHECK (entry_type IN ('CHARGE', 'REFUND', 'CREDIT_NOTE', 'VENDOR_PAYOUT', 'PLATFORM_FEE')),
   amount_inr NUMERIC(12,2) NOT NULL,
   provider TEXT NOT NULL,
   provider_ref TEXT NOT NULL,

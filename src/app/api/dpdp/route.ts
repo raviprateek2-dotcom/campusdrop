@@ -30,6 +30,14 @@ export async function GET(req: NextRequest) {
 
   return NextResponse.json({
     exportedAt: new Date().toISOString(),
+    policyVersion: "2026.1",
+    auditRetentionDays: 365,
+    grievanceOfficer: {
+      name: "CampusDrop Data Protection & Grievance Desk",
+      email: "grievance@campusdrop.in",
+      slaHours: 48,
+    },
+    dataProcessors: ["PostgreSQL", "Redis/BullMQ", "S3/R2 Object Storage", "Razorpay", "Stripe"],
     user,
     consents: consents.rows,
     orders: orders.rows,

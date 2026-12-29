@@ -43,11 +43,17 @@ export async function POST(req: NextRequest) {
     const amountPaise = payload.payload?.payment?.entity?.amount ?? 0;
 
     if (orderId && eventType === "refund.processed") {
+      const refundInr = amountPaise / 100;
       await tx.query(`UPDATE orders SET payment_status = 'REFUNDED' WHERE id = $1`, [orderId]);
       await tx.query(
         `INSERT INTO ledger_entries (id, order_id, entry_type, amount_inr, provider, provider_ref)
          VALUES ($1, $2, 'REFUND', $3, 'razorpay', $4)`,
-        [`ldg_${crypto.randomUUID().slice(0, 10)}`, orderId, amountPaise / 100, eventId],
+        [`ldg_${crypto.randomUUID().slice(0, 10)}`, orderId, refundInr, eventId],
+      );
+      await tx.query(
+        `INSERT INTO ledger_entries (id, order_id, entry_type, amount_inr, provider, provider_ref)
+         VALUES ($1, $2, 'CREDIT_NOTE', $3, 'razorpay', $4)`,
+        [`cn_${crypto.randomUUID().slice(0, 10)}`, orderId, refundInr, `cn_${eventId}`],
       );
     }
 

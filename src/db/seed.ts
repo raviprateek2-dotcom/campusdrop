@@ -57,10 +57,10 @@ export async function ensureSeeded(): Promise<void> {
     const cutoffFuture = new Date(Date.now() + 1000 * 60 * 60 * 24 * 6).toISOString();
 
     const drops = [
-      ["drp_iitb_420", "iitb-powai-420-hoodie", "Powai Heritage 420 GSM Boxy Hoodie", "col_iitb", "HOODIE", 420, "OVERSIZED_BOXY", 2299, 25, 21, cutoffFuture, "OPEN", false, "/api/storage/public/iitb-hoodie-preview.svg", "masters/drp_iitb_420/press.json", "Heritage", "OFFICIAL_MOU"],
-      ["drp_srcc_240", "srcc-north-campus-tee", "North Campus Architectural 240 GSM Tee", "col_srcc", "TEE", 240, "OVERSIZED_BOXY", 899, 25, 24, cutoffFuture, "OPEN", false, "/api/storage/public/srcc-tee-preview.svg", "masters/drp_srcc_240/press.json", "Architectural", "OFFICIAL_MOU"],
-      ["drp_iimk_350", "iimk-gods-own-kampus-crew", "God's Own Kampus 350 GSM Sweatshirt", "col_iimk", "SWEATSHIRT", 350, "REGULAR_UNISEX", 1799, 25, 19, cutoffFuture, "OPEN", false, "/api/storage/public/iimk-crew-preview.svg", "masters/drp_iimk_350/press.json", "Heritage", "OFFICIAL_MOU"],
-      ["drp_uwa_polo", "uwa-crawley-varsity-polo", "Crawley Varsity Knit Polo", "col_uwa", "POLO", 240, "REGULAR_UNISEX", 1199, 20, 14, cutoffFuture, "OPEN", false, "/api/storage/public/uwa-polo-preview.svg", "masters/drp_uwa_polo/press.json", "Retro", "OFFICIAL_MOU"],
+      ["drp_iitb_420", "iitb-powai-420-hoodie", "Powai Heritage 420 GSM Boxy Hoodie", "col_iitb", "HOODIE", 420, "OVERSIZED_BOXY", 2299, 25, 21, cutoffFuture, "OPEN", false, "/media/plates/iitb-powai-archive.svg", "masters/drp_iitb_420/press.json", "Heritage", "OFFICIAL_MOU"],
+      ["drp_srcc_240", "srcc-north-campus-tee", "North Campus Architectural 240 GSM Tee", "col_srcc", "TEE", 240, "OVERSIZED_BOXY", 899, 25, 24, cutoffFuture, "OPEN", false, "/media/plates/srcc-red-brick-atelier.svg", "masters/drp_srcc_240/press.json", "Architectural", "OFFICIAL_MOU"],
+      ["drp_iimk_350", "iimk-gods-own-kampus-crew", "God's Own Kampus 350 GSM Sweatshirt", "col_iimk", "SWEATSHIRT", 350, "REGULAR_UNISEX", 1799, 25, 19, cutoffFuture, "OPEN", false, "/media/plates/iimk-gods-own-kampus.svg", "masters/drp_iimk_350/press.json", "Heritage", "OFFICIAL_MOU"],
+      ["drp_uwa_polo", "uwa-crawley-varsity-polo", "Crawley Varsity Knit Polo", "col_uwa", "POLO", 240, "REGULAR_UNISEX", 1199, 20, 14, cutoffFuture, "OPEN", false, "/media/plates/uwa-campus-life-retro.svg", "masters/drp_uwa_polo/press.json", "Retro", "OFFICIAL_MOU"],
     ] as const;
 
     for (const d of drops) {
@@ -72,12 +72,15 @@ export async function ensureSeeded(): Promise<void> {
     }
 
     const gallery = [
-      ["gal_1", "iitb-powai-archive-hoodie", "Powai Archive '26 Heavyweight", "col_iitb", "HOODIE", 420, "OVERSIZED_BOXY", "Obsidian Charcoal", "#18181B", "Heritage", "OFFICIAL_MOU", "/api/storage/public/iitb-hoodie-preview.svg", "masters/gal_1/press.json", "rel_2026_iitb_01", false, "gal_iitb"],
-      ["gal_2", "srcc-red-brick-tee", "Red Brick Column 240 GSM", "col_srcc", "TEE", 240, "OVERSIZED_BOXY", "Bone Ecru", "#F5F2EB", "Architectural", "OFFICIAL_MOU", "/api/storage/public/srcc-tee-preview.svg", "masters/gal_2/press.json", "rel_2026_srcc_02", false, "gal_srcc"],
-      ["gal_3", "nitt-festember-retro-tee", "Festember '98 Synth Tee", "col_nitt", "TEE", 220, "REGULAR_UNISEX", "Midnight Navy", "#0F172A", "Fest", "OFFICIAL_MOU", "/api/storage/public/nitt-fest-preview.svg", "masters/gal_3/press.json", "rel_2026_nitt_03", false, "gal_nitt"],
-      ["gal_4", "iimk-hilltop-crewneck", "Hilltop Mist 350 GSM Crew", "col_iimk", "SWEATSHIRT", 350, "REGULAR_UNISEX", "Forest Pine", "#14332B", "Heritage", "OFFICIAL_MOU", "/api/storage/public/iimk-crew-preview.svg", "masters/gal_4/press.json", "rel_2026_iimk_04", false, "gal_iimk"],
-      ["gal_5", "miranda-house-fitted-polo", "Miranda Terrace Pique Polo", "col_miranda", "POLO", 240, "FITTED_WOMENS", "Terracotta Clay", "#9A3412", "Retro", "CAMPUS_INSPIRED", "/api/storage/public/miranda-polo-preview.svg", "masters/gal_5/press.json", "rel_2026_mh_05", false, "gal_mh"],
-      ["gal_6", "uwa-crawley-sandstone-hoodie", "Crawley Sandstone 400 GSM", "col_uwa", "HOODIE", 400, "OVERSIZED_BOXY", "Sandstone", "#D6CFC2", "Architectural", "OFFICIAL_MOU", "/api/storage/public/uwa-polo-preview.svg", "masters/gal_6/press.json", "rel_2026_uwa_06", false, "gal_uwa"],
+      ["gal_1", "uwa-crawley-heritage", "Crawley Heritage 420 GSM Hoodie", "col_uwa", "HOODIE", 420, "OVERSIZED_BOXY", "Crawley Navy", "#003087", "Heritage", "OFFICIAL_MOU", "/media/plates/uwa-crawley-heritage.svg", "masters/gal_1/press.json", "rel_2026_uwa_01", false, "gal_uwa_crawley"],
+      ["gal_2", "uwa-winthrop-architectural", "Winthrop Architectural 240 GSM Tee", "col_uwa", "TEE", 240, "OVERSIZED_BOXY", "Limestone Ecru", "#F2EFE9", "Architectural", "OFFICIAL_MOU", "/media/plates/uwa-winthrop-architectural.svg", "masters/gal_2/press.json", "rel_2026_uwa_02", false, "gal_uwa_winthrop"],
+      ["gal_3", "iimk-hilltop-heritage", "Hilltop Heritage 420 GSM Hoodie", "col_iimk", "HOODIE", 420, "OVERSIZED_BOXY", "Kampus Maroon", "#4A1822", "Heritage", "OFFICIAL_MOU", "/media/plates/iimk-hilltop-heritage.svg", "masters/gal_3/press.json", "rel_2026_iimk_01", false, "gal_iimk_hilltop"],
+      ["gal_4", "iimk-gods-own-kampus", "God's Own Kampus 350 GSM Crew", "col_iimk", "SWEATSHIRT", 350, "REGULAR_UNISEX", "Malabar Forest", "#123524", "Heritage", "OFFICIAL_MOU", "/media/plates/iimk-gods-own-kampus.svg", "masters/gal_4/press.json", "rel_2026_iimk_02", false, "gal_iimk_kampus"],
+      ["gal_5", "iimk-the-kampus-club", "The Kampus Club 240 GSM Tee", "col_iimk", "TEE", 240, "OVERSIZED_BOXY", "Bone Ivory", "#F4F0E8", "Architectural", "OFFICIAL_MOU", "/media/plates/iimk-the-kampus-club.svg", "masters/gal_5/press.json", "rel_2026_iimk_03", false, "gal_iimk_club"],
+      ["gal_6", "iitb-powai-archive", "Powai Archive '26 Heavyweight", "col_iitb", "HOODIE", 420, "OVERSIZED_BOXY", "Obsidian Charcoal", "#14161B", "Heritage", "OFFICIAL_MOU", "/media/plates/iitb-powai-archive.svg", "masters/gal_6/press.json", "rel_2026_iitb_01", false, "gal_iitb"],
+      ["gal_7", "srcc-red-brick-atelier", "Red Brick Atelier 240 GSM", "col_srcc", "TEE", 240, "OVERSIZED_BOXY", "Bone Ecru", "#F6F3EC", "Architectural", "OFFICIAL_MOU", "/media/plates/srcc-red-brick-atelier.svg", "masters/gal_7/press.json", "rel_2026_srcc_02", false, "gal_srcc"],
+      ["gal_8", "nitt-festember-retro", "Festember '98 Synth Tee", "col_nitt", "TEE", 220, "REGULAR_UNISEX", "Midnight Navy", "#0F172A", "Fest", "OFFICIAL_MOU", "/media/plates/nitt-festember-retro.svg", "masters/gal_8/press.json", "rel_2026_nitt_03", false, "gal_nitt"],
+      ["gal_9", "miranda-terrace-pique", "Miranda Terrace Pique Polo", "col_miranda", "POLO", 240, "FITTED_WOMENS", "Terracotta Clay", "#9A3412", "Retro", "CAMPUS_INSPIRED", "/media/plates/miranda-terrace-pique.svg", "masters/gal_9/press.json", "rel_2026_mh_05", false, "gal_mh"],
     ] as const;
 
     for (const g of gallery) {
