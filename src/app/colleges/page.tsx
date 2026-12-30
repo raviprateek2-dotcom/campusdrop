@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Search, PlusCircle, Building2, Heart, Scale } from "lucide-react";
 import { resolveCollegeMedia } from "@/lib/media/resolve-media";
+import { CollegeLogo } from "@/components/CollegeLogo";
 
 interface College {
   id: string;
@@ -238,7 +239,10 @@ export default function CollegesPage() {
                   className="w-full aspect-[900/1120] object-contain elevated-surface"
                 />
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono font-bold">{c.short_name}</span>
+                  <span className="inline-flex items-center gap-2 font-mono font-bold">
+                    <CollegeLogo collegeKey={c.id} shortName={c.short_name} size={24} />
+                    {c.short_name}
+                  </span>
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"

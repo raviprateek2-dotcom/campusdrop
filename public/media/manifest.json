@@ -1,6 +1,6 @@
 {
   "version": "8.0.0",
-  "generatedAt": "2026-12-29T17:48:56.150Z",
+  "generatedAt": "2026-12-30T16:32:09.689Z",
   "totalCollegeAssets": 70,
   "totalGalleryAssets": 9,
   "colleges": [
@@ -12,7 +12,7 @@
       "slots": {
         "hero": {
           "publicPath": "/media/colleges/du-hero.svg",
-          "checksum": "ebb8d98456038d172e865e8a8b21536b6eb8d75f45805ecf5abafb773bf8a516",
+          "checksum": "53221b2490b92f7e29478e288f411ff49bc1ec7943dca3f8150497c527d34044",
           "seed": 700000,
           "dimensions": {
             "width": 900,
@@ -22,7 +22,7 @@
         },
         "campus": {
           "publicPath": "/media/colleges/du-campus.svg",
-          "checksum": "5da42a67a57512ee746c17bab1b39b85aa16e134ac626eed9fdb24de23573599",
+          "checksum": "2222aaa76c01562b807475bee3f1ae34f21312fb57586812a0126193ffcf3d82",
           "seed": 700001,
           "dimensions": {
             "width": 900,
@@ -32,7 +32,7 @@
         },
         "hoodieFront": {
           "publicPath": "/media/colleges/du-hoodieFront.svg",
-          "checksum": "8590a487b2ddb9f7894fabd14af89d45e0071d2c67333969bb6cf432e0bf94d2",
+          "checksum": "d83ca7aa934c831af6ee4d7d8566bbdd3694f617636ee3916d823ddb6a95fc84",
           "seed": 700002,
           "dimensions": {
             "width": 900,
@@ -42,7 +42,7 @@
         },
         "hoodieBack": {
           "publicPath": "/media/colleges/du-hoodieBack.svg",
-          "checksum": "186dc535b048119c50867c4e31b195e01d3f189a0b86bdfee5a0ff0104976f2f",
+          "checksum": "85fce65120f6d2c072f66cd2814fa32859b8ff061cf6bb07c0c1f69190368ab2",
           "seed": 700003,
           "dimensions": {
             "width": 900,
@@ -52,7 +52,7 @@
         },
         "teeFront": {
           "publicPath": "/media/colleges/du-teeFront.svg",
-          "checksum": "eda17950e58ae19b3866e43c7189775e66a23f5ac326ad98be01e638cae022d6",
+          "checksum": "d018fec25a07722a28fae980121902cbafe4c2987b2f63d5c31015e114eeef2e",
           "seed": 700004,
           "dimensions": {
             "width": 900,
@@ -70,7 +70,7 @@
       "slots": {
         "hero": {
           "publicPath": "/media/colleges/srcc-du-hero.svg",
-          "checksum": "be9a59d04fa05051f2c697f442169d518e1bc13ff021532c972b0af70e154c92",
+          "checksum": "f203452159d753275189cdf88ac2f307f995a06ebe5df70e6ccb24f827717091",
           "seed": 700100,
           "dimensions": {
             "width": 900,
@@ -80,7 +80,7 @@
         },
         "campus": {
           "publicPath": "/media/colleges/srcc-du-campus.svg",
-          "checksum": "8bbfd0f68b0b578d79e5e327c28e2b0c7d69803a0616e15d6bef4f1c76f09012",
+          "checksum": "07e789c019840ee2568aad06f8f27a579cefd750c141bbaff552d4319d12b732",
           "seed": 700101,
           "dimensions": {
             "width": 900,
@@ -90,7 +90,7 @@
         },
         "hoodieFront": {
           "publicPath": "/media/colleges/srcc-du-hoodieFront.svg",
-          "checksum": "558fc001d5b58ad421e82e6fd07257ded849c1ad82889b87b8b4ddbb0fff66a2",
+          "checksum": "9e028ca40699fa5d1de42b0dd5538e84be90fa7f4ae23f76af6448c1438725e6",
           "seed": 700102,
           "dimensions": {
             "width": 900,
@@ -100,7 +100,7 @@
         },
         "hoodieBack": {
           "publicPath": "/media/colleges/srcc-du-hoodieBack.svg",
-          "checksum": "780e7d49ffbfbf77e2dbb55f5514bc445bc2dd29a68d8494c3d4363076dc139e",
+          "checksum": "6ea16cf4843a5883e02e10cafa4e7a96acf4089a37709aa86d466c4f5ecbb641",
           "seed": 700103,
           "dimensions": {
             "width": 900,
@@ -110,7 +110,7 @@
         },
         "teeFront": {
           "publicPath": "/media/colleges/srcc-du-teeFront.svg",
-          "checksum": "95c1b4e6611c8a37837285c1082bd3001953da588f2423545968e54f492843a1",
+          "checksum": "008b8208a798d83f7560696a26f2c31a42c22f2f723149b33427567d60006999",
           "seed": 700104,
           "dimensions": {
             "width": 900,
@@ -128,7 +128,7 @@
       "slots": {
         "hero": {
           "publicPath": "/media/colleges/hindu-du-hero.svg",
-          "checksum": "28fb0e40bd725a9fef16b0d0f10d6f402cb1a7e4dfcdcd11566925d5835c9dc5",
+          "checksum": "51739d08f505279ac48234b46c3f30440101fc57a7598aa52e1f3d2d2c02e053",
           "seed": 700200,
           "dimensions": {
             "width": 900,
@@ -138,7 +138,7 @@
         },
         "campus": {
           "publicPath": "/media/colleges/hindu-du-campus.svg",
-          "checksum": "eda56d8c84a190e58df65f7741ae456d231910b0523ae77f347ed4932e3824f4",
+          "checksum": "f67b59b2371ee2e37e70a2efba918cbd65c3eb5a432a498002a0c946f65dbb61",
           "seed": 700201,
           "dimensions": {
             "width": 900,
@@ -148,7 +148,7 @@
         },
         "hoodieFront": {
           "publicPath": "/media/colleges/hindu-du-hoodieFront.svg",
-          "checksum": "275a092ab042c59820c4c566bc7dfcb8a80f84dbdc405f080f9e09b6ca3e52e3",
+          "checksum": "ba4b8a04452eea4379ae4a36e2680a1c790d3456156627595319b856e3c6af63",
           "seed": 700202,
           "dimensions": {
             "width": 900,
@@ -158,7 +158,7 @@
         },
         "hoodieBack": {
           "publicPath": "/media/colleges/hindu-du-hoodieBack.svg",
-          "checksum": "b222e48291de0d61be44cb085892b942105d42c9aef6e0cff8e983f96a9c44bd",
+          "checksum": "d56a7c83e323d5c9bf4192e04932ffb5a383b89fc9e3896a29f5c7301e1bccea",
           "seed": 700203,
           "dimensions": {
             "width": 900,
@@ -168,7 +168,7 @@
         },
         "teeFront": {
           "publicPath": "/media/colleges/hindu-du-teeFront.svg",
-          "checksum": "0f1e953bd64622e84fe78b5e9066d2fcad6e3830ac85373398f940153d3b4103",
+          "checksum": "89c8f86225e5d43d79747ed9d55318370837165acc9f0ea7552b63cbef40cc54",
           "seed": 700204,
           "dimensions": {
             "width": 900,
@@ -186,7 +186,7 @@
       "slots": {
         "hero": {
           "publicPath": "/media/colleges/miranda-house-du-hero.svg",
-          "checksum": "edbee2ec3b3f47b84c9a8099b3f045cc6c980b3a223c8db62818cda2d756375a",
+          "checksum": "d061201f9bff407e3986976f09157c95340420701994937c1f592fad0fd8da50",
           "seed": 700300,
           "dimensions": {
             "width": 900,
@@ -196,7 +196,7 @@
         },
         "campus": {
           "publicPath": "/media/colleges/miranda-house-du-campus.svg",
-          "checksum": "ffbd3f45fa9f44eac3212bcda723e6d8d4a60b6b3ab73683096ff263db4cec0e",
+          "checksum": "920e5ae4562ca1090641aac6e598ba9c11dbb1112ef4308d3db3017cebd8cc25",
           "seed": 700301,
           "dimensions": {
             "width": 900,
@@ -206,7 +206,7 @@
         },
         "hoodieFront": {
           "publicPath": "/media/colleges/miranda-house-du-hoodieFront.svg",
-          "checksum": "e3f6ebbdffd6f3f57fb1ef5753d809e66d585b8a0184a58296cea19dda63e168",
+          "checksum": "919b10bdfbf0e34b25414714b7c5ab209d9e5d8cff0465a8550036ef962b2137",
           "seed": 700302,
           "dimensions": {
             "width": 900,
@@ -216,7 +216,7 @@
         },
         "hoodieBack": {
           "publicPath": "/media/colleges/miranda-house-du-hoodieBack.svg",
-          "checksum": "342a1339206ad7489916c57a216ba61ffb6fdd0e2f0d14b5a32a5efbc31b3d1f",
+          "checksum": "97a4574e3160d6c35abb869675799363713b2d7b6e8a2e64c5158c2442f0ab7a",
           "seed": 700303,
           "dimensions": {
             "width": 900,
@@ -226,7 +226,7 @@
         },
         "teeFront": {
           "publicPath": "/media/colleges/miranda-house-du-teeFront.svg",
-          "checksum": "7febe391623cc2413dcb795589ef9771ba8d0f8e3f8ed1ddca268fd87e591a5b",
+          "checksum": "2670399d902413518098aa8fe14cbd04d2c3720d1141cc2a123a2faa59c60bd5",
           "seed": 700304,
           "dimensions": {
             "width": 900,
@@ -244,7 +244,7 @@
       "slots": {
         "hero": {
           "publicPath": "/media/colleges/st-stephens-du-hero.svg",
-          "checksum": "9d2625637ab6d19f86120dffbbb269dde0478c066e66cdbdad872d9b8f0eb596",
+          "checksum": "46560d4d11131b4bbc44fb47d61d919c052a12956c13d7b4d181aa0b892e1986",
           "seed": 700400,
           "dimensions": {
             "width": 900,
@@ -254,7 +254,7 @@
         },
         "campus": {
           "publicPath": "/media/colleges/st-stephens-du-campus.svg",
-          "checksum": "33d6e1723fd9a2f9912db174a963669613393abbcef551b0277809840c9c98ba",
+          "checksum": "04c05ee85f9d58bdab5e0ab8d9c519a5431b89de426f6bbbf44f3fda5dec5f98",
           "seed": 700401,
           "dimensions": {
             "width": 900,
@@ -264,7 +264,7 @@
         },
         "hoodieFront": {
           "publicPath": "/media/colleges/st-stephens-du-hoodieFront.svg",
-          "checksum": "3ff0dfc54ca8a14caecfb3c4a021f971821589e9f511f070fd175b26a0aa15b3",
+          "checksum": "7a016ae7caa47055a22ea74afda81a969e605401a97b46818dc67c3418e65940",
           "seed": 700402,
           "dimensions": {
             "width": 900,
@@ -274,7 +274,7 @@
         },
         "hoodieBack": {
           "publicPath": "/media/colleges/st-stephens-du-hoodieBack.svg",
-          "checksum": "e573a490b4f40a5ce991a0cede7e8c37b3ba3fe2fd1c16caed3f9381abf06e4e",
+          "checksum": "96b2c0832a89cc9220e50d3b63f97e4664f9d54a8fa49b2e0593b09ffdc52d28",
           "seed": 700403,
           "dimensions": {
             "width": 900,
@@ -284,7 +284,7 @@
         },
         "teeFront": {
           "publicPath": "/media/colleges/st-stephens-du-teeFront.svg",
-          "checksum": "d9b96239a569a5518fa3566f57de60e6e57ed2c36b890276abe2c1a8c4f735c8",
+          "checksum": "850740fb7ef3a0a25eca8465f662e2ab981f1c48f1a728e1aba8af95457c802c",
           "seed": 700404,
           "dimensions": {
             "width": 900,
@@ -302,7 +302,7 @@
       "slots": {
         "hero": {
           "publicPath": "/media/colleges/lsr-du-hero.svg",
-          "checksum": "c365b6832590609caff2904d3f133ea0885fec1ef274a92b4cfebd0119424957",
+          "checksum": "634022580a8676d3d80fdd854ed3c1e83018bb2427b0f39471e40b3370bd9b8c",
           "seed": 700500,
           "dimensions": {
             "width": 900,
@@ -312,7 +312,7 @@
         },
         "campus": {
           "publicPath": "/media/colleges/lsr-du-campus.svg",
-          "checksum": "a0e659b5d8b7472063f61279f0a8f4433e5cce044aab2286bb9437298601e602",
+          "checksum": "479147b23511b8c488a3f32223af69c630a79ed85b590f0e2c60047f584c88dd",
           "seed": 700501,
           "dimensions": {
             "width": 900,
@@ -322,7 +322,7 @@
         },
         "hoodieFront": {
           "publicPath": "/media/colleges/lsr-du-hoodieFront.svg",
-          "checksum": "f556aeb68a78464c7fe336046c62fd3e3fc10dd54ec3eb1ca705e9ab1f9fd65a",
+          "checksum": "76cfba36ac776d4442c47df17ea69cb4a509c8444aa5e28d9a88260bffce1f53",
           "seed": 700502,
           "dimensions": {
             "width": 900,
@@ -332,7 +332,7 @@
         },
         "hoodieBack": {
           "publicPath": "/media/colleges/lsr-du-hoodieBack.svg",
-          "checksum": "5497eb0250d0ebf13ffbdc62c263f9bc1dcaa846b02561a9f973256b274d7021",
+          "checksum": "2d220a182da643491fa6fdede60b67b43f02b586e31f03529ef4030271247cf2",
           "seed": 700503,
           "dimensions": {
             "width": 900,
@@ -342,7 +342,7 @@
         },
         "teeFront": {
           "publicPath": "/media/colleges/lsr-du-teeFront.svg",
-          "checksum": "6a7c239a556207aa19ccba682ab13660c2f7762c665b0f77e0263499697922b0",
+          "checksum": "6daee7251e94a1e159e69dc150b56e56209d14a8c5cdeae4f0716c33e2db8ad0",
           "seed": 700504,
           "dimensions": {
             "width": 900,
@@ -360,7 +360,7 @@
       "slots": {
         "hero": {
           "publicPath": "/media/colleges/iit-bombay-hero.svg",
-          "checksum": "f914e1925df3d978273fef369cbe7cc8f1731a18b9558e6ec41f18526c7bf31b",
+          "checksum": "ebbd9aa7d7e4cc8039475be8ee05a342159631b3d473b6e5839175c644feb911",
           "seed": 700600,
           "dimensions": {
             "width": 900,
@@ -370,7 +370,7 @@
         },
         "campus": {
           "publicPath": "/media/colleges/iit-bombay-campus.svg",
-          "checksum": "2b383b65e79276cb25685a5e78c366d9dc30ef3a765cb97f4707eeb58ac9d894",
+          "checksum": "169890936914d87db9e1eef77ca1794ac851d560aad852edbce6f3b9313a6ba7",
           "seed": 700601,
           "dimensions": {
             "width": 900,
@@ -380,7 +380,7 @@
         },
         "hoodieFront": {
           "publicPath": "/media/colleges/iit-bombay-hoodieFront.svg",
-          "checksum": "5f80aa34c5b1fe5184da8f2762c0c4ec16117282c72d3e40b87ba108eff29346",
+          "checksum": "bdee8d1cac8bc9ae56e93c27a736720fffae756a375fda430434fe4551bded06",
           "seed": 700602,
           "dimensions": {
             "width": 900,
@@ -390,7 +390,7 @@
         },
         "hoodieBack": {
           "publicPath": "/media/colleges/iit-bombay-hoodieBack.svg",
-          "checksum": "07e27ba802022bb2d2918539a8ba2a0c4cb2aa446c83d4785a01af3088ebccc3",
+          "checksum": "c58d51b9cce4e8d5ea79a699cdec89c6f106a8778546ecdd3a1d2d4482990625",
           "seed": 700603,
           "dimensions": {
             "width": 900,
@@ -400,7 +400,7 @@
         },
         "teeFront": {
           "publicPath": "/media/colleges/iit-bombay-teeFront.svg",
-          "checksum": "10f36d4f86108202f7a78982625009a8df86a5f6dd6fb37ac49aa4060b96c69c",
+          "checksum": "21d5c7f650f69409d9af62d3d1ed9984f6322e93a099710bb3b45e753554edf6",
           "seed": 700604,
           "dimensions": {
             "width": 900,
@@ -418,7 +418,7 @@
       "slots": {
         "hero": {
           "publicPath": "/media/colleges/iit-delhi-hero.svg",
-          "checksum": "9c06d13e0a1472235ff5014284dab99b345c8b06409b8995eeab02bb0aeb2cdc",
+          "checksum": "2b0fcbf36f6501232a1efc334900fe672d191cdff1190f910d6a369ef758eace",
           "seed": 700700,
           "dimensions": {
             "width": 900,
@@ -428,7 +428,7 @@
         },
         "campus": {
           "publicPath": "/media/colleges/iit-delhi-campus.svg",
-          "checksum": "c998f642fa46c722e3ae8141d360555c0fb159430f48418d23d85f66c1ffffb0",
+          "checksum": "2f10d2c837505671fd8c33b0cad8d696304c6655a5e04c8a3279a914a6fbbd55",
           "seed": 700701,
           "dimensions": {
             "width": 900,
@@ -438,7 +438,7 @@
         },
         "hoodieFront": {
           "publicPath": "/media/colleges/iit-delhi-hoodieFront.svg",
-          "checksum": "222d72bc4ac55406a0ea1ac60e54a6a9db87f9c7ac12f2a88554ea902d3ecf19",
+          "checksum": "3659406c005ae9088a5d343311e7c87dbef4ad0d689eeb1c952ff7918b6cbadd",
           "seed": 700702,
           "dimensions": {
             "width": 900,
@@ -448,7 +448,7 @@
         },
         "hoodieBack": {
           "publicPath": "/media/colleges/iit-delhi-hoodieBack.svg",
-          "checksum": "79d34956c58b092f9b94c7944e03115205dffb0285b821dfe108d44cec1084cb",
+          "checksum": "92eddcdf7d8bdf41c203c03ba907d089641d3fed37480466411a70d26ed50a62",
           "seed": 700703,
           "dimensions": {
             "width": 900,
@@ -458,7 +458,7 @@
         },
         "teeFront": {
           "publicPath": "/media/colleges/iit-delhi-teeFront.svg",
-          "checksum": "cdc15054f248ddcf596bdff1a3d7472d298ed1cebb03e4e8f8a62bcb7545016c",
+          "checksum": "e80ed267e3a88e0612188781af482a0ed283656659a9c87201df4df9475b048c",
           "seed": 700704,
           "dimensions": {
             "width": 900,
@@ -476,7 +476,7 @@
       "slots": {
         "hero": {
           "publicPath": "/media/colleges/iit-madras-hero.svg",
-          "checksum": "47bf395629deea1d6496be5ea13e0bb9492b5c836b901225f7384b8032df4a4c",
+          "checksum": "f747c2d2ffa4fcf61dc4d789fa8e868a466f416eb7f91a075e808da06ac031a1",
           "seed": 700800,
           "dimensions": {
             "width": 900,
@@ -486,7 +486,7 @@
         },
         "campus": {
           "publicPath": "/media/colleges/iit-madras-campus.svg",
-          "checksum": "94486ccc1869c03dec0e3b51101feb14e20287bf62942c75c5b548714c465934",
+          "checksum": "20dcd5b2291e234f29141b8646f949ec97b67e12382f391ff29e730944ccf77d",
           "seed": 700801,
           "dimensions": {
             "width": 900,
@@ -496,7 +496,7 @@
         },
         "hoodieFront": {
           "publicPath": "/media/colleges/iit-madras-hoodieFront.svg",
-          "checksum": "a857d55c33e0ac1cc22165a7865a8fb078a379fb6358d2ff859208e95b745baf",
+          "checksum": "485492712b9f56beb9e449208b351892d560e250fed44e2b880433ee8202f919",
           "seed": 700802,
           "dimensions": {
             "width": 900,
@@ -506,7 +506,7 @@
         },
         "hoodieBack": {
           "publicPath": "/media/colleges/iit-madras-hoodieBack.svg",
-          "checksum": "ed640bceaf29106a5916d989ccad57ef3093f2322da8978787381d5be7fc348f",
+          "checksum": "5ad578ffc7f0a91ecd903894b4f265973f6b925099f2353bc2abfaa3bfc00507",
           "seed": 700803,
           "dimensions": {
             "width": 900,
@@ -516,7 +516,7 @@
         },
         "teeFront": {
           "publicPath": "/media/colleges/iit-madras-teeFront.svg",
-          "checksum": "0e98d0a46e16421c059d8a92a8155ab88da041e6759504a95998e8084528268b",
+          "checksum": "8e5d92c8d6a31b902385e59097d4d0a282b742cec10d2e3ad4e9425ff1d35715",
           "seed": 700804,
           "dimensions": {
             "width": 900,
@@ -534,7 +534,7 @@
       "slots": {
         "hero": {
           "publicPath": "/media/colleges/nit-trichy-hero.svg",
-          "checksum": "9d7b48dd3c4d6105226fe3ddf318dd1c910a4e95483275da97f33e2f36b1b310",
+          "checksum": "71a8f9bb4eb980ef7bc9d26954ca07d1061717c1659c23b961d6470b9e1c3643",
           "seed": 700900,
           "dimensions": {
             "width": 900,
@@ -544,7 +544,7 @@
         },
         "campus": {
           "publicPath": "/media/colleges/nit-trichy-campus.svg",
-          "checksum": "dc3de6359a84db5feb2d54d191bf023d85c1a098b867e58b1c062be9d577fadb",
+          "checksum": "1f9d166525c0eca8c94a6bd83e74a9cd65be23000c52d13173b8cf975db92148",
           "seed": 700901,
           "dimensions": {
             "width": 900,
@@ -554,7 +554,7 @@
         },
         "hoodieFront": {
           "publicPath": "/media/colleges/nit-trichy-hoodieFront.svg",
-          "checksum": "00454d08e324a913ff708d560b5aa072d4c8696687c5c5b073ecd75b89b8ce97",
+          "checksum": "75a6405d7faec1e4225bf4f77492f1f3debb6e0c6691b503cf74162bc15db1b8",
           "seed": 700902,
           "dimensions": {
             "width": 900,
@@ -564,7 +564,7 @@
         },
         "hoodieBack": {
           "publicPath": "/media/colleges/nit-trichy-hoodieBack.svg",
-          "checksum": "9cf6be27c06f7cd3c39e0feec64ed45c1095ca3c9c6f3cb2494383e5b88015bb",
+          "checksum": "e5a480a866a6c0ffdff0dee2d9e5e023fd07b16f17b31be5266294f12e7a920f",
           "seed": 700903,
           "dimensions": {
             "width": 900,
@@ -574,7 +574,7 @@
         },
         "teeFront": {
           "publicPath": "/media/colleges/nit-trichy-teeFront.svg",
-          "checksum": "0d3d79decd543aab3c9591882231a6582c5f7a92631914634d80d1ed71b191cf",
+          "checksum": "2f1abbf4f2948b812eebb96a71472a001329bacd4217e780f03905f120181331",
           "seed": 700904,
           "dimensions": {
             "width": 900,
@@ -592,7 +592,7 @@
       "slots": {
         "hero": {
           "publicPath": "/media/colleges/iim-kozhikode-hero.svg",
-          "checksum": "0bfe7e73c707875b18ddd5f57b15031ff6e8eaed0669d765fb380df44edd8b72",
+          "checksum": "b76d951546998f255d657eb11d0858490c25b6d8893d8e8cd494ddc9a43f01dc",
           "seed": 701000,
           "dimensions": {
             "width": 900,
@@ -602,7 +602,7 @@
         },
         "campus": {
           "publicPath": "/media/colleges/iim-kozhikode-campus.svg",
-          "checksum": "f50f5d7058df6690a2bc66c0c19b46d95c70f60348046e3cac6eaf8ba99fe518",
+          "checksum": "9c1b6f9706427f19e69e1fa6bb5f109bf9ab9c5ec415213c53a690439c78e6b4",
           "seed": 701001,
           "dimensions": {
             "width": 900,
@@ -612,7 +612,7 @@
         },
         "hoodieFront": {
           "publicPath": "/media/colleges/iim-kozhikode-hoodieFront.svg",
-          "checksum": "c5dc8ebc3ab4c81d8c23e2bf2fa196fa7e664d0501fe08f7f2ee18e82fcdc985",
+          "checksum": "258c31317b05b7df9e0e60b906f08de33fe65cff3bbcfee097d868f5c7541882",
           "seed": 701002,
           "dimensions": {
             "width": 900,
@@ -622,7 +622,7 @@
         },
         "hoodieBack": {
           "publicPath": "/media/colleges/iim-kozhikode-hoodieBack.svg",
-          "checksum": "f766f353494b07f9b90ff0584c48e1d45de76d9a2be82516afede70bda0a73fe",
+          "checksum": "948b2c2a4e21dc8d6fa1219cbafd6dceca226c6bee6254e8b181d6f112820bd6",
           "seed": 701003,
           "dimensions": {
             "width": 900,
@@ -632,7 +632,7 @@
         },
         "teeFront": {
           "publicPath": "/media/colleges/iim-kozhikode-teeFront.svg",
-          "checksum": "d1e275132e6317a05774f006d8c7a56cb373c949256c93766123f1d5aa744a84",
+          "checksum": "b1745574d98506c92f435b8a2a1a465183ee63ab14e3f03d9906b4fe46e31c28",
           "seed": 701004,
           "dimensions": {
             "width": 900,
@@ -650,7 +650,7 @@
       "slots": {
         "hero": {
           "publicPath": "/media/colleges/iim-ahmedabad-hero.svg",
-          "checksum": "f8832c28a9de5afea3427625f618f68a62d7139c535426c3688cd0861f4a63ac",
+          "checksum": "8e9d8e2877f8f372518e9f54ea9b0db92ae14351315f4ea5e937bdf7ce3e3e82",
           "seed": 701100,
           "dimensions": {
             "width": 900,
@@ -660,7 +660,7 @@
         },
         "campus": {
           "publicPath": "/media/colleges/iim-ahmedabad-campus.svg",
-          "checksum": "e99479c8b51565b60d1ddb55b8a3f696768b6c9bc635f53948df754fe7410ac5",
+          "checksum": "2aa38de0f2ad4b093ef77f1519f4e51a6cf6d88a78e8e2088154047abb106aa8",
           "seed": 701101,
           "dimensions": {
             "width": 900,
@@ -670,7 +670,7 @@
         },
         "hoodieFront": {
           "publicPath": "/media/colleges/iim-ahmedabad-hoodieFront.svg",
-          "checksum": "d110fccf228fc7c4135d9dc82c310a527e085929e7b528ff5c150fa0167c2861",
+          "checksum": "a36e568c286a1543602e10d5a310c1bf152db4ab73627c1f98bc228b3e44c33d",
           "seed": 701102,
           "dimensions": {
             "width": 900,
@@ -680,7 +680,7 @@
         },
         "hoodieBack": {
           "publicPath": "/media/colleges/iim-ahmedabad-hoodieBack.svg",
-          "checksum": "45717aa1dc86d64a4e84deb0b9a07da3fe816b35f435e9204979b9ac8f28fd62",
+          "checksum": "4801b2f2adb6a272745d01982c51555e1cfb560b26907d2cccfa8b6a76cded42",
           "seed": 701103,
           "dimensions": {
             "width": 900,
@@ -690,7 +690,7 @@
         },
         "teeFront": {
           "publicPath": "/media/colleges/iim-ahmedabad-teeFront.svg",
-          "checksum": "784ec999b523368c34eabd98e4d1e77485bc042de6fe511baa522d0cdbcae242",
+          "checksum": "8988c9bdc453a6e9828d23e9914e7cd42c72c7835035492d9aecdd9fab2d4d2a",
           "seed": 701104,
           "dimensions": {
             "width": 900,
@@ -708,7 +708,7 @@
       "slots": {
         "hero": {
           "publicPath": "/media/colleges/nlsiu-bangalore-hero.svg",
-          "checksum": "c87ebac9acd8a6a0711ae2c31d4a9bf2e05017f83fe86579de7f75f712750f41",
+          "checksum": "c55884ba21ba2eaa44b015a6b2ecd9161c2d5857522a3a33417d59d80e30904e",
           "seed": 701200,
           "dimensions": {
             "width": 900,
@@ -718,7 +718,7 @@
         },
         "campus": {
           "publicPath": "/media/colleges/nlsiu-bangalore-campus.svg",
-          "checksum": "c1a4e6ae39a131f4df8cd5bd7162038dc188d8ebd9a4f7620a32e41ef61af387",
+          "checksum": "8883c80231546561ec352d26fe35c0f2c53dcd16f843a4069eed75fd9efebef3",
           "seed": 701201,
           "dimensions": {
             "width": 900,
@@ -728,7 +728,7 @@
         },
         "hoodieFront": {
           "publicPath": "/media/colleges/nlsiu-bangalore-hoodieFront.svg",
-          "checksum": "da57bf6c036b3bf5ae226add651d650c6178c7ef4ea236f1b241ba0dc69c0708",
+          "checksum": "f91b1ce73adbb08c7d871f05721af5726ab5cfe725be58cc5bfa3719cbdb2a49",
           "seed": 701202,
           "dimensions": {
             "width": 900,
@@ -738,7 +738,7 @@
         },
         "hoodieBack": {
           "publicPath": "/media/colleges/nlsiu-bangalore-hoodieBack.svg",
-          "checksum": "100f757c5c87b89f7f9c774dff383053f42aa7f883e0e17289220d58a359cf1e",
+          "checksum": "0ed27e9f694a6865bbda535f433ac9ecd3e8f15999f7e7e10bc8a814767fe2b9",
           "seed": 701203,
           "dimensions": {
             "width": 900,
@@ -748,7 +748,7 @@
         },
         "teeFront": {
           "publicPath": "/media/colleges/nlsiu-bangalore-teeFront.svg",
-          "checksum": "9b792f253ce7060bdca07270f1e35b40e100564f28dea67f70bcf1949a6fadc5",
+          "checksum": "d3228e1533d768506576eacb9a7c17d1ac93f0ca0d3db7894c1a621c15178eb1",
           "seed": 701204,
           "dimensions": {
             "width": 900,
@@ -766,7 +766,7 @@
       "slots": {
         "hero": {
           "publicPath": "/media/colleges/uwa-perth-hero.svg",
-          "checksum": "632e479f545f090e13835425522c305189048c8878ad39c92314585e82a6c5a6",
+          "checksum": "a75f92c96b2bec0c7a5a1093432c8c482985c88f214fceebfb189e46dc21d767",
           "seed": 701300,
           "dimensions": {
             "width": 900,
@@ -776,7 +776,7 @@
         },
         "campus": {
           "publicPath": "/media/colleges/uwa-perth-campus.svg",
-          "checksum": "0203d0922044d92e09f6b9a367f083ed25486753d5736201b4d8c1a215cb15fe",
+          "checksum": "42a6a123c8d79b45988d7a89f2f9d11a6879af0f3e4258d26b3ff5f436e701ad",
           "seed": 701301,
           "dimensions": {
             "width": 900,
@@ -786,7 +786,7 @@
         },
         "hoodieFront": {
           "publicPath": "/media/colleges/uwa-perth-hoodieFront.svg",
-          "checksum": "7460bbcc2afd14d00f5979c4e5808ee0ca052851f89b7222280dac6175621ca6",
+          "checksum": "a73f0004b41cf745352e3b6c2d8ee5f70662e4a11e2839752d52b29024ef035d",
           "seed": 701302,
           "dimensions": {
             "width": 900,
@@ -796,7 +796,7 @@
         },
         "hoodieBack": {
           "publicPath": "/media/colleges/uwa-perth-hoodieBack.svg",
-          "checksum": "9a8a413642276e768d643af5fa83b0c5ffd33f4e0e15dff88c7217ba15b8b7be",
+          "checksum": "3e5bd8350cd50027ca01661556865ee6e96a2b574d9e36cfcf5b130c17f0ed46",
           "seed": 701303,
           "dimensions": {
             "width": 900,
@@ -806,7 +806,7 @@
         },
         "teeFront": {
           "publicPath": "/media/colleges/uwa-perth-teeFront.svg",
-          "checksum": "2a7ac2d3f257cf05b2aa72957863acc8568b44da3bda42e0b7f10212421519a4",
+          "checksum": "cf616c3d4515c1f118c957c18aacaf26a8213616b2130646ed76a844a09eaf57",
           "seed": 701304,
           "dimensions": {
             "width": 900,
@@ -835,7 +835,7 @@
       "seed": 191101,
       "publicPath": "/media/plates/uwa-crawley-heritage.svg",
       "shopDeepLink": "/customize?clone=uwa-crawley-heritage&college=col_uwa&garment=HOODIE&gsm=420&fit=OVERSIZED_BOXY&color=Crawley%20Navy&hex=%23003087",
-      "checksum": "cd4f9a2d5ed6fcb873c529bec8ef21b71fd22643f2e5f7d63f5611d36781f500",
+      "checksum": "ab738ab89bc4be1414b7a9cf56ceb59228c4dd29a5669778a7d1fc91460cdbd0",
       "dimensions": {
         "width": 900,
         "height": 1120
@@ -858,7 +858,7 @@
       "seed": 191102,
       "publicPath": "/media/plates/uwa-winthrop-architectural.svg",
       "shopDeepLink": "/customize?clone=uwa-winthrop-architectural&college=col_uwa&garment=TEE&gsm=240&fit=OVERSIZED_BOXY&color=Limestone%20Ecru&hex=%23F2EFE9",
-      "checksum": "1f1da4592993d882013ba298a6ea0049b41875ccb7383d0f7c4f66606c38026d",
+      "checksum": "6319db289271d5b453dcf55b06897f1eba53ab1f19f2a8f355d4c2311afa44c1",
       "dimensions": {
         "width": 900,
         "height": 1120
@@ -881,7 +881,7 @@
       "seed": 199601,
       "publicPath": "/media/plates/iimk-hilltop-heritage.svg",
       "shopDeepLink": "/customize?clone=iimk-hilltop-heritage&college=col_iimk&garment=HOODIE&gsm=420&fit=OVERSIZED_BOXY&color=Kampus%20Maroon&hex=%234A1822",
-      "checksum": "f4b913ecdfd6e26480abacf5d6a5da77782f87563a8d5b670ce2ca0f7da44754",
+      "checksum": "05cd26e207b4206ee1144a8120262ad66e4195c77640121a01cf5cd9c9459e36",
       "dimensions": {
         "width": 900,
         "height": 1120
@@ -904,7 +904,7 @@
       "seed": 199602,
       "publicPath": "/media/plates/iimk-gods-own-kampus.svg",
       "shopDeepLink": "/customize?clone=iimk-gods-own-kampus&college=col_iimk&garment=SWEATSHIRT&gsm=350&fit=REGULAR_UNISEX&color=Malabar%20Forest&hex=%23123524",
-      "checksum": "b58bf27cf246ab50952cfcba56ef2e741746b5b92ddf8b6ed9dd9ba43c459854",
+      "checksum": "bfcc41032b34aed390f6f736c0f70627c178283b81b30fd54e44adeac71a9c29",
       "dimensions": {
         "width": 900,
         "height": 1120
@@ -927,7 +927,7 @@
       "seed": 199603,
       "publicPath": "/media/plates/iimk-the-kampus-club.svg",
       "shopDeepLink": "/customize?clone=iimk-the-kampus-club&college=col_iimk&garment=TEE&gsm=240&fit=OVERSIZED_BOXY&color=Bone%20Ivory&hex=%23F4F0E8",
-      "checksum": "110311ec34677976c48fe469c334751125beaebb5fe41c738377303b30d8d8ba",
+      "checksum": "38c161aca0c361be15619459b015f19adeb7de14195f5a648f7f100580f2a839",
       "dimensions": {
         "width": 900,
         "height": 1120
@@ -950,7 +950,7 @@
       "seed": 195801,
       "publicPath": "/media/plates/iitb-powai-archive.svg",
       "shopDeepLink": "/customize?clone=iitb-powai-archive&college=col_iitb&garment=HOODIE&gsm=420&fit=OVERSIZED_BOXY&color=Obsidian%20Charcoal&hex=%2314161B",
-      "checksum": "6f5a4245583c00546d5c6a99dcd736c0047fe99280e76d254ed297bb1da81b70",
+      "checksum": "f3eeea48c8bad0c644e2d4ee884a04405428aac5af4c042ca052037a53a222d2",
       "dimensions": {
         "width": 900,
         "height": 1120
@@ -973,7 +973,7 @@
       "seed": 192601,
       "publicPath": "/media/plates/srcc-red-brick-atelier.svg",
       "shopDeepLink": "/customize?clone=srcc-red-brick-atelier&college=col_srcc&garment=TEE&gsm=240&fit=OVERSIZED_BOXY&color=Bone%20Ecru&hex=%23F6F3EC",
-      "checksum": "14eeb59e8d5d565f7f19653668dd3f73d911b6eb900fa31a2bbca32fc0d04528",
+      "checksum": "708fad529dc58d93abdfbf6ddaf0ceafc1a8e9cb346fddbdf5cd92451aa37c31",
       "dimensions": {
         "width": 900,
         "height": 1120
@@ -996,7 +996,7 @@
       "seed": 196401,
       "publicPath": "/media/plates/nitt-festember-retro.svg",
       "shopDeepLink": "/customize?clone=nitt-festember-retro&college=col_nitt&garment=TEE&gsm=220&fit=REGULAR_UNISEX&color=Midnight%20Navy&hex=%230F172A",
-      "checksum": "95877506b246cc075316936030b0ab07502f534856423e149620b27e6d2cbcf0",
+      "checksum": "e72f24427400c70e805dc2af45bd8ff6ddddd0f853fde19c88d5a33be71e4449",
       "dimensions": {
         "width": 900,
         "height": 1120
@@ -1019,7 +1019,7 @@
       "seed": 194801,
       "publicPath": "/media/plates/miranda-terrace-pique.svg",
       "shopDeepLink": "/customize?clone=miranda-terrace-pique&college=col_miranda&garment=POLO&gsm=240&fit=FITTED_WOMENS&color=Terracotta%20Clay&hex=%239A3412",
-      "checksum": "55e2446034b80ac420983257dc131084edf8fdde951641dab95c42d2ebfc6c8b",
+      "checksum": "5980660f9fe86e734b04c025f29a469e4d51c1425a04fb4570581f83569a8bb1",
       "dimensions": {
         "width": 900,
         "height": 1120

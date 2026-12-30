@@ -96,22 +96,55 @@ function renderPlateSvg(params: {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1120" width="900" height="1120">
   <defs>
-    <linearGradient id="bg-${params.id}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="${params.surface}"/>
-      <stop offset="100%" stop-color="${params.primary}" stop-opacity="0.32"/>
+    <radialGradient id="studio-${params.id}" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="${params.accent}" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="${params.surface}" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0.98"/>
+    </radialGradient>
+    <linearGradient id="fabric-${params.id}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${params.primary}"/>
+      <stop offset="55%" stop-color="${params.primary}" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.88"/>
     </linearGradient>
+    <filter id="shadow-${params.id}" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#000000" flood-opacity="0.48"/>
+    </filter>
+    <filter id="grain-${params.id}">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
   </defs>
-  <rect width="900" height="1120" fill="url(#bg-${params.id})"/>
-  <rect x="36" y="36" width="828" height="1048" fill="none" stroke="${params.accent}" stroke-opacity="0.45" stroke-width="1.5"/>
-  <text x="64" y="88" font-family="Georgia, serif" font-size="18" letter-spacing="4" fill="${muted}">${params.eyebrow}</text>
-  <text x="836" y="88" text-anchor="end" font-family="monospace" font-size="14" fill="${params.accent}">${params.badge}</text>
-  <path d="M260 220 L350 185 Q450 220 550 185 L640 220 L735 375 L650 430 L610 350 L610 830 L290 830 L290 350 L250 430 L165 375 Z" fill="${params.primary}" stroke="${params.accent}" stroke-width="3"/>
-  <rect x="335" y="355" width="230" height="165" fill="none" stroke="${params.accent}" stroke-dasharray="6 4" stroke-width="1.5"/>
-  <text x="450" y="425" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="24" fill="#F6F3EC" letter-spacing="2">${params.title.slice(0, 22).toUpperCase()}</text>
-  <text x="450" y="462" text-anchor="middle" font-family="monospace" font-size="13" fill="${params.accent}">${params.subtitle} • SEED ${params.seed}</text>
+  <rect width="900" height="1120" fill="${params.surface}"/>
+  <rect width="900" height="1120" fill="url(#studio-${params.id})"/>
+  <rect x="32" y="32" width="836" height="1056" fill="none" stroke="${params.accent}" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="64" y="84" font-family="Georgia, serif" font-size="17" letter-spacing="4" fill="${muted}">${params.eyebrow}</text>
+  <text x="836" y="84" text-anchor="end" font-family="monospace" font-size="13" fill="${params.accent}">${params.badge}</text>
+
+  <!-- Realistic Heavyweight Garment Silhouette with Studio Drop Shadow -->
+  <g filter="url(#shadow-${params.id})">
+    <path d="M245 225 L340 185 Q450 230 560 185 L655 225 L765 405 L675 462 L622 362 L622 835 Q450 850 278 835 L278 362 L225 462 L135 405 Z" fill="url(#fabric-${params.id})"/>
+    <!-- Ribbed Collar / Hood Depth -->
+    <path d="M340 185 Q450 265 560 185 Q450 218 340 185 Z" fill="#000000" fill-opacity="0.45"/>
+    <!-- Hem & Cuff Ribbing -->
+    <rect x="278" y="802" width="344" height="33" rx="4" fill="#000000" fill-opacity="0.28"/>
+    <!-- Subtle Fabric Fold Highlights -->
+    <path d="M330 310 Q345 550 325 780" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="14"/>
+    <path d="M570 310 Q555 550 575 780" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="14"/>
+  </g>
+
+  <!-- Woven Crest Emblem & Typography -->
+  <g transform="translate(450, 440)">
+    <path d="M-56 -88 H56 V-22 C56 12 0 40 0 40 C0 40 -56 12 -56 -22 Z" fill="${params.primary}" stroke="${params.accent}" stroke-width="3"/>
+    <text x="0" y="-22" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="18" fill="${params.accent}" letter-spacing="2">EST. HERITAGE</text>
+    <text x="0" y="96" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="28" fill="#F6F3EC" letter-spacing="3">${params.title.slice(0, 22).toUpperCase()}</text>
+    <text x="0" y="132" text-anchor="middle" font-family="monospace" font-size="13" fill="${params.accent}" letter-spacing="2">${params.subtitle} • ARCHIVE #${params.seed}</text>
+  </g>
+
   <line x1="64" y1="965" x2="836" y2="965" stroke="${params.accent}" stroke-opacity="0.35"/>
-  <text x="64" y="1008" font-family="Georgia, serif" font-size="26" fill="${fg}">${params.title}</text>
-  <text x="64" y="1042" font-family="monospace" font-size="13" fill="${muted}">NANO BANANA CUSTOM ASSET • 900x1120 • WATERMARKED PREVIEW</text>
+  <text x="64" y="1010" font-family="Georgia, serif" font-size="27" fill="${fg}">${params.title}</text>
+  <text x="64" y="1044" font-family="monospace" font-size="13" fill="${muted}">ATELIER STUDIO PLATE • 900x1120 • HEAVYWEIGHT CRAFT</text>
+  <rect width="900" height="1120" filter="url(#grain-${params.id})" pointer-events="none"/>
 </svg>`;
 }
 

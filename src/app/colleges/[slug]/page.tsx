@@ -6,6 +6,7 @@ import { dbQuery } from "@/db/client";
 import { ensureSeeded } from "@/db/seed";
 import { CollegeShrineClient } from "@/components/CollegeShrineClient";
 import { resolveCollegeMedia } from "@/lib/media/resolve-media";
+import { CollegeLogo } from "@/components/CollegeLogo";
 
 export default async function CollegeDetailPage({
   params,
@@ -64,7 +65,10 @@ export default async function CollegeDetailPage({
           <span>•</span>
           <span>{college.mou_status}</span>
         </div>
-        <h1 className="text-4xl sm:text-5xl font-serif font-semibold tracking-tight">{college.name}</h1>
+        <div className="flex items-center gap-4">
+          <CollegeLogo collegeKey={college.id} shortName={college.short_name} size={56} />
+          <h1 className="text-4xl sm:text-5xl font-serif font-semibold tracking-tight">{college.name}</h1>
+        </div>
         <div className="pt-2 flex flex-wrap gap-3">
           <Link
             href={`/customize?college=${encodeURIComponent(college.id)}`}

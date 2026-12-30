@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Palette, ShoppingBag, ShieldAlert, Box, X } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { GarmentStageClient } from "@/components/three/GarmentStageClient";
+import { CollegeLogo } from "@/components/CollegeLogo";
 
 interface GalleryItem {
   id: string;
@@ -142,8 +143,11 @@ export default function GalleryPage() {
         {items.map((item) => (
           <div key={item.id} className="rounded-xl p-5 card-surface flex flex-col justify-between gap-4">
             <div className="space-y-3">
-              <div className="flex items-center justify-between text-xs font-bold">
-                <span>{item.college_name}</span>
+              <div className="flex items-center justify-between text-xs font-bold gap-2">
+                <span className="inline-flex items-center gap-2">
+                  <CollegeLogo collegeKey={item.college_id} shortName={item.college_short_name} size={24} />
+                  {item.college_name}
+                </span>
                 <span
                   className="rounded px-2 py-0.5 text-[10px]"
                   style={{

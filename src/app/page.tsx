@@ -3,10 +3,12 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "motion/react";
-import { ArrowRight, CheckCircle2, Layers, Shield, Truck, Building2, Palette } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { ArrowRight, CheckCircle2, Layers, Shield, Truck, Building2, Palette, Sparkles, Package } from "lucide-react";
 import { GarmentStageClient } from "@/components/three/GarmentStageClient";
 import type { LightingMood } from "@/components/three/GarmentRig3D";
+import { CollegeLogo } from "@/components/CollegeLogo";
+import { CampusCrestMarquee } from "@/components/CampusCrestMarquee";
 
 interface GalleryItem {
   id: string;
@@ -25,16 +27,72 @@ interface GalleryItem {
   preview_url: string;
 }
 
-const HERO_PRESETS = [
-  { key: "iitb", label: "IIT Bombay", hex: "#14161B", chest: "POWAI ARCHIVE", back: "EST. 1958" },
-  { key: "uwa", label: "UWA Perth", hex: "#003087", chest: "CRAWLEY HERITAGE", back: "WINTHROP '11" },
-  { key: "iimk", label: "IIM Kozhikode", hex: "#4A1822", chest: "HILLTOP HERITAGE", back: "KAMPUS CLUB" },
+const CAMPUS_CHAPTERS = [
+  {
+    id: "library",
+    label: "2 AM Library",
+    eyebrow: "CHAPTER 01 • MID-SEM COMFORT ARMOR",
+    headline: "Built for 2 AM Filter Coffee & All-Nighters.",
+    subcopy: "420 GSM brushed fleece that feels like armor during exam week—heavy drop-shoulder drape, zero pilling, and a quiet tonal crest.",
+    campusKey: "iitb",
+    collegeId: "col_iitb",
+    collegeName: "IIT Bombay",
+    hex: "#14161B",
+    chest: "POWAI 02:00 AM",
+    back: "HOSTEL 4 • EST. 1958",
+    mood: "Studio" as LightingMood,
+    garment: "HOODIE" as const,
+  },
+  {
+    id: "convocation",
+    label: "Convocation Gold",
+    eyebrow: "CHAPTER 02 • THE FINAL WALK",
+    headline: "Four Years End. Keep the Feeling Forever.",
+    subcopy: "Serialized Class of '26 heirloom hoodies with antique gold bullion embroidery, inner-hem memory patches, and keepsake boxes.",
+    campusKey: "uwa",
+    collegeId: "col_uwa",
+    collegeName: "UWA Perth",
+    hex: "#003087",
+    chest: "CRAWLEY HERITAGE",
+    back: "CLASS OF '26",
+    mood: "Golden Hour" as LightingMood,
+    garment: "HOODIE" as const,
+  },
+  {
+    id: "fest",
+    label: "Fest Mainstage",
+    eyebrow: "CHAPTER 03 • SQUAD & COMMITTEE DROPS",
+    headline: "Own the Amphitheatre. Lock Your Batch Drop.",
+    subcopy: "240 GSM boxy tees engineered for cultural fests—front/back puff ink, 25+ squad tier discounts, and instant campus-gate handover.",
+    campusKey: "iimk",
+    collegeId: "col_iimk",
+    collegeName: "IIM Kozhikode",
+    hex: "#4A1822",
+    chest: "HILLTOP FEST",
+    back: "KAMPUS CLUB '26",
+    mood: "Runway" as LightingMood,
+    garment: "SWEATSHIRT" as const,
+  },
+  {
+    id: "varsity",
+    label: "Day One Varsity",
+    eyebrow: "CHAPTER 04 • FRESHERS & ORIENTATION",
+    headline: "Your First Week on Campus, Tailored.",
+    subcopy: "Walk through the historic red-brick gates wearing verified institutional crests, breathable 240 GSM cotton, and true boxy fits.",
+    campusKey: "srcc",
+    collegeId: "col_srcc",
+    collegeName: "SRCC • DU",
+    hex: "#7F1D1D",
+    chest: "NORTH CAMPUS",
+    back: "EST. 1926",
+    mood: "Studio" as LightingMood,
+    garment: "TEE" as const,
+  },
 ] as const;
 
 export default function HomePage() {
   const [gallery, setGallery] = useState<GalleryItem[]>([]);
-  const [mood, setMood] = useState<LightingMood>("Studio");
-  const [presetIdx, setPresetIdx] = useState(0);
+  const [chapterIdx, setChapterIdx] = useState(0);
 
   useEffect(() => {
     fetch("/api/gallery")
@@ -43,46 +101,82 @@ export default function HomePage() {
       .catch(() => setGallery([]));
   }, []);
 
-  const activePreset = HERO_PRESETS[presetIdx];
+  const chapter = CAMPUS_CHAPTERS[chapterIdx];
 
   return (
-    <div className="space-y-24 pb-12" data-campus={activePreset.key}>
-      {/* ACT 1: EDITORIAL LUXURY HERO + 3D TURNTABLE */}
-      <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-16">
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
-          className="grid gap-12 lg:grid-cols-12 lg:items-center"
-        >
+    <div className="space-y-20 pb-12" data-campus={chapter.campusKey}>
+      {/* ACT 1: INTERACTIVE CAMPUS CHAPTER HERO + 3D STAGE */}
+      <section className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-14">
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-mono uppercase tracking-widest mr-2" style={{ color: "var(--text-secondary)" }}>
+            Choose Your Campus Chapter:
+          </span>
+          {CAMPUS_CHAPTERS.map((ch, idx) => (
+            <button
+              key={ch.id}
+              type="button"
+              onClick={() => setChapterIdx(idx)}
+              className={`px-3.5 py-1.5 text-xs font-mono transition-all border ${
+                chapterIdx === idx ? "font-bold scale-[1.03]" : "card-surface opacity-75 hover:opacity-100"
+              }`}
+              style={
+                chapterIdx === idx
+                  ? { backgroundColor: "var(--accent-primary)", color: "var(--accent-primary-fg)", borderColor: "var(--accent-primary)" }
+                  : { borderColor: "var(--border-subtle)" }
+              }
+            >
+              {ch.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6 space-y-6">
-            <div className="text-xs font-mono uppercase tracking-[0.2em]" style={{ color: "var(--text-secondary)" }}>
-              Atelier Season &apos;26 • 240–420 GSM Heavyweight
-            </div>
-            <h1 className="text-4xl sm:text-6xl font-serif font-semibold tracking-tight leading-[1.03]">
-              Campus Heritage, Tailored Like Couture.
-            </h1>
-            <p className="text-base sm:text-lg max-w-xl leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-              Architectural 420 GSM fleece and 240 GSM combed cotton for UWA Perth, IIM Kozhikode, IITs, NITs, and Delhi University—engineered with a live 3D UV studio, server-locked GST slabs, and gate-verified delivery.
-            </p>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={chapter.id}
+                initial={{ opacity: 0.85, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0.85, y: -6 }}
+                transition={{ duration: 0.25 }}
+                className="space-y-5"
+              >
+                <div className="inline-flex items-center gap-2.5 px-3 py-1.5 elevated-surface">
+                  <CollegeLogo collegeKey={chapter.collegeId} shortName={chapter.collegeName} size={26} />
+                  <span className="text-[11px] font-mono uppercase tracking-[0.16em]" style={{ color: "var(--text-secondary)" }}>
+                    {chapter.eyebrow}
+                  </span>
+                </div>
+
+                <h1 className="text-4xl sm:text-6xl font-serif font-semibold tracking-tight leading-[1.03]">
+                  {chapter.headline}
+                </h1>
+
+                <p className="text-base sm:text-lg max-w-xl leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                  {chapter.subcopy}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
-                href="/customize"
-                className="inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-widest"
+                href={`/customize?college=${encodeURIComponent(chapter.collegeId)}&garment=${chapter.garment}`}
+                className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold uppercase tracking-widest hover:scale-[1.02] transition-transform"
                 style={{ backgroundColor: "var(--accent-primary)", color: "var(--accent-primary-fg)" }}
               >
+                <Sparkles className="h-4 w-4" />
                 Enter 3D Studio
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/gallery"
-                className="inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-widest card-surface"
+                className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold uppercase tracking-widest card-surface hover:scale-[1.02] transition-transform"
               >
-                Lookbook Gallery
+                Explore Lookbook
               </Link>
               <Link
                 href="/drop/iitb-powai-420-hoodie"
-                className="inline-flex items-center gap-2 px-5 py-3 text-xs font-mono uppercase tracking-wider elevated-surface"
+                className="inline-flex items-center gap-2 px-5 py-3.5 text-xs font-mono uppercase tracking-wider elevated-surface"
               >
                 Live Drop (21/25 MOQ)
               </Link>
@@ -90,103 +184,99 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="card-surface p-5 space-y-4">
+            <motion.div
+              whileHover={{ y: -4 }}
+              transition={{ type: "spring", stiffness: 260, damping: 20 }}
+              className="card-surface p-5 space-y-4 shadow-lg"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3 text-[11px] font-mono uppercase tracking-wider" style={{ borderColor: "var(--border-subtle)" }}>
-                <span>3D Atelier Turntable • {activePreset.label}</span>
-                <div className="flex gap-1">
-                  {(["Studio", "Golden Hour", "Runway"] as LightingMood[]).map((m) => (
-                    <button
-                      key={m}
-                      type="button"
-                      onClick={() => setMood(m)}
-                      className={`px-2 py-1 text-[10px] border ${mood === m ? "font-bold" : "opacity-65"}`}
-                      style={{ borderColor: "var(--border-subtle)" }}
-                    >
-                      {m}
-                    </button>
-                  ))}
-                </div>
+                <span className="inline-flex items-center gap-2">
+                  <CollegeLogo collegeKey={chapter.collegeId} shortName={chapter.collegeName} size={22} />
+                  3D Atelier • {chapter.collegeName}
+                </span>
+                <span className="px-2 py-0.5 elevated-surface">{chapter.mood} Lighting</span>
               </div>
 
               <div className="h-80 w-full elevated-surface">
                 <GarmentStageClient
-                  garment="HOODIE"
+                  garment={chapter.garment}
                   fit="OVERSIZED_BOXY"
-                  colorHex={activePreset.hex}
-                  frontChest={activePreset.chest}
-                  backPrint={activePreset.back}
-                  collegeLabel={activePreset.label}
-                  mood={mood}
+                  colorHex={chapter.hex}
+                  frontChest={chapter.chest}
+                  backPrint={chapter.back}
+                  collegeLabel={chapter.collegeName}
+                  mood={chapter.mood}
                   autoRotate
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <div className="flex gap-2">
-                  {HERO_PRESETS.map((p, idx) => (
-                    <button
-                      key={p.key}
-                      type="button"
-                      onClick={() => setPresetIdx(idx)}
-                      className={`px-2.5 py-1 text-[11px] font-mono border ${presetIdx === idx ? "font-bold" : "opacity-65"}`}
-                      style={{ borderColor: "var(--border-subtle)" }}
-                    >
-                      {p.label}
-                    </button>
-                  ))}
-                </div>
-                <Link href="/customize" className="text-xs font-mono underline">
+              <div className="flex items-center justify-between text-xs font-mono pt-1">
+                <span style={{ color: "var(--text-secondary)" }}>
+                  Drag to rotate • UV Safe-Zone Projected
+                </span>
+                <Link href={`/customize?college=${encodeURIComponent(chapter.collegeId)}`} className="underline font-bold">
                   Customize This Rig →
                 </Link>
               </div>
-            </div>
+            </motion.div>
           </div>
-        </motion.div>
+        </div>
       </section>
 
-      {/* ACT 2: FABRIC & CRAFT PROOF */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 border-t pt-12" style={{ borderColor: "var(--border-subtle)" }}>
+      {/* KINETIC COLLEGE CREST MARQUEE */}
+      <CampusCrestMarquee />
+
+      {/* ACT 2: EMOTIONAL CHAPTERS & FABRIC ARMOR */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-8 space-y-2">
           <div className="text-xs font-mono uppercase tracking-[0.2em]" style={{ color: "var(--text-secondary)" }}>
-            Act 02 • Mill-Direct GSM &amp; Fit Architecture
+            Act 02 • Built for Every Campus Milestone
           </div>
-          <h2 className="text-3xl font-serif font-semibold">No Thin Promo Blanks. Ever.</h2>
+          <h2 className="text-3xl font-serif font-semibold">From Orientation Week to Convocation Day.</h2>
         </div>
         <div className="grid gap-6 sm:grid-cols-3">
           {[
             {
               title: "220–240 GSM Combed Jersey",
-              tag: "HSN 6109 • Tees & Polos",
-              desc: "Bio-washed 100% ring-spun cotton with high-rib collar memory and crisp puff/screen ink hold.",
+              tag: "HSN 6109 • Fests & Everyday",
+              desc: "Bio-washed 100% ring-spun cotton with high-rib collar memory—made for humid fest nights and red-brick quad walks.",
             },
             {
               title: "350–420 GSM Loopback & Fleece",
-              tag: "HSN 6110 • Hoodies & Crewnecks",
-              desc: "Drop-shoulder boxy silhouettes, double-lined hoods, and zero-pilling Tirupur mill-certified fleece.",
+              tag: "HSN 6110 • 2 AM Library Armor",
+              desc: "Drop-shoulder boxy silhouettes, double-lined hoods, and zero-pilling Tirupur mill-certified fleece that lasts past graduation.",
             },
             {
-              title: "3 Precision Fits",
-              tag: "Boxy • Unisex • Fitted",
-              desc: "Mix Oversized Boxy, Regular Unisex, and Fitted Women's cuts inside a single bulk club order.",
+              title: "Serialized Keepsake Ritual",
+              tag: "Batch Tag • Memory Card • Gate-Pass",
+              desc: "Every drop arrives with a numbered batch tag (#014/150), secret inner-hem stitch, and Campus Memory Polaroid card.",
             },
-          ].map((item) => (
-            <div key={item.title} className="p-6 card-surface space-y-2">
+          ].map((item, idx) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.35, delay: idx * 0.08 }}
+              whileHover={{ y: -4 }}
+              className="p-6 card-surface space-y-2"
+            >
               <div className="text-xs font-mono" style={{ color: "var(--accent-gold)" }}>{item.tag}</div>
               <h3 className="text-xl font-serif font-semibold">{item.title}</h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>{item.desc}</p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </section>
 
-      {/* ACT 3: NANO BANANA LOOKBOOK PREVIEW STRIP */}
+      {/* ACT 3: NANO BANANA LOOKBOOK PREVIEW STRIP WITH COLLEGE CRESTS */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 border-t pt-12" style={{ borderColor: "var(--border-subtle)" }}>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="text-xs font-mono uppercase tracking-[0.2em]" style={{ color: "var(--text-secondary)" }}>
-              Act 03 • Nano Banana Lookbook Archive
+              Act 03 • Curated Campus Lookbook
             </div>
-            <h2 className="text-3xl font-serif font-semibold">Curated Campus Editions</h2>
+            <h2 className="text-3xl font-serif font-semibold">Steal Proven Campus Fits</h2>
           </div>
           <Link href="/gallery" className="inline-flex items-center gap-1 text-xs font-mono uppercase tracking-wider hover:underline">
             View Full Lookbook
@@ -194,13 +284,24 @@ export default function HomePage() {
           </Link>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {gallery.map((item) => (
-            <div key={item.id} className="p-4 card-surface flex flex-col justify-between gap-3">
+          {gallery.map((item, idx) => (
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.35, delay: idx * 0.06 }}
+              whileHover={{ y: -5 }}
+              className="p-4 card-surface flex flex-col justify-between gap-3"
+            >
               <div>
-                <div className="flex items-center justify-between text-[10px] font-mono mb-2 uppercase">
-                  <span>{item.college_short_name}</span>
+                <div className="flex items-center justify-between text-[10px] font-mono mb-2.5 uppercase gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-bold">
+                    <CollegeLogo collegeKey={item.college_id} shortName={item.college_short_name} size={22} />
+                    {item.college_short_name}
+                  </span>
                   <span
-                    className="px-2 py-0.5"
+                    className="px-2 py-0.5 shrink-0"
                     style={{
                       backgroundColor: item.mou_badge === "OFFICIAL_MOU" ? "var(--badge-mou-bg)" : "var(--bg-elevated)",
                       color: item.mou_badge === "OFFICIAL_MOU" ? "var(--badge-mou-fg)" : "var(--text-primary)",
@@ -223,25 +324,25 @@ export default function HomePage() {
               </div>
               <Link
                 href={`/customize?clone=${encodeURIComponent(item.slug)}&college=${encodeURIComponent(item.college_id)}&garment=${item.garment}&gsm=${item.gsm}&fit=${item.fit}&color=${encodeURIComponent(item.color_name)}&hex=${encodeURIComponent(item.color_hex)}`}
-                className="inline-flex items-center justify-center gap-1.5 py-2 text-xs font-mono uppercase tracking-wider elevated-surface hover:opacity-90"
+                className="inline-flex items-center justify-center gap-1.5 py-2.5 text-xs font-mono uppercase tracking-wider elevated-surface hover:opacity-90"
               >
                 <Palette className="h-3.5 w-3.5" />
-                Clone into Studio
+                Steal This Fit
               </Link>
-            </div>
+            </motion.div>
           ))}
         </div>
       </section>
 
-      {/* ACT 4: BULK TIER & GST TRANSPARENCY */}
+      {/* ACT 4: BULK TIER & UNBOXING RITUAL */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="p-8 elevated-surface space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="text-xs font-mono uppercase tracking-[0.2em]" style={{ color: "var(--text-secondary)" }}>
-                Act 04 • Server-Locked Bulk Pricing
+                Act 04 • Squad &amp; Batch Economics
               </div>
-              <h2 className="text-3xl font-serif font-semibold">Volume Tiers &amp; Deterministic GST Slabs</h2>
+              <h2 className="text-3xl font-serif font-semibold">Volume Tiers, Keepsake Box &amp; GST Slabs</h2>
             </div>
             <Link
               href="/cart"
@@ -253,15 +354,18 @@ export default function HomePage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-4">
             {[
-              { tier: "1–9 Units", disc: "0% Tier", note: "Individual / sample runs" },
+              { tier: "1–9 Units", disc: "0% Tier", note: "Individual / Keepsake Box" },
               { tier: "10–24 Units", disc: "8% Off", note: "Free Campus Hub delivery" },
-              { tier: "25–49 Units", disc: "15% Off", note: "Club & hostel batches" },
-              { tier: "50+ Units", disc: "22% Off", note: "Fest & full-batch drops" },
+              { tier: "25–49 Units", disc: "15% Off", note: "Hostel & Committee batches" },
+              { tier: "50+ Units", disc: "22% Off", note: "Fest & Graduating Class drops" },
             ].map((t) => (
               <div key={t.tier} className="p-4 card-surface space-y-1">
                 <div className="text-xs font-mono" style={{ color: "var(--text-secondary)" }}>{t.tier}</div>
                 <div className="text-2xl font-serif font-semibold">{t.disc}</div>
-                <div className="text-xs" style={{ color: "var(--text-secondary)" }}>{t.note}</div>
+                <div className="text-xs flex items-center gap-1.5" style={{ color: "var(--text-secondary)" }}>
+                  <Package className="h-3.5 w-3.5 shrink-0" />
+                  {t.note}
+                </div>
               </div>
             ))}
           </div>
@@ -273,24 +377,29 @@ export default function HomePage() {
         <div className="grid gap-8 md:grid-cols-2 items-center">
           <div className="space-y-4">
             <div className="text-xs font-mono uppercase tracking-[0.2em]" style={{ color: "var(--text-secondary)" }}>
-              Act 05 • Universal College Directory
+              Act 05 • Universal College Atlas
             </div>
             <h2 className="text-3xl font-serif font-semibold">
-              Parent-Child Campus Hierarchies &amp; Instant Onboarding
+              Every Campus Has Its Own Crest, Shrine &amp; Memory Wall
             </h2>
             <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-              Powered by PostgreSQL <code className="font-mono">pg_trgm</code> fuzzy &amp; alias search. Browse DU constituent colleges (SRCC, Hindu, Miranda House, St. Stephen&apos;s, LSR), IITs, NITs, IIM Kozhikode, UWA Perth, or submit your own college.
+              Explore DU constituent colleges (SRCC, Hindu, Miranda House, St. Stephen&apos;s, LSR), IITs, NITs, IIM Kozhikode, NLSIU, and UWA Perth—or onboard your own campus in seconds.
             </p>
             <Link href="/colleges" className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest card-surface">
               <Building2 className="h-4 w-4" />
-              Browse &amp; Add Colleges
+              Browse College Atlas
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-3 text-xs font-mono">
-            {["DU → SRCC / Hindu / LSR", "IIT Bombay & IIT Delhi", "IIM Kozhikode", "UWA Perth (Export Lane)"].map((c) => (
-              <div key={c} className="p-4 card-surface flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                <span>{c}</span>
+            {[
+              { key: "col_srcc", label: "DU → SRCC / Hindu / LSR" },
+              { key: "col_iitb", label: "IIT Bombay & IIT Delhi" },
+              { key: "col_iimk", label: "IIM Kozhikode" },
+              { key: "col_uwa", label: "UWA Perth (Global)" },
+            ].map((c) => (
+              <div key={c.key} className="p-4 card-surface flex items-center gap-2.5">
+                <CollegeLogo collegeKey={c.key} shortName={c.label} size={28} />
+                <span>{c.label}</span>
               </div>
             ))}
           </div>
@@ -305,7 +414,7 @@ export default function HomePage() {
               <div className="text-xs font-mono uppercase tracking-[0.2em]" style={{ color: "var(--text-secondary)" }}>
                 Act 06 • End-to-End Tracker
               </div>
-              <h2 className="text-3xl font-serif font-semibold">Start-to-Campus-Delivery Accountability</h2>
+              <h2 className="text-3xl font-serif font-semibold">Start-to-Campus-Gate Accountability</h2>
             </div>
             <Link href="/orders/ord_demo_101/track" className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider hover:underline">
               <Truck className="h-4 w-4" />
@@ -366,9 +475,9 @@ export default function HomePage() {
           className="p-12 text-center space-y-4"
           style={{ backgroundColor: "var(--accent-primary)", color: "var(--accent-primary-fg)" }}
         >
-          <h2 className="text-3xl sm:text-5xl font-serif font-semibold">Launch Your Campus Capsule</h2>
+          <h2 className="text-3xl sm:text-5xl font-serif font-semibold">Make Your Batch Unforgettable</h2>
           <p className="mx-auto max-w-xl text-sm opacity-90">
-            Configure 3D UV placement, import your bulk size-color matrix, and lock server-verified GST pricing.
+            Choose your campus chapter, personalize your secret zone, and lock server-verified GST pricing in under 3 minutes.
           </p>
           <div className="flex justify-center gap-3 pt-2">
             <Link
